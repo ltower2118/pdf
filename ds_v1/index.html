@@ -1263,7 +1263,7 @@ window.r388TimeUI={defaults,keys,normalize,format,apply,dateKeys,normalizeDate,a
   <label><input id="messageShadow" type="checkbox" checked> 문자 화면 그림자</label>
  </div>
 </section>
-<section id="saveSection"><details id="v52tDiagBox"><summary>LCD 연결·복구 기록 (이 기기)</summary><p class="v52tNote">같은 브라우저/WebView 저장공간에 기록된 최근 25건입니다. 다른 기기의 오류는 여기에서 확인할 수 없습니다.</p><div id="v52tDiagText">기록 확인 중…</div><button type="button" id="v52tDiagReload">기록 새로고침</button></details><h2>설정 저장</h2><label>관리자 키 (최초 한 번 입력)</label><div class="r209-key-wrap"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Apps Script setup() 실행 로그의 관리자 키"><button type="button" id="r209ShowKey" aria-label="관리자 키 보기" aria-pressed="false" title="관리자 키 표시">👁</button></div><p id="r209KeyHint" style="margin:6px 0;color:#65758b;font-size:12px">관리자 키는 서버 Apps Script에 등록된 키와 정확히 같아야 합니다. 이전에 기억된 키가 다르면 지우고 다시 입력하세요.</p><label><input id="remember" type="checkbox">이 PC에 관리자 키 기억</label><div class="buttons"><button id="save">💾 설정 저장 · LCD 자동 반영</button><a class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener">LCD 화면 보기</a><button id="load" class="secondary">↻ 현재 적용 설정 불러오기</button><button id="clear" class="secondary">관리자 키 지우기</button><a class="btn secondary" href="main.html?testOffline=1&amp;v=V55X-R389" target="_blank" rel="noopener">인터넷 장애 화면 테스트</a></div><p id="status" role="status">연결 확인 중...</p><div id="v51bVerifyRow" hidden style="margin-top:10px"><button id="v51bVerifyOnly" type="button" class="secondary">🔎 저장 결과만 다시 확인 (재저장 안 함)</button><p style="font-size:12px">서버 응답이 지연되었을 때 사용하세요. 저장 요청을 다시 보내지 않습니다.</p></div><details id="saveDiagnostics" style="display:none;margin-top:10px"><summary>저장 진단 보기</summary><pre id="saveDiagnosticText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f4f7fb;padding:10px;border-radius:8px"></pre></details></section><div id="v42Dock" aria-label="빠른 작업"><button id="v42QuickSave" type="button">💾 저장 · 반영</button><a id="v46QuickView" class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener" aria-label="LCD 화면 보기">▣ LCD 보기</a><button id="v42QuickLoad" type="button" class="secondary">↻ 현재 적용 설정 불러오기</button></div><footer id="v51mCopyright" style="text-align:center;padding:23px 8px 10px;color:#64748b;font-size:13px;letter-spacing:.2px">Made by ai &amp; hayousin</footer></main>
+<section id="saveSection"><details id="v52tDiagBox"><summary>LCD 연결·복구 기록 (이 기기)</summary><p class="v52tNote">같은 브라우저/WebView 저장공간에 기록된 최근 25건입니다. 다른 기기의 오류는 여기에서 확인할 수 없습니다.</p><div id="v52tDiagText">기록 확인 중…</div><button type="button" id="v52tDiagReload">기록 새로고침</button></details><h2>설정 저장</h2><label>관리자 키 (최초 한 번 입력)</label><div class="r209-key-wrap"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Apps Script setup() 실행 로그의 관리자 키"><button type="button" id="r209ShowKey" aria-label="관리자 키 보기" aria-pressed="false" title="관리자 키 표시">👁</button></div><p id="r209KeyHint" style="margin:6px 0;color:#65758b;font-size:12px">관리자 키는 서버 Apps Script에 등록된 키와 정확히 같아야 합니다. 이전에 기억된 키가 다르면 지우고 다시 입력하세요.</p><label><input id="remember" type="checkbox">이 PC에 관리자 키 기억</label><div class="buttons"><button id="save">💾 설정 저장 · LCD 자동 반영</button><a class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener">LCD 화면 보기</a><button id="load" class="secondary">↻ 현재 적용 설정 불러오기</button><button id="clear" class="secondary">관리자 키 지우기</button><a class="btn secondary" href="main.html?testOffline=1&amp;v=V55X-R389" target="_blank" rel="noopener">인터넷 장애 화면 테스트</a></div><p id="status" role="status">연결 확인 중...</p><div id="v51bVerifyRow" hidden style="margin-top:10px"><button id="v51bVerifyOnly" type="button" class="secondary">🔎 저장 결과만 다시 확인 (재저장 안 함)</button><p style="font-size:12px">서버 응답이 지연되었을 때 사용하세요. 저장 요청을 다시 보내지 않습니다.</p><button id="v51bResolvePending" type="button" class="secondary" style="margin-top:8px;background:#fff3df!important;border:1px solid #e4bd76!important;color:#6b451a!important">↻ 완료된 이전 저장 확인 종료 · 새 저장 준비</button><p style="font-size:12px;color:#735d41;margin:6px 0 0">이전 저장은 완료됐지만 서버 저장값이 달라 새 저장이 막힌 경우 사용합니다. 서버의 요청 번호가 일치할 때만 확인을 종료하며, 자동 재저장하지 않습니다.</p></div><details id="saveDiagnostics" style="display:none;margin-top:10px"><summary>저장 진단 보기</summary><pre id="saveDiagnosticText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f4f7fb;padding:10px;border-radius:8px"></pre></details></section><div id="v42Dock" aria-label="빠른 작업"><button id="v42QuickSave" type="button">💾 저장 · 반영</button><a id="v46QuickView" class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener" aria-label="LCD 화면 보기">▣ LCD 보기</a><button id="v42QuickLoad" type="button" class="secondary">↻ 현재 적용 설정 불러오기</button></div><footer id="v51mCopyright" style="text-align:center;padding:23px 8px 10px;color:#64748b;font-size:13px;letter-spacing:.2px">Made by ai &amp; hayousin</footer></main>
 <style id="r130-test-style">#v53aAnimationModal .v53a-picks{max-height:32vh;overflow:auto}#r130TestNote{margin:8px 0;padding:10px 12px;border-radius:9px;background:#e9f4ff;color:#173e67;font-size:13px;line-height:1.5}#r130TestLaunch{margin:9px 0;background:#173a70;color:#fff}#v53aStage .r129-landscape{object-fit:cover}#v53aStage #wx50Scene{position:absolute;inset:0;overflow:hidden}#v53aStage .v53a-overlay{z-index:10;pointer-events:none}</style>
 <div id="r130TestNote">12종 날씨와 일출·일몰을 현재 시각에 관계없이 테스트할 수 있습니다. 테스트 결과는 실제 LCD·서버 설정에 저장되지 않습니다.</div>
 <button type="button" id="r130TestLaunch">12종 날씨 · 일출/일몰 테스트 열기</button>
@@ -1473,7 +1473,7 @@ async function v51bVerifyOnly(){
   const got=await getRemote(30000);
   if(String(got.version)===pending.id){
    const differences=compareSavedSettingsV29(pending.want,got);
-   if(differences.length){v30Diagnostic('V51K 서버 접수 정보: '+JSON.stringify(state)+'\n서버 저장 요청 번호는 일치하지만 설정 차이가 있습니다:\n'+differences.join('\n'));message('저장 요청은 반영되었지만 일부 값이 다릅니다. 저장 진단을 확인하세요.','error');return;}
+   if(differences.length){v30Diagnostic('V51K 서버 접수 정보: '+JSON.stringify(state)+'\n서버 저장 요청 번호는 일치하지만 설정 차이가 있습니다:\n'+differences.join('\n'));message('이전 저장 요청은 완료됐지만 값이 다릅니다. 서버 코드를 업데이트했다면 「완료된 이전 저장 확인 종료 · 새 저장 준비」로 이전 요청을 종료한 뒤 새로 저장하세요.','error');return;}
    // Preserve any changes made in the editor since the original request.
    const editingChanged=JSON.stringify(v30Snapshot())!==JSON.stringify(pending.want);
    if(!editingChanged){fill(got);unsavedChanges=false;try{v39WeatherDirty=false}catch(_){}}
@@ -1496,6 +1496,37 @@ async function v51bVerifyOnly(){
  finally{btn.disabled=false;}
 }
 $('v51bVerifyOnly').onclick=v51bVerifyOnly;
+// R410 UI TUNE-07: End tracking only for a request that the server has
+// demonstrably completed. Never resubmit from this recovery control.
+async function v51bResolveVerifiedPending(){
+ const pending=v51bPending;
+ if(!pending)return message('종료할 이전 저장 요청이 없습니다.');
+ if(savingNow)return message('저장 확인 중에는 종료할 수 없습니다.','error');
+ const button=$('v51bResolvePending');
+ if(button)button.disabled=true;
+ try{
+  const got=await getRemote(30000);
+  if(String(got.version)!==String(pending.id)){
+   v30Diagnostic('이전 저장 확인 종료 보류\n기존 요청 번호: '+pending.id+'\n현재 서버 번호: '+String(got.version||'없음')+'\n다른 저장 요청이 감지됐으므로 임의로 확인을 종료하지 않았습니다.');
+   message('현재 서버 요청 번호가 달라 이전 저장을 안전하게 종료할 수 없습니다. 저장 진단을 확인하세요.','error');
+   return;
+  }
+  const differences=compareSavedSettingsV29(pending.want,got);
+  if(!differences.length){
+   v51bClearPending();
+   message('기존 저장 요청은 이미 정상 반영됐습니다. 새로운 설정을 저장할 수 있습니다.','ok');
+   return;
+  }
+  const summary=differences.slice(0,3).join('\n');
+  if(!confirm('이전 요청은 서버에서 처리됐지만 저장값이 일부 다릅니다.\n\n'+summary+'\n\n이전 저장 확인만 종료하고 현재 화면의 편집값을 유지할까요?\n새 저장은 자동으로 실행되지 않습니다.'))return;
+  v51bClearPending();
+  unsavedChanges=true; // Protect the editor against background synchronization.
+  v30Diagnostic('TUNE-07 이전 저장 요청 종료\n이전 요청: '+pending.id+'\n현재 서버 요청: '+String(got.version)+'\n차이: '+differences.join(' / ')+'\n현재 편집값을 보존했습니다. 새 저장 버튼을 눌러야 서버에 반영됩니다.');
+  message('이전 저장 확인을 종료했습니다. 현재 편집값은 유지됐습니다. 날짜 크기를 확인하고 「저장·반영」을 새로 누르세요.','error');
+ }catch(e){message('이전 저장 확인 종료 실패: '+String(e.message||e),'error');}
+ finally{if(button)button.disabled=false;}
+}
+$('v51bResolvePending').onclick=v51bResolveVerifiedPending;
 v51bRestorePending();
 function sleep(t){return new Promise(r=>setTimeout(r,t))}
 function submitSaveForm(payload){
@@ -9080,4 +9111,618 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.addEventListener('pageshow',applyProductionBrand);
 })();
 </script>
+
+<style id="ds-test-r410-tune02-time-date-mobile-layout">
+/* DS-TEST R410 UI TUNE-02 — Time/date settings only. Fix cramped columns at mobile and high zoom.
+   No changes to header, menus, preview or handlers, state, and persistence. */
+#v51uTabbed #previewSection #v32FormatPanel .v32formgrid.r389-clock-groups {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))!important;
+  gap:16px!important;
+  align-items:start!important;
+  min-width:0!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+#v51uTabbed #previewSection #v32FormatPanel .v32formgrid.r389-clock-groups > .r389-clock-group {
+  grid-column:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+#v51uTabbed #previewSection #v32FormatPanel .r389-clock-group > label,
+#v51uTabbed #previewSection #v32FormatPanel .r389-time-format-extra,
+#v51uTabbed #previewSection #v32FormatPanel .r388-time-panel,
+#v51uTabbed #previewSection #v32FormatPanel .r388-time-body,
+#v51uTabbed #previewSection #v32FormatPanel .r389-clock-group .r388-time-grid {
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+/* The nested badge style layout also needs to respond to its own available width. */
+#v51uTabbed #previewSection #r389ClockTimeGroup .r388-time-grid,
+#v51uTabbed #previewSection #r389ClockDateGroup .r388-time-grid {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;
+  gap:12px!important;
+}
+#v51uTabbed #previewSection #v32FormatPanel .r389-clock-group label,
+#v51uTabbed #previewSection #v32FormatPanel .r388-time-panel > summary {
+  word-break:keep-all!important;
+  overflow-wrap:break-word!important;
+}
+#v51uTabbed #previewSection #v32FormatPanel .r389-clock-group input:not([type=checkbox]):not([type=radio]),
+#v51uTabbed #previewSection #v32FormatPanel .r389-clock-group select {
+  min-width:0!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+/* Physical touch screens may request a desktop viewport. Do not reintroduce 2 columns there. */
+@media (hover:none) and (pointer:coarse) {
+  #v51uTabbed #previewSection #v32FormatPanel .v32formgrid.r389-clock-groups {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #v51uTabbed #previewSection #r389ClockTimeGroup .r388-time-grid,
+  #v51uTabbed #previewSection #r389ClockDateGroup .r388-time-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
+@media (max-width:720px) {
+  #v51uTabbed #previewSection #v32FormatPanel .v32formgrid.r389-clock-groups {
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  #v51uTabbed #previewSection #v32FormatPanel .r389-clock-group {
+    padding:13px!important;
+  }
+  #v51uTabbed #previewSection #r389ClockTimeGroup .r388-time-grid,
+  #v51uTabbed #previewSection #r389ClockDateGroup .r388-time-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #v51uTabbed #previewSection #v32FormatPanel .r388-time-panel > summary {
+    padding:13px 12px!important;
+    line-height:1.5!important;
+  }
+}
+</style>
+<style id="r410ui-cards-motion-styles">
+/* DS-TEST R410 UI TUNE 1: post-LCD preview region ONLY. Keep header, menus and LCD canvas unchanged. */
+:root{--r410ui-ink:#18334e;--r410ui-muted:#667c8f;--r410ui-stroke:#d9e4ee;--r410ui-main:#165780;--r410ui-ease:cubic-bezier(.2,.78,.25,1)}
+/* Space = approximately 1.3x the original 10-14px rhythm. Scope by exact existing panel IDs. */
+#v51uTabbed #v42ClockPanel,#v51uTabbed #v42TextPanel,#v51uTabbed #v42WeatherPanel,
+#v51uTabbed #v42SequencePanel,#v51uTabbed #v51hMaintenancePanel,
+#v51uTabbed #v51mShadowPanel,#v51uTabbed #saveSection,
+#v51uTabbed #r31Quick,#r31Quick{padding:18px!important;margin-bottom:13px!important;border-radius:15px!important;box-shadow:0 2px 12px rgba(20,49,78,.045)!important}
+#v51uTabbed #v42ClockPanel h2,#v51uTabbed #v42TextPanel h2,#v51uTabbed #v42WeatherPanel h2,
+#v51uTabbed #v42SequencePanel h2,#v51uTabbed #v51hMaintenancePanel h2,
+#v51uTabbed #saveSection h2{color:var(--r410ui-ink)!important;letter-spacing:-.025em!important;line-height:1.35!important;margin-bottom:14px!important}
+#v51uTabbed #v42ClockPanel .v43-layout,#v51uTabbed #v42WeatherPanel .v43-layout,
+#v51uTabbed #v42ClockPanel .v45-bg-grid,#v51uTabbed #v42WeatherPanel .v45-bg-grid,
+#v51uTabbed #v42ClockPanel .r389-clock-groups{gap:13px!important}
+#v51uTabbed #v42ClockPanel .v44-field-grid,#v51uTabbed #v42WeatherPanel .v44-field-grid,
+#v51uTabbed #v42SequencePanel .v33grid,#v51uTabbed #v42TextPanel .r30-buttons{gap:11px!important}
+#v51uTabbed #v42ClockPanel .v44-weather-fields,#v51uTabbed #v42WeatherPanel .v44-weather-fields,
+#v51uTabbed #v42WeatherPanel #v49IconPanel,#v51uTabbed #v42WeatherPanel .v45-weather-background,
+#v51uTabbed #v42TextPanel .v55x-r30-library,
+#r350TextLayout,#r350MessageSequence{padding:15px!important;margin:13px 0!important;border-radius:13px!important}
+/* Compact descriptive copy, without hiding fields, status text or warning labels. */
+#r31Quick > small{color:var(--r410ui-muted)!important;font-size:12px!important;line-height:1.45!important;display:block;max-width:100%}
+#v51uTabbed #v42ClockPanel .v43-hint,#v51uTabbed #v42WeatherPanel .v43-hint,
+#v51uTabbed #v42WeatherPanel .v51x-selector small,
+#v51uTabbed #v42TextPanel .r30-body>p:not([role]),
+#v51uTabbed #v51hMaintenancePanel>p,
+#v51uTabbed #v42WeatherPanel #v49IconPanel>p{
+ color:var(--r410ui-muted)!important;font-size:12.5px!important;line-height:1.5!important;margin:7px 0 9px!important}
+.r410ui-help-collapsed{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.r410ui-help-expanded{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+.r410ui-more{min-height:30px!important;width:auto!important;display:inline-flex!important;align-items:center!important;padding:4px 9px!important;margin:-3px 0 8px!important;border-radius:7px!important;background:transparent!important;color:#406e91!important;border:1px solid #cbddea!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
+.r410ui-more:hover{background:#edf5fb!important}
+/* Elevate the one or two numbers people actually change. */
+#r31Quick .r31-head{margin-bottom:12px!important}
+#r31Quick .r31-head>strong{font-size:17px!important;color:var(--r410ui-ink)!important}
+#r31Quick #r31Status{color:var(--r410ui-muted)!important;font-size:12px!important}
+#r31Quick .r31-grid{gap:13px!important}
+#r31Quick #r31Size,#r31Quick #r31X{font-weight:850!important;font-variant-numeric:tabular-nums!important;font-size:20px!important;color:#143b5d!important;background:#fff!important}
+#r31Quick #r31Size{color:var(--r410ui-main)!important;border-color:#83acc7!important}
+#r31Quick #r31GoDetails{background:#e9f1f7!important;color:#2c5979!important;border:1px solid #cbdde9!important;box-shadow:none!important}
+#v51uTabbed #v42ClockPanel input[type=number],#v51uTabbed #v42WeatherPanel input[type=number],
+#v51uTabbed #v42TextPanel input[type=number]{font-variant-numeric:tabular-nums;font-weight:700}
+/* Primary CTA remains the existing, connected save button. Secondary options intentionally quieter. */
+#v42Dock #v42QuickSave{background:#155680!important;border-color:#155680!important;color:#fff!important;font-weight:850!important;letter-spacing:-.025em!important;box-shadow:0 5px 15px rgba(21,86,128,.22)!important}
+#v42Dock #v42QuickLoad{background:#edf3f7!important;color:#435e73!important;border-color:#d1e0ea!important;box-shadow:none!important;font-weight:700!important}
+#v42Dock #v46QuickView{background:#e8f1f8!important;color:#245477!important;border-color:#bed5e6!important;box-shadow:none!important}
+#r294Actions [data-r294=add],#v13Add,#r30Save{box-shadow:0 2px 7px rgba(24,83,129,.13)!important;font-weight:800!important}
+/* Responsive cards; 13->17px, 9->12px, 10->13px. Keep original header/navigation untouched. */
+@media(max-width:620px){
+ #v51uTabbed #v42ClockPanel,#v51uTabbed #v42TextPanel,#v51uTabbed #v42WeatherPanel,
+ #v51uTabbed #v42SequencePanel,#v51uTabbed #v51hMaintenancePanel,#v51uTabbed #v51mShadowPanel,
+ #v51uTabbed #saveSection,#v51uTabbed #r31Quick,#r31Quick{padding:16px!important;margin-bottom:13px!important}
+ #v51uTabbed #v42ClockPanel .v43-layout,#v51uTabbed #v42WeatherPanel .v43-layout,
+ #v51uTabbed #v42ClockPanel .v44-field-grid,#v51uTabbed #v42WeatherPanel .v44-field-grid{gap:11px!important}
+ #v51uTabbed #v42ClockPanel .v44-weather-fields,#v51uTabbed #v42WeatherPanel .v44-weather-fields,
+ #v51uTabbed #v42TextPanel .v55x-r30-library,#r350TextLayout{padding:12px!important;margin:12px 0!important}
+ #v42Dock #v42QuickSave{font-size:15px!important}
+}
+/* All motion is confined to settings surfaces; never animate LCD pixel layers/handles. */
+#r31Quick button,#v42ClockPanel button,#v42TextPanel button,#v42WeatherPanel button,
+#v42SequencePanel button,#v51hMaintenancePanel button,#saveSection button,
+#v42Dock>button,#r294Actions button{
+ transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s var(--r410ui-ease)!important}
+#r31Quick button:active,#v42ClockPanel button:active,#v42TextPanel button:active,#v42WeatherPanel button:active,
+#v42SequencePanel button:active,#v51hMaintenancePanel button:active,#saveSection button:active,
+#v42Dock>button:active,#r294Actions button:active{transform:scale(.982)}
+@keyframes r410ui-panel-enter{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes r410ui-modal-enter{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes r410ui-modal-exit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(6px) scale(.99)}}
+@keyframes r410ui-list-flash{from{background-color:#e1f3fb}to{background-color:transparent}}
+@keyframes r410ui-toast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+body.v51o-view-edit:has([data-v42tab="clock"][aria-selected="true"]) #v42ClockPanel,
+body.v51o-view-edit:has([data-v42tab="message"][aria-selected="true"]) #v42TextPanel,
+body.v51o-view-edit:has([data-v42tab="weather"][aria-selected="true"]) #v42WeatherPanel,
+body.v51o-view-sequence #v42SequencePanel,
+body.v51o-view-maintenance #v51hMaintenancePanel{animation:r410ui-panel-enter .22s var(--r410ui-ease) both}
+#previewModal:not([hidden]) .preview-modal-bar,
+#v53aAnimationModal:not([hidden]) > div,
+#r322ImageManager:not([hidden]) .r322-dialog,
+#v51hPreviewLayer.show .v51h-inner{animation:r410ui-modal-enter .19s var(--r410ui-ease) both}
+#previewModal.r410ui-closing .preview-modal-bar,
+#v53aAnimationModal.r410ui-closing > div,
+#r322ImageManager.r410ui-closing .r322-dialog,
+#v51hPreviewLayer.r410ui-closing .v51h-inner{animation:r410ui-modal-exit .15s ease both!important}
+.r410ui-list-update{animation:r410ui-list-flash .35s ease both}
+#r410uiToast{position:fixed;bottom:calc(93px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147482000;max-width:min(92vw,390px);width:max-content;padding:10px 16px;background:#193f5d;color:white;border:1px solid #456e8b;box-shadow:0 8px 22px #102c4b37;border-radius:10px;font-size:13px;font-weight:750;line-height:1.4;pointer-events:none;text-align:center;animation:r410ui-toast .18s ease}
+#r410uiToast[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ #r31Quick button,#v42ClockPanel button,#v42TextPanel button,#v42WeatherPanel button,#v42SequencePanel button,
+ #v51hMaintenancePanel button,#saveSection button,#v42Dock>button,#r294Actions button{transition:none!important;transform:none!important}
+ body.v51o-view-edit:has([data-v42tab="clock"][aria-selected="true"]) #v42ClockPanel,
+ body.v51o-view-edit:has([data-v42tab="message"][aria-selected="true"]) #v42TextPanel,
+ body.v51o-view-edit:has([data-v42tab="weather"][aria-selected="true"]) #v42WeatherPanel,
+ body.v51o-view-sequence #v42SequencePanel,body.v51o-view-maintenance #v51hMaintenancePanel,
+ #previewModal:not([hidden]) .preview-modal-bar,#v53aAnimationModal:not([hidden])>div,
+ #r322ImageManager:not([hidden]) .r322-dialog,#v51hPreviewLayer.show .v51h-inner,
+ #r410uiToast,.r410ui-list-update{animation:none!important}
+}
+</style>
+<script id="r410ui-cards-motion-runtime">
+(function(){'use strict';
+ // Decoration only. Never replace R410 save/load/navigation/editing handlers.
+ const $=id=>document.getElementById(id),preview=$('previewSection');
+ if(!preview)return;
+ // R410 UI TUNE-03: summary strip removed from all editor tabs.
+ // Progressive disclosure: trim ONLY repetitive explanation, preserve source wording and full access.
+ const helps=['#v42WeatherPanel #v49IconPanel > p','#v42TextPanel #v55xR30Library .r30-body > p:not([id])',
+ '#v51hMaintenancePanel > p','#v42WeatherPanel .v51x-selector > small'];
+ let idx=0;
+ document.querySelectorAll(helps.join(',')).forEach(p=>{
+  if(p.textContent.trim().length<72||p.dataset.r410uiDone)return;
+  p.dataset.r410uiDone='1';p.id=p.id||'r410uiHelp'+(++idx);p.classList.add('r410ui-help-collapsed');
+  const btn=document.createElement('button');btn.type='button';btn.className='r410ui-more';btn.textContent='설명 더 보기';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',p.id);
+  p.insertAdjacentElement('afterend',btn);
+  btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')==='true';p.classList.toggle('r410ui-help-collapsed',open);p.classList.toggle('r410ui-help-expanded',!open);btn.setAttribute('aria-expanded',String(!open));btn.textContent=open?'설명 더 보기':'설명 접기';});
+ });
+ // Explicit modal close buttons: short exit motion then hand the same click to the ORIGINAL handler.
+ // Fail-open: no interception for reduced-motion, hidden panels or reentrant clicks.
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){
+  [['previewModalClose','previewModal'],['v53aModalClose','v53aAnimationModal'],
+   ['r322Close','r322ImageManager'],['v51hPreviewExit','v51hPreviewLayer']].forEach(([bid,pid])=>{
+    const b=$(bid),root=$(pid);if(!b||!root)return;
+    let replay=false,closing=false;
+    b.addEventListener('click',e=>{
+      if(replay){replay=false;return;}
+      if(closing||root.hidden||(!root.classList.contains('show')&&pid==='v51hPreviewLayer'))return;
+      closing=true;e.preventDefault();e.stopImmediatePropagation();root.classList.add('r410ui-closing');
+      window.setTimeout(()=>{root.classList.remove('r410ui-closing');closing=false;replay=true;b.click();},145);
+    },true);
+  });
+ }
+ // List actions get immediate tactile feedback. Report an update only after the existing DOM changes.
+ const toast=document.createElement('div');toast.id='r410uiToast';toast.hidden=true;toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
+ let toastTimer=0,lastActionAt=0;
+ function notice(t){toast.textContent=t;toast.hidden=false;window.clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>toast.hidden=true,1450);}
+ document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('#r294Actions [data-r294],#v13Add,#v13Delete,#r30Save,#r30Delete,#r30Overwrite,#r322Upload');
+  if(!b)return;
+  lastActionAt=Date.now();
+  // Do not claim saved/added/deleted before application confirms a DOM change.
+  notice('목록 변경을 처리하고 있습니다');
+ },true);
+ ['v13Canvas','r30Select','r322ImageList'].forEach(id=>{
+  const list=$(id);if(!list)return;
+  let pending=false;
+  new MutationObserver(()=>{
+   if(Date.now()-lastActionAt>8000||pending)return;pending=true;
+   window.requestAnimationFrame(()=>{pending=false;if(Date.now()-lastActionAt>8000)return;
+    list.classList.remove('r410ui-list-update');void list.offsetWidth;list.classList.add('r410ui-list-update');
+    notice('화면 목록이 업데이트됐습니다');lastActionAt=0;
+   });
+  }).observe(list,{childList:true,subtree:id!=='v13Canvas'});
+ });
+})();
+</script>
+<style id="ds-test-r410-tune04-time-date-safe-layout">
+/* TUNE-04: keep the R410 header, menu, preview, storage and controls untouched.
+   This panel lives inside #previewSection, not #v42ClockPanel.
+   Use actual host width, not viewport media rules alone. */
+#v32FormatPanel .v32formgrid.r389-clock-groups{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))!important;
+ gap:16px!important;
+ align-items:start!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups > .r389-clock-group{
+ min-width:0!important;width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;
+}
+#v32FormatPanel .r389-clock-group .r389-time-format-extra,
+#v32FormatPanel .r389-clock-group .r388-time-panel,
+#v32FormatPanel .r389-clock-group .r388-time-body,
+#v32FormatPanel .r389-clock-group .r388-time-grid{
+ box-sizing:border-box!important;max-width:100%!important;min-width:0!important;width:100%!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>label,
+#v32FormatPanel .r389-clock-group .r388-time-grid>label,
+#v32FormatPanel .r389-clock-group .r389-time-format-extra>label{
+ min-width:0!important;max-width:100%!important;overflow-wrap:normal!important;word-break:keep-all!important;
+}
+#v32FormatPanel .r389-clock-group select,
+#v32FormatPanel .r389-clock-group input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]){
+ box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;
+ gap:12px!important;
+}
+/* Force one column when the real container is narrow OR this is a phone in desktop-site mode. */
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column > .r389-clock-group{
+ grid-column:1/-1!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column .r388-time-grid{
+ grid-template-columns:minmax(0,1fr)!important;
+}
+@media(max-width:900px), (pointer:coarse){
+ #v32FormatPanel .v32formgrid.r389-clock-groups{grid-template-columns:minmax(0,1fr)!important;}
+ #v32FormatPanel .r389-clock-group .r388-time-grid{grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:480px){
+ #v32FormatPanel .r389-clock-group{padding:14px!important;}
+ #v32FormatPanel .r389-clock-group .r388-time-body{padding:12px!important;}
+ #v32FormatPanel .r389-clock-group .r389-time-format-extra{padding:11px!important;}
+}
+</style>
+<script id="ds-test-r410-tune04-layout-guard">
+(function(){'use strict';
+/* R389 creates the two cards at DOMContentLoaded. Use container width rather
+   than CSS viewport alone (Samsung Internet desktop view / page zoom). */
+var grid, observer, lastMode;
+function findAndWire(){
+ var node=document.querySelector('#v32FormatPanel .v32formgrid.r389-clock-groups');
+ if(!node)return;
+ if(grid===node){apply();return;}
+ if(observer)observer.disconnect();grid=node;lastMode=null;
+ if(typeof ResizeObserver==='function'){
+  observer=new ResizeObserver(apply);observer.observe(grid);
+ }
+ apply();
+}
+function apply(){
+ if(!grid||!grid.isConnected)return;
+ var width=grid.getBoundingClientRect().width||grid.clientWidth;
+ var w=Number(screen.width)||0,h=Number(screen.height)||0;
+ var phoneByScreen=(navigator.maxTouchPoints>0||/Android|iPhone|iPod/i.test(navigator.userAgent)) && w>0 && h>0 && Math.min(w,h)<720;
+ var phoneByUserAgent=/Android.+Mobile|iPhone|iPod|SamsungBrowser.+Mobile/i.test(navigator.userAgent);
+ var single=(width<880)||phoneByScreen||phoneByUserAgent;
+ if(lastMode===single)return;
+ lastMode=single;
+ grid.classList.toggle('ds-r410-single-column',single);
+ if(single){grid.style.setProperty('grid-template-columns','minmax(0, 1fr)','important');}
+ else{grid.style.removeProperty('grid-template-columns');}
+}
+function init(){findAndWire();
+ window.addEventListener('resize',apply,{passive:true});
+ window.visualViewport?.addEventListener('resize',apply,{passive:true});
+ window.addEventListener('orientationchange',apply,{passive:true});
+ /* A bounded retry covers delayed R389 setup, without re-running editor init. */
+ if(!grid){setTimeout(findAndWire,500);setTimeout(findAndWire,1600);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+<style id="ds-test-r410-tune05-flat-clock-controls">
+/* DS-TEST R410 UI TUNE-05: flatten ONLY the date/time configuration below
+   LCD preview. Do not style header, navigation, LCD stage, message or weather. */
+#v32FormatPanel{
+  background:#fff!important;border:1px solid #d8e3ec!important;
+  border-radius:12px!important;padding:14px!important;
+  box-shadow:none!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups{
+  gap:22px!important;align-items:start!important;
+}
+#v32FormatPanel .r389-clock-group{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;padding:0!important;margin:0!important;
+  min-width:0!important;gap:12px!important;
+}
+#v32FormatPanel .r389-clock-group>h3{
+  color:#224765!important;font-size:16px!important;font-weight:850!important;
+  line-height:1.35!important;margin:0 0 3px!important;
+}
+#v32FormatPanel .r389-clock-group>label{min-width:0!important;}
+#v32FormatPanel .r389-clock-group>label>select{
+  width:100%!important;min-width:0!important;min-height:44px!important;
+  border-color:#cbdbe7!important;background:#fff!important;
+}
+/* One outer card. Inner badge and 12-hour extras are sections, not nested cards. */
+#v32FormatPanel .r389-time-format-extra{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  padding:10px 0 2px!important;margin:0!important;box-shadow:none!important;
+  gap:8px!important;
+}
+#v32FormatPanel .r389-time-format-extra>strong{
+  color:#315574!important;font-size:13px!important;
+}
+#v32FormatPanel .r389-time-format-extra .r389-time-hint{
+  font-size:11px!important;color:#8191a1!important;line-height:1.4!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-panel{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;overflow:visible!important;
+  margin:3px 0 0!important;width:100%!important;min-width:0!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-panel>summary{
+  background:transparent!important;border:0!important;
+  border-top:1px solid #dce7ef!important;border-radius:0!important;
+  min-height:46px!important;padding:12px 2px!important;
+  color:#2b5a79!important;font-size:13.5px!important;font-weight:800!important;
+  line-height:1.45!important;white-space:normal!important;
+  word-break:keep-all!important;overflow-wrap:normal!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-panel[open]>summary{
+  border-bottom:1px solid #edf2f6!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  gap:12px!important;padding:13px 0 4px!important;
+  background:transparent!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>p{
+  display:none!important; /* repeated helper sentence under the visible section title */
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>label.r388-checkbox{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:10px!important;
+  min-height:43px!important;margin:0!important;padding:0!important;
+  font-size:14px!important;font-weight:750!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>label.r388-checkbox>input[type=checkbox]{
+  width:22px!important;height:22px!important;min-height:22px!important;
+  margin:0!important;flex:0 0 22px!important;
+}
+/* Consistent controls: color and opacity use full width, padding X/Y share a row. */
+#v32FormatPanel .r389-clock-group .r388-time-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:12px!important;row-gap:15px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;align-items:start!important;
+}
+/* Override TUNE-02/04's higher-specificity forced single-column grid only here. */
+#v51uTabbed #previewSection #v32FormatPanel #r389ClockTimeGroup .r388-time-grid,
+#v51uTabbed #previewSection #v32FormatPanel #r389ClockDateGroup .r388-time-grid,
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column .r389-clock-group .r388-time-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid>label{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:7px!important;
+  min-width:0!important;max-width:100%!important;width:100%!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  font-size:12.5px!important;font-weight:750!important;
+  color:#36546d!important;line-height:1.4!important;
+  word-break:keep-all!important;overflow-wrap:break-word!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid>label:nth-child(1),
+#v32FormatPanel .r389-clock-group .r388-time-grid>label:nth-child(2),
+#v32FormatPanel .r389-clock-group .r388-time-grid>label.r388-wide{
+  grid-column:1/-1!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid input[type=number],
+#v32FormatPanel .r389-clock-group .r388-time-grid input[type=text]{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;min-height:43px!important;
+  padding:8px 10px!important;font-size:15px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-title{
+  display:block;line-height:1.4;font-weight:750;color:#36546d;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line{
+  display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+  gap:10px!important;align-items:center!important;min-width:0!important;
+  width:100%!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>input[type=color]{
+  width:48px!important;min-width:48px!important;max-width:48px!important;
+  height:42px!important;min-height:42px!important;padding:3px!important;
+  flex:none!important;border-radius:8px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex{
+  box-sizing:border-box!important;display:flex!important;flex-wrap:nowrap!important;
+  align-items:center!important;gap:6px!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;margin:0!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex>span{
+  display:none!important; /* duplicate HTML color-code caption */
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex>input{
+  flex:1 1 80px!important;max-width:100%!important;min-width:0!important;
+  width:100%!important;height:42px!important;min-height:42px!important;
+  margin:0!important;padding:7px 8px!important;
+  font-size:13px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex>button{
+  flex:0 0 auto!important;width:auto!important;min-width:48px!important;
+  min-height:40px!important;height:40px!important;
+  margin:0!important;padding:6px 9px!important;white-space:nowrap!important;
+  border-radius:8px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-opacity-row{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  min-width:0!important;width:100%!important;gap:10px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-opacity-row>input[type=range]{
+  flex:1 1 auto!important;min-width:0!important;width:100%!important;
+  height:32px!important;min-height:32px!important;padding:0!important;
+}
+#v32FormatPanel .r389-clock-group .r388-opacity-row>output{
+  flex:0 0 49px!important;min-width:49px!important;text-align:right!important;
+  color:#345875!important;font-variant-numeric:tabular-nums!important;
+}
+/* Two labeled sections, separated by a line rather than boxed within boxes. */
+#v32FormatPanel .r389-clock-group + .r389-clock-group{
+  border-top:1px solid #dce7ef!important;padding-top:18px!important;
+}
+@media(min-width:1000px) and (pointer:fine){
+  #v32FormatPanel .r389-clock-group + .r389-clock-group{
+    border-top:0!important;border-left:1px solid #dce7ef!important;
+    padding-top:0!important;padding-left:18px!important;
+  }
+}
+@media(max-width:480px){
+  #v32FormatPanel{padding:12px!important;}
+  #v32FormatPanel .r389-clock-group{padding:0!important;}
+  #v32FormatPanel .r389-clock-group .r388-time-body{padding:11px 0 3px!important;}
+  #v32FormatPanel .r389-time-format-extra{padding:8px 0 0!important;}
+}
+</style>
+<script id="ds-test-r410-tune05-color-row-enhancement">
+(function(){'use strict';
+/* Presentation-only: retain the same input elements, IDs, event handlers,
+   onchange/preview behavior and Google Sheets data. Never clone controls. */
+function enhance(){
+ var panel=document.getElementById('v32FormatPanel');if(!panel)return;
+ ['r388TimeOptionsclock','r389DateBoxclock'].forEach(function(id){
+  var root=document.getElementById(id);if(!root)return;
+  var picker=root.querySelector('.r388-time-grid input[type="color"]');
+  var label=picker&&picker.closest('label');if(!label||label.dataset.r410t05==='1')return;
+  label.dataset.r410t05='1';
+  var titleNode=Array.from(label.childNodes).find(function(n){return n.nodeType===3&&n.textContent.trim();});
+  if(titleNode){var title=document.createElement('span');title.className='r410t05-color-title';title.textContent=titleNode.textContent.trim();label.replaceChild(title,titleNode);}
+  var line=document.createElement('div');line.className='r410t05-color-line';
+  var hex=label.querySelector('.v55p-hex');
+  line.appendChild(picker);if(hex)line.appendChild(hex);
+  label.appendChild(line);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance,{once:true});else enhance();
+})();
+</script>
+<style id="ds-test-r410-tune06-flat-weather-text">
+
+/* DS-TEST R410 UI TUNE-06: Weather + Message pages only.
+   Remove third-level decorative cards, retain their controls, headings,
+   grouping, preview canvas and all existing event handlers. */
+/* WEATHER: Keep the main weather screen and collapsible group frames.
+   Inner provider / diagnostics / icon / layout cards become borderless sections. */
+#v51uTabbed #v42WeatherPanel .r235-body > #r117WeatherDataControls,
+#v51uTabbed #v42WeatherPanel .r235-body > #v47LocationPanel,
+#v51uTabbed #v42WeatherPanel .r235-body .v42-refresh,
+#v51uTabbed #v42WeatherPanel .r235-body #r115SourceBox,
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics,
+#v51uTabbed #v42WeatherPanel .r234-body > #v49IconPanel,
+#v51uTabbed #v42WeatherPanel .r234-body > .v45-weather-background,
+#v51uTabbed #v42WeatherPanel .r234-body > .v44-weather-fields,
+#v51uTabbed #v42WeatherPanel .r234-body > .v51x-selector {
+  box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  margin:0!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r115SourceBox,
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics{
+  padding:12px 0!important;
+  color:#243f58!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r115SourceBox{padding-top:0!important;}
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics{
+  border-top:1px solid #dce6ef!important;
+  margin-top:2px!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body .v42-refresh{padding:0!important;}
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls{
+  display:grid!important;gap:10px!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls select,
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls input:not([type=checkbox]){
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls p,
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics p{
+  color:#65788a!important;line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body > #v47LocationPanel{
+  padding:0!important;
+}
+#v51uTabbed #v42WeatherPanel .r234-body > #v49IconPanel,
+#v51uTabbed #v42WeatherPanel .r234-body > .v45-weather-background,
+#v51uTabbed #v42WeatherPanel .r234-body > .v44-weather-fields,
+#v51uTabbed #v42WeatherPanel .r234-body > .v51x-selector{
+  padding:0!important;
+}
+/* MESSAGE: The scheduled library preview is CONTENT, not another card.
+   Preserve the 16:9 actual LCD frame, refresh button and status text. */
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  max-width:100%!important;margin:16px 0 10px!important;
+  padding:13px 0 0!important;border:0!important;
+  border-top:1px solid #dce6ef!important;
+  border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview h4{
+  margin:0 0 11px!important;color:#254961!important;
+  font-size:15px!important;font-weight:800!important;
+}
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryCanvas{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  border:1px solid #8fa9bf!important;
+}
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryInfo,
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel .r93-note{
+  color:#677c8d!important;font-size:12.5px!important;
+  line-height:1.55!important;overflow-wrap:anywhere!important;
+}
+/* Where the legacy text group wraps the library controls, do not nest another card. */
+#v51uTabbed #v42TextPanel .r150-group-body > #v55xR30Library{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;margin:0!important;
+}
+#v51uTabbed #v42TextPanel .r150-group-body > #v55xR30Library .r30-body{
+  padding:12px 0!important;
+}
+/* Keep actual form fields visually bounded; never remove input borders. */
+@media(max-width:620px){
+  #v51uTabbed #v42WeatherPanel .r235-body,
+  #v51uTabbed #v42WeatherPanel .r234-body{padding:13px!important;}
+  #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview{margin-top:14px!important;}
+  #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332PreviewRefresh{
+    width:auto!important;max-width:100%!important;
+  }
+}
+
+</style>
 </body></html>
