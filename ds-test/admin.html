@@ -9389,4 +9389,193 @@ function init(){findAndWire();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<style id="ds-test-r410-tune05-flat-clock-controls">
+/* DS-TEST R410 UI TUNE-05: flatten ONLY the date/time configuration below
+   LCD preview. Do not style header, navigation, LCD stage, message or weather. */
+#v32FormatPanel{
+  background:#fff!important;border:1px solid #d8e3ec!important;
+  border-radius:12px!important;padding:14px!important;
+  box-shadow:none!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups{
+  gap:22px!important;align-items:start!important;
+}
+#v32FormatPanel .r389-clock-group{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;padding:0!important;margin:0!important;
+  min-width:0!important;gap:12px!important;
+}
+#v32FormatPanel .r389-clock-group>h3{
+  color:#224765!important;font-size:16px!important;font-weight:850!important;
+  line-height:1.35!important;margin:0 0 3px!important;
+}
+#v32FormatPanel .r389-clock-group>label{min-width:0!important;}
+#v32FormatPanel .r389-clock-group>label>select{
+  width:100%!important;min-width:0!important;min-height:44px!important;
+  border-color:#cbdbe7!important;background:#fff!important;
+}
+/* One outer card. Inner badge and 12-hour extras are sections, not nested cards. */
+#v32FormatPanel .r389-time-format-extra{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  padding:10px 0 2px!important;margin:0!important;box-shadow:none!important;
+  gap:8px!important;
+}
+#v32FormatPanel .r389-time-format-extra>strong{
+  color:#315574!important;font-size:13px!important;
+}
+#v32FormatPanel .r389-time-format-extra .r389-time-hint{
+  font-size:11px!important;color:#8191a1!important;line-height:1.4!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-panel{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;overflow:visible!important;
+  margin:3px 0 0!important;width:100%!important;min-width:0!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-panel>summary{
+  background:transparent!important;border:0!important;
+  border-top:1px solid #dce7ef!important;border-radius:0!important;
+  min-height:46px!important;padding:12px 2px!important;
+  color:#2b5a79!important;font-size:13.5px!important;font-weight:800!important;
+  line-height:1.45!important;white-space:normal!important;
+  word-break:keep-all!important;overflow-wrap:normal!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-panel[open]>summary{
+  border-bottom:1px solid #edf2f6!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  gap:12px!important;padding:13px 0 4px!important;
+  background:transparent!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>p{
+  display:none!important; /* repeated helper sentence under the visible section title */
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>label.r388-checkbox{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:flex-start!important;gap:10px!important;
+  min-height:43px!important;margin:0!important;padding:0!important;
+  font-size:14px!important;font-weight:750!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>label.r388-checkbox>input[type=checkbox]{
+  width:22px!important;height:22px!important;min-height:22px!important;
+  margin:0!important;flex:0 0 22px!important;
+}
+/* Consistent controls: color and opacity use full width, padding X/Y share a row. */
+#v32FormatPanel .r389-clock-group .r388-time-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:12px!important;row-gap:15px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;align-items:start!important;
+}
+/* Override TUNE-02/04's higher-specificity forced single-column grid only here. */
+#v51uTabbed #previewSection #v32FormatPanel #r389ClockTimeGroup .r388-time-grid,
+#v51uTabbed #previewSection #v32FormatPanel #r389ClockDateGroup .r388-time-grid,
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column .r389-clock-group .r388-time-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid>label{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;gap:7px!important;
+  min-width:0!important;max-width:100%!important;width:100%!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  font-size:12.5px!important;font-weight:750!important;
+  color:#36546d!important;line-height:1.4!important;
+  word-break:keep-all!important;overflow-wrap:break-word!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid>label:nth-child(1),
+#v32FormatPanel .r389-clock-group .r388-time-grid>label:nth-child(2),
+#v32FormatPanel .r389-clock-group .r388-time-grid>label.r388-wide{
+  grid-column:1/-1!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid input[type=number],
+#v32FormatPanel .r389-clock-group .r388-time-grid input[type=text]{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-width:0!important;min-height:43px!important;
+  padding:8px 10px!important;font-size:15px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-title{
+  display:block;line-height:1.4;font-weight:750;color:#36546d;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line{
+  display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+  gap:10px!important;align-items:center!important;min-width:0!important;
+  width:100%!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>input[type=color]{
+  width:48px!important;min-width:48px!important;max-width:48px!important;
+  height:42px!important;min-height:42px!important;padding:3px!important;
+  flex:none!important;border-radius:8px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex{
+  box-sizing:border-box!important;display:flex!important;flex-wrap:nowrap!important;
+  align-items:center!important;gap:6px!important;width:100%!important;
+  max-width:100%!important;min-width:0!important;margin:0!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex>span{
+  display:none!important; /* duplicate HTML color-code caption */
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex>input{
+  flex:1 1 80px!important;max-width:100%!important;min-width:0!important;
+  width:100%!important;height:42px!important;min-height:42px!important;
+  margin:0!important;padding:7px 8px!important;
+  font-size:13px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid .r410t05-color-line>.v55p-hex>button{
+  flex:0 0 auto!important;width:auto!important;min-width:48px!important;
+  min-height:40px!important;height:40px!important;
+  margin:0!important;padding:6px 9px!important;white-space:nowrap!important;
+  border-radius:8px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-opacity-row{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  min-width:0!important;width:100%!important;gap:10px!important;
+}
+#v32FormatPanel .r389-clock-group .r388-opacity-row>input[type=range]{
+  flex:1 1 auto!important;min-width:0!important;width:100%!important;
+  height:32px!important;min-height:32px!important;padding:0!important;
+}
+#v32FormatPanel .r389-clock-group .r388-opacity-row>output{
+  flex:0 0 49px!important;min-width:49px!important;text-align:right!important;
+  color:#345875!important;font-variant-numeric:tabular-nums!important;
+}
+/* Two labeled sections, separated by a line rather than boxed within boxes. */
+#v32FormatPanel .r389-clock-group + .r389-clock-group{
+  border-top:1px solid #dce7ef!important;padding-top:18px!important;
+}
+@media(min-width:1000px) and (pointer:fine){
+  #v32FormatPanel .r389-clock-group + .r389-clock-group{
+    border-top:0!important;border-left:1px solid #dce7ef!important;
+    padding-top:0!important;padding-left:18px!important;
+  }
+}
+@media(max-width:480px){
+  #v32FormatPanel{padding:12px!important;}
+  #v32FormatPanel .r389-clock-group{padding:0!important;}
+  #v32FormatPanel .r389-clock-group .r388-time-body{padding:11px 0 3px!important;}
+  #v32FormatPanel .r389-time-format-extra{padding:8px 0 0!important;}
+}
+</style>
+<script id="ds-test-r410-tune05-color-row-enhancement">
+(function(){'use strict';
+/* Presentation-only: retain the same input elements, IDs, event handlers,
+   onchange/preview behavior and Google Sheets data. Never clone controls. */
+function enhance(){
+ var panel=document.getElementById('v32FormatPanel');if(!panel)return;
+ ['r388TimeOptionsclock','r389DateBoxclock'].forEach(function(id){
+  var root=document.getElementById(id);if(!root)return;
+  var picker=root.querySelector('.r388-time-grid input[type="color"]');
+  var label=picker&&picker.closest('label');if(!label||label.dataset.r410t05==='1')return;
+  label.dataset.r410t05='1';
+  var titleNode=Array.from(label.childNodes).find(function(n){return n.nodeType===3&&n.textContent.trim();});
+  if(titleNode){var title=document.createElement('span');title.className='r410t05-color-title';title.textContent=titleNode.textContent.trim();label.replaceChild(title,titleNode);}
+  var line=document.createElement('div');line.className='r410t05-color-line';
+  var hex=label.querySelector('.v55p-hex');
+  line.appendChild(picker);if(hex)line.appendChild(hex);
+  label.appendChild(line);
+ });
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance,{once:true});else enhance();
+})();
+</script>
 </body></html>
