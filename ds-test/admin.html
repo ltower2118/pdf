@@ -9294,4 +9294,99 @@ body.v51o-view-maintenance #v51hMaintenancePanel{animation:r410ui-panel-enter .2
  });
 })();
 </script>
+<!-- DS-TEST R410 UI TUNE-04: reliable mobile time/date settings layout -->
+<style id="ds-test-r410-tune04-time-date-safe-layout">
+/* TUNE-04: keep the R410 header, menu, preview, storage and controls untouched.
+   This panel lives inside #previewSection, not #v42ClockPanel.
+   Use actual host width, not viewport media rules alone. */
+#v32FormatPanel .v32formgrid.r389-clock-groups{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))!important;
+ gap:16px!important;
+ align-items:start!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups > .r389-clock-group{
+ min-width:0!important;width:100%!important;max-width:100%!important;
+ box-sizing:border-box!important;
+}
+#v32FormatPanel .r389-clock-group .r389-time-format-extra,
+#v32FormatPanel .r389-clock-group .r388-time-panel,
+#v32FormatPanel .r389-clock-group .r388-time-body,
+#v32FormatPanel .r389-clock-group .r388-time-grid{
+ box-sizing:border-box!important;max-width:100%!important;min-width:0!important;width:100%!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-body>label,
+#v32FormatPanel .r389-clock-group .r388-time-grid>label,
+#v32FormatPanel .r389-clock-group .r389-time-format-extra>label{
+ min-width:0!important;max-width:100%!important;overflow-wrap:normal!important;word-break:keep-all!important;
+}
+#v32FormatPanel .r389-clock-group select,
+#v32FormatPanel .r389-clock-group input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]){
+ box-sizing:border-box!important;min-width:0!important;max-width:100%!important;width:100%!important;
+}
+#v32FormatPanel .r389-clock-group .r388-time-grid{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;
+ gap:12px!important;
+}
+/* Force one column when the real container is narrow OR this is a phone in desktop-site mode. */
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column > .r389-clock-group{
+ grid-column:1/-1!important;
+}
+#v32FormatPanel .v32formgrid.r389-clock-groups.ds-r410-single-column .r388-time-grid{
+ grid-template-columns:minmax(0,1fr)!important;
+}
+@media(max-width:900px), (pointer:coarse){
+ #v32FormatPanel .v32formgrid.r389-clock-groups{grid-template-columns:minmax(0,1fr)!important;}
+ #v32FormatPanel .r389-clock-group .r388-time-grid{grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:480px){
+ #v32FormatPanel .r389-clock-group{padding:14px!important;}
+ #v32FormatPanel .r389-clock-group .r388-time-body{padding:12px!important;}
+ #v32FormatPanel .r389-clock-group .r389-time-format-extra{padding:11px!important;}
+}
+</style>
+<script id="ds-test-r410-tune04-layout-guard">
+(function(){'use strict';
+/* R389 creates the two cards at DOMContentLoaded. Use container width rather
+   than CSS viewport alone (Samsung Internet desktop view / page zoom). */
+var grid, observer, lastMode;
+function findAndWire(){
+ var node=document.querySelector('#v32FormatPanel .v32formgrid.r389-clock-groups');
+ if(!node)return;
+ if(grid===node){apply();return;}
+ if(observer)observer.disconnect();grid=node;lastMode=null;
+ if(typeof ResizeObserver==='function'){
+  observer=new ResizeObserver(apply);observer.observe(grid);
+ }
+ apply();
+}
+function apply(){
+ if(!grid||!grid.isConnected)return;
+ var width=grid.getBoundingClientRect().width||grid.clientWidth;
+ var w=Number(screen.width)||0,h=Number(screen.height)||0;
+ var phoneByScreen=(navigator.maxTouchPoints>0||/Android|iPhone|iPod/i.test(navigator.userAgent)) && w>0 && h>0 && Math.min(w,h)<720;
+ var phoneByUserAgent=/Android.+Mobile|iPhone|iPod|SamsungBrowser.+Mobile/i.test(navigator.userAgent);
+ var single=(width<880)||phoneByScreen||phoneByUserAgent;
+ if(lastMode===single)return;
+ lastMode=single;
+ grid.classList.toggle('ds-r410-single-column',single);
+ if(single){grid.style.setProperty('grid-template-columns','minmax(0, 1fr)','important');}
+ else{grid.style.removeProperty('grid-template-columns');}
+}
+function init(){findAndWire();
+ window.addEventListener('resize',apply,{passive:true});
+ window.visualViewport?.addEventListener('resize',apply,{passive:true});
+ window.addEventListener('orientationchange',apply,{passive:true});
+ /* A bounded retry covers delayed R389 setup, without re-running editor init. */
+ if(!grid){setTimeout(findAndWire,500);setTimeout(findAndWire,1600);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body></html>
