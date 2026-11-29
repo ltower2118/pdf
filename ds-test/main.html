@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | V55X-R414</title><style>*{box-sizing:border-box;}html,body{width:100%;height:100%;}body{margin:0;overflow:hidden;background:#17283b;color:#fff;font-family:Arial,"Malgun Gothic",sans-serif;}#bg,#shade{position:fixed;inset:0;}#bg{background-size:cover;background-position:center;background-repeat:no-repeat;}#shade{background:#000;pointer-events:none;}#time{position:fixed;max-width:98vw;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-weight:800;text-shadow:0 2px 16px #000a;font-variant-numeric:tabular-nums;}#date{position:fixed;max-width:98vw;white-space:nowrap;font-weight:700;text-shadow:0 2px 12px #000a;}.center{top:66%;left:50%;transform:translate(-50%,-50%);}.top-left{top:4%;left:3%;}.top-right{top:4%;right:3%;}.bottom-left{bottom:4%;left:3%;}.bottom-right{bottom:4%;right:3%;}#full{position:fixed;bottom:14px;right:14px;padding:10px;color:#fff;background:#0009;border:1px solid #fff8;border-radius:9px;opacity:0;cursor:pointer;}#full{pointer-events:none;transition:opacity .2s ease;z-index:90;}body.r199-full-hover:not(:fullscreen) #full,#full:focus-visible{opacity:1;pointer-events:auto;}html:fullscreen #full{opacity:0!important;pointer-events:none!important;}#exitFull{position:fixed;top:12px;right:12px;padding:10px 14px;background:#000b;color:white;border:1px solid #fff8;border-radius:8px;cursor:pointer;z-index:99;display:none;}body:fullscreen #full,body:fullscreen #exitFull,body:fullscreen #status{display:none!important;}html:fullscreen #full,html:fullscreen #exitFull,html:fullscreen #status{display:none!important;}#messageScreen{position:fixed;inset:0;align-items:center;justify-content:center;padding:5vw;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;font-weight:800;z-index:10;}#messageScreen .message-content{position:absolute;left:50%;top:50%;width:1728px;max-width:none;min-width:0;overflow-wrap:anywhere;transform-origin:center center;line-height:1.35;box-sizing:border-box;}#messageScreen.active{display:flex;}#messageScreen b,#messageScreen strong{font-weight:900;}#messageScreen u{text-decoration:underline;}#messageScreen mark{background:#fff176;color:#111;}#boot,#offline{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#111c2e;color:#fff;padding:7vw;transition:opacity .65s ease;}#boot .spinner{width:54px;height:54px;border:5px solid #ffffff30;border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:24px;}@keyframes spin{to{transform:rotate(360deg);}}#boot.hide{opacity:0;pointer-events:none;}#offline{display:none;z-index:70;background:#15233a;font-weight:750;font-size:clamp(25px,4.3vw,70px);line-height:1.6;white-space:pre-line;}#offline.visible{display:flex;}#offline small{font-size:clamp(14px,1.5vw,22px);font-weight:400;color:#c5d0df;margin-top:25px;}#status{position:fixed;bottom:12px;left:12px;font-size:12px;color:#fff9;}#versionTag{position:fixed;top:10px;right:12px;font:12px Arial,sans-serif;pointer-events:none;}html:fullscreen #versionTag{display:none!important;}#messageBlocks{position:fixed;inset:0;z-index:11;display:none;pointer-events:none;overflow:hidden;}#messageBlocks.active{display:block;}#messageBlocks .lcd-block{position:absolute;box-sizing:border-box;padding:8px;transform:translate(-50%,-50%);line-height:1.2;white-space:pre-wrap;overflow:visible;}:root{--lcd-transition-ms:700ms;--lcd-shift:64px;}#bg,#shade,#time,#date,#messageScreen,#messageBlocks{transition:opacity var(--lcd-transition-ms) ease-in-out,translate var(--lcd-transition-ms) ease-in-out;will-change:opacity,translate;}#messageScreen,#messageBlocks{display:block!important;visibility:visible;opacity:0;pointer-events:none;translate:0 0;}#messageScreen{display:flex!important;}body[data-lcd-screen="message"] #bg,body[data-lcd-screen="message"] #shade,
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | V55X-R415</title><style>*{box-sizing:border-box;}html,body{width:100%;height:100%;}body{margin:0;overflow:hidden;background:#17283b;color:#fff;font-family:Arial,"Malgun Gothic",sans-serif;}#bg,#shade{position:fixed;inset:0;}#bg{background-size:cover;background-position:center;background-repeat:no-repeat;}#shade{background:#000;pointer-events:none;}#time{position:fixed;max-width:98vw;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;font-weight:800;text-shadow:0 2px 16px #000a;font-variant-numeric:tabular-nums;}#date{position:fixed;max-width:98vw;white-space:nowrap;font-weight:700;text-shadow:0 2px 12px #000a;}.center{top:66%;left:50%;transform:translate(-50%,-50%);}.top-left{top:4%;left:3%;}.top-right{top:4%;right:3%;}.bottom-left{bottom:4%;left:3%;}.bottom-right{bottom:4%;right:3%;}#full{position:fixed;bottom:14px;right:14px;padding:10px;color:#fff;background:#0009;border:1px solid #fff8;border-radius:9px;opacity:0;cursor:pointer;}#full{pointer-events:none;transition:opacity .2s ease;z-index:90;}body.r199-full-hover:not(:fullscreen) #full,#full:focus-visible{opacity:1;pointer-events:auto;}html:fullscreen #full{opacity:0!important;pointer-events:none!important;}#exitFull{position:fixed;top:12px;right:12px;padding:10px 14px;background:#000b;color:white;border:1px solid #fff8;border-radius:8px;cursor:pointer;z-index:99;display:none;}body:fullscreen #full,body:fullscreen #exitFull,body:fullscreen #status{display:none!important;}html:fullscreen #full,html:fullscreen #exitFull,html:fullscreen #status{display:none!important;}#messageScreen{position:fixed;inset:0;align-items:center;justify-content:center;padding:5vw;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;font-weight:800;z-index:10;}#messageScreen .message-content{position:absolute;left:50%;top:50%;width:1728px;max-width:none;min-width:0;overflow-wrap:anywhere;transform-origin:center center;line-height:1.35;box-sizing:border-box;}#messageScreen.active{display:flex;}#messageScreen b,#messageScreen strong{font-weight:900;}#messageScreen u{text-decoration:underline;}#messageScreen mark{background:#fff176;color:#111;}#boot,#offline{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#111c2e;color:#fff;padding:7vw;transition:opacity .65s ease;}#boot .spinner{width:54px;height:54px;border:5px solid #ffffff30;border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;margin-bottom:24px;}@keyframes spin{to{transform:rotate(360deg);}}#boot.hide{opacity:0;pointer-events:none;}#offline{display:none;z-index:70;background:#15233a;font-weight:750;font-size:clamp(25px,4.3vw,70px);line-height:1.6;white-space:pre-line;}#offline.visible{display:flex;}#offline small{font-size:clamp(14px,1.5vw,22px);font-weight:400;color:#c5d0df;margin-top:25px;}#status{position:fixed;bottom:12px;left:12px;font-size:12px;color:#fff9;}#versionTag{position:fixed;top:10px;right:12px;font:12px Arial,sans-serif;pointer-events:none;}html:fullscreen #versionTag{display:none!important;}#messageBlocks{position:fixed;inset:0;z-index:11;display:none;pointer-events:none;overflow:hidden;}#messageBlocks.active{display:block;}#messageBlocks .lcd-block{position:absolute;box-sizing:border-box;padding:8px;transform:translate(-50%,-50%);line-height:1.2;white-space:pre-wrap;overflow:visible;}:root{--lcd-transition-ms:700ms;--lcd-shift:64px;}#bg,#shade,#time,#date,#messageScreen,#messageBlocks{transition:opacity var(--lcd-transition-ms) ease-in-out,translate var(--lcd-transition-ms) ease-in-out;will-change:opacity,translate;}#messageScreen,#messageBlocks{display:block!important;visibility:visible;opacity:0;pointer-events:none;translate:0 0;}#messageScreen{display:flex!important;}body[data-lcd-screen="message"] #bg,body[data-lcd-screen="message"] #shade,
 body[data-lcd-screen="message"] #time,body[data-lcd-screen="message"] #date{opacity:0!important;}body[data-lcd-screen="clock"] #messageScreen,body[data-lcd-screen="clock"] #messageBlocks{opacity:0!important;}body[data-lcd-screen="message"] #messageScreen.active,body[data-lcd-screen="message"] #messageBlocks.active{opacity:1!important;}body[data-lcd-effect="slide"][data-lcd-screen="message"] #bg,
 body[data-lcd-effect="slide"][data-lcd-screen="message"] #shade,
 body[data-lcd-effect="slide"][data-lcd-screen="message"] #time,
@@ -489,7 +489,13 @@ window.r388TimeUI={defaults,keys,normalize,format,apply,dateKeys,normalizeDate,a
   text-align:inherit!important;
   text-decoration:inherit;
 }
-</style></head><body><div id="bg"></div><div id="shade"></div><div id="r185Clock"><div class="r185-period"><span class="r185-am">AM</span><span class="r185-pm">PM</span></div><div class="r185-time">10:10</div><div class="r185-line"></div><div class="r185-date"><span class="r185-weekday">목</span><span class="r185-day">24</span></div></div><div id="time"></div><div id="date"></div><div id="clockWeather" aria-live="off"></div><div id="r109ClockText" class="r109-lcd-text"></div><div id="r109WeatherText" class="r109-lcd-text"></div><div id="weatherScreen" aria-live="off"><div id="r179WeatherClock"><div id="r179WeatherTime"></div><div id="r179WeatherDate"></div></div></div><div id="messageScreen" aria-live="polite"></div><div id="messageBlocks"></div><div id="v52yMessageClock" aria-hidden="true"><div id="v52yMessageTime"></div><div id="v52yMessageDate"></div></div><div id="v51hMaintenance" aria-hidden="true"><div class="v51h-inner"><div class="v51h-title" id="v51kMaintenanceTitle">안내 말씀</div><div class="v51h-body" id="v51hMaintenanceText"></div></div></div><div id="versionTag">DS-TEST · V55X-R414</div><div id="wxDebugV40" role="status">R59 날씨 진단 시작
+</style><style id="r415-separated-ticker-main-style">
+#r371Ticker.r415-separated{overflow:hidden;box-sizing:border-box;isolation:isolate}
+#r371Ticker.r415-separated .r371-label,#r371Ticker.r415-separated .r371-topline{display:none!important}
+#r371Ticker .r415-viewport[hidden]{display:none!important}
+#r371Ticker .r415-viewport{position:absolute;display:block;overflow:hidden;box-sizing:border-box;pointer-events:none;isolation:isolate}
+#r371Ticker .r415-viewport .r371-moving{left:0;right:auto}
+</style></head><body><div id="bg"></div><div id="shade"></div><div id="r185Clock"><div class="r185-period"><span class="r185-am">AM</span><span class="r185-pm">PM</span></div><div class="r185-time">10:10</div><div class="r185-line"></div><div class="r185-date"><span class="r185-weekday">목</span><span class="r185-day">24</span></div></div><div id="time"></div><div id="date"></div><div id="clockWeather" aria-live="off"></div><div id="r109ClockText" class="r109-lcd-text"></div><div id="r109WeatherText" class="r109-lcd-text"></div><div id="weatherScreen" aria-live="off"><div id="r179WeatherClock"><div id="r179WeatherTime"></div><div id="r179WeatherDate"></div></div></div><div id="messageScreen" aria-live="polite"></div><div id="messageBlocks"></div><div id="v52yMessageClock" aria-hidden="true"><div id="v52yMessageTime"></div><div id="v52yMessageDate"></div></div><div id="v51hMaintenance" aria-hidden="true"><div class="v51h-inner"><div class="v51h-title" id="v51kMaintenanceTitle">안내 말씀</div><div class="v51h-body" id="v51hMaintenanceText"></div></div></div><div id="versionTag">DS-TEST · V55X-R415</div><div id="wxDebugV40" role="status">R59 날씨 진단 시작
 서버 설정을 불러오는 중입니다.</div><div id="status"></div><div id="offline"><span>인터넷 연결이 안 됩니다.
 조만간 복구하겠습니다.</span><small id="offlineHint">연결 상태를 확인하고 있습니다.</small></div><div id="boot"><div class="spinner"></div><div>LCD 화면을 준비하고 있습니다...</div></div><button id="full">⛶ 전체화면</button><button id="exitFull" type="button" aria-label="전체화면 종료">× 종료</button><script>
 window.addEventListener('error',function(e){
@@ -2047,19 +2053,21 @@ window.r400TickerMarquee=(function(){'use strict';
   'us-market':{tag:'INFO',fg:'#ffffff',bg:'#122b45',tagBg:'#098d82',tagFg:'#ffffff',},
   'eu-minimal':{tag:'안내',fg:'#283544',bg:'#ffffff',tagBg:'#aa1e2e',tagFg:'#ffffff'},
   'eu-blue':{tag:'INFO',fg:'#193e5e',bg:'#eef7fc',tagBg:'#1485ad',tagFg:'#ffffff'},
+  'separated-ticker':{name:'분리형 티커',tag:'',fg:'#ffffff',bg:'#e36b23',tagBg:'transparent',tagFg:'#ffffff'},
   'transparent-scroll':{name:'\uD22C\uBA85 \uC2A4\uD06C\uB864',tag:'',fg:'#ffffff',bg:'#081827',tagBg:'transparent',tagFg:'#ffffff'},
  };
  const planner=window.r372TickerPlan;
  const num=(v,lo,hi,f)=>Number.isFinite(Number(v))&&String(v).trim()!==''?Math.min(hi,Math.max(lo,Number(v))):f;
  const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v):f;
  let identity='',motion=null,frameMode='',itemIndex=-1,phaseAt=0,lastPlan=null,starts=0;
+ const r415Viewport=document.createElement('div');r415Viewport.className='r415-viewport';r415Viewport.hidden=true;bar.appendChild(r415Viewport);
  const moving=bar.querySelector('.r371-moving'),label=bar.querySelector('.r371-label'),top=bar.querySelector('.r371-topline');
- function stopMotion(){if(motion){try{motion.cancel()}catch(_){ }motion=null;}moving.getAnimations().forEach(a=>{if(a!==motion)try{a.cancel()}catch(_){}});window.r400TickerMarquee.stop(bar);moving.style.animation='none';}
+ function stopMotion(){if(motion){try{motion.cancel()}catch(_){ }motion=null;}moving.getAnimations().forEach(a=>{if(a!==motion)try{a.cancel()}catch(_){}});window.r400TickerMarquee.stop(bar);window.r400TickerMarquee.stop(r415Viewport);moving.style.animation='none';}
  function onPositionFrame(){
   // R400: enter from the right edge, never snap back in the middle.
   moving.style.left='0px';moving.style.right='auto';moving.style.width='max-content';
   moving.style.opacity='1';moving.style.animation='none';
-  window.r400TickerMarquee.start(bar,moving,{speed:num(lastPlan?.speed,20,200,75)});
+  window.r400TickerMarquee.start(moving.parentElement===r415Viewport?r415Viewport:bar,moving,{speed:num(lastPlan?.speed,20,200,75)});
   starts++;
  }
  function chooseGroup(i,fx,groups,holdSeconds){
@@ -2077,6 +2085,24 @@ window.r400TickerMarquee=(function(){'use strict';
   if(moving.animate&&fx!=='static')motion=moving.animate(keyframes,{duration:fx==='flip'?850:650,easing:'ease-out',fill:'both'});
   else moving.style.transform='translateY(-50%)';
  }
+
+ function r415Geometry(c,separate,font){
+  const scaled=v=>Math.round(v/1080*10000)/100+'vh';
+  if(!separate){
+   if(moving.parentElement!==bar)bar.appendChild(moving);
+   r415Viewport.hidden=true;
+   for(const k of ['left','right','width','bottom','borderRadius','border','boxShadow'])bar.style.removeProperty(k);
+   return;
+  }
+  const width=num(c.tickerSeparateWidth,40,100,92),height=num(c.tickerSeparateHeight,40,240,108),bottom=num(c.tickerSeparateBottom,0,140,18);
+  const radius=num(c.tickerSeparateRadius,0,90,17),padX=num(c.tickerSeparatePaddingX,0,100,24),padY=num(c.tickerSeparatePaddingY,0,45,10),border=num(c.tickerSeparateBorderWidth,0,12,2);
+  bar.style.left=((100-width)/2)+'%';bar.style.right='auto';bar.style.width=width+'%';bar.style.bottom=scaled(bottom);bar.style.height=scaled(height);bar.style.borderRadius=scaled(radius);
+  bar.style.border=scaled(border)+' solid '+hex(c.tickerSeparateBorderColor,'#ffffff');bar.style.boxShadow='0 8px 30px rgba(0,0,0,.25)';
+  r415Viewport.hidden=false;
+  r415Viewport.style.inset=scaled(Math.min(padY,Math.max(0,(height-font*1.15)/2)))+' '+scaled(padX);
+  r415Viewport.style.borderRadius=scaled(Math.max(0,radius-padX));
+  if(moving.parentElement!==r415Viewport)r415Viewport.appendChild(moving);
+ }
  function sync(){
   const c=typeof config==='object'&&config?config:{};
   const p=planner.plan(c,new Date());lastPlan={...p,speed:c.tickerSpeed};
@@ -2086,17 +2112,19 @@ window.r400TickerMarquee=(function(){'use strict';
   const effect=design==='transparent-scroll'?'scroll':(['scroll','flip','fade','slide','static'].includes(c.tickerEffect)?c.tickerEffect:'scroll');
   const font=num(c.tickerFontSize,24,90,44),speed=num(c.tickerSpeed,20,200,75);
   const hold=num(c.tickerHoldSeconds,3,30,7),color=hex(c.tickerColor,t.fg),bg=hex(c.tickerBackground,t.bg);
-  const transparent=design==='transparent-scroll',opacity=num(c.tickerBackgroundOpacity,0,100,0);
-  const bgCss=transparent?'rgba('+[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)).join(',')+','+(opacity/100).toFixed(3)+')':bg;
+  const transparent=design==='transparent-scroll',separate=design==='separated-ticker',opacity=num(c.tickerBackgroundOpacity,0,100,0);
+  const bgCss=(transparent||separate)?'rgba('+[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)).join(',')+','+(opacity/100).toFixed(3)+')':bg;
   const pieces=planner.groups(text),groups=pieces.length?pieces:[''];
   const lineCount=effect==='scroll'?1:Math.min(3,Math.max(...groups.map(g=>g.split('\n').length),1));
   const customLabel=String(c.tickerLabelText||'').trim().slice(0,18);
-  const signature=JSON.stringify([text,design,effect,font,speed,hold,color,bg,transparent?opacity:null,customLabel]);
+  const separateKeys=separate?[c.tickerSeparateWidth,c.tickerSeparateHeight,c.tickerSeparateBottom,c.tickerSeparateRadius,c.tickerSeparatePaddingX,c.tickerSeparatePaddingY,c.tickerSeparateBorderWidth,c.tickerSeparateBorderColor]:[];
+  const signature=JSON.stringify([text,design,effect,font,speed,hold,color,bg,(transparent||separate)?opacity:null,customLabel,...separateKeys]);
   if(signature!==identity){
    stopMotion();identity=signature;frameMode='';itemIndex=-1;phaseAt=Date.now();
    bar.hidden=false;bar.classList.toggle('r371-two-line',!!t.top);bar.classList.toggle('r372-card-mode',effect!=='scroll');
-   bar.style.backgroundColor=bgCss;bar.classList.toggle('r413-transparent',transparent);label.style.display=transparent?'none':'';
+   bar.style.backgroundColor=bgCss;bar.classList.toggle('r413-transparent',transparent);bar.classList.toggle('r415-separated',separate);label.style.display=transparent||separate?'none':'';
    bar.style.height='clamp(42px,'+(Math.min(29,((font*1.22*lineCount+(t.top?54:25))/1080*100))).toFixed(2)+'vh,'+(effect==='scroll'?132:300)+'px)';
+   r415Geometry(c,separate,font);
    label.textContent=customLabel||t.tag;label.style.color=t.tagFg;label.style.background=t.tagBg;
    label.style.fontSize='clamp(12px,'+(font*.5/1080*100).toFixed(2)+'vh,40px)';
    top.hidden=!t.top;if(t.top)top.textContent=t.top;
