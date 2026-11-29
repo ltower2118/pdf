@@ -1321,7 +1321,7 @@ window.r388TimeUI={defaults,keys,normalize,format,apply,dateKeys,normalizeDate,a
   <label><input id="messageShadow" type="checkbox" checked> 문자 화면 그림자</label>
  </div>
 </section>
-<section id="saveSection"><details id="v52tDiagBox"><summary>LCD 연결·복구 기록 (이 기기)</summary><p class="v52tNote">같은 브라우저/WebView 저장공간에 기록된 최근 25건입니다. 다른 기기의 오류는 여기에서 확인할 수 없습니다.</p><div id="v52tDiagText">기록 확인 중…</div><button type="button" id="v52tDiagReload">기록 새로고침</button></details><h2>설정 저장</h2><label>관리자 키 (최초 한 번 입력)</label><div class="r209-key-wrap"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Apps Script setup() 실행 로그의 관리자 키"><button type="button" id="r209ShowKey" aria-label="관리자 키 보기" aria-pressed="false" title="관리자 키 표시">👁</button></div><p id="r209KeyHint" style="margin:6px 0;color:#65758b;font-size:12px">관리자 키는 서버 Apps Script에 등록된 키와 정확히 같아야 합니다. 이전에 기억된 키가 다르면 지우고 다시 입력하세요.</p><label><input id="remember" type="checkbox">이 PC에 관리자 키 기억</label><div class="buttons"><button id="save">💾 설정 저장 · LCD 자동 반영</button><a class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener">LCD 화면 보기</a><button id="load" class="secondary">↻ 현재 적용 설정 불러오기</button><button id="clear" class="secondary">관리자 키 지우기</button><a class="btn secondary" href="main.html?testOffline=1&amp;v=V55X-R389" target="_blank" rel="noopener">인터넷 장애 화면 테스트</a></div><p id="status" role="status">연결 확인 중...</p><div id="v51bVerifyRow" hidden style="margin-top:10px"><button id="v51bVerifyOnly" type="button" class="secondary">🔎 저장 결과만 다시 확인 (재저장 안 함)</button><p style="font-size:12px">서버 응답이 지연되었을 때 사용하세요. 저장 요청을 다시 보내지 않습니다.</p></div><details id="saveDiagnostics" style="display:none;margin-top:10px"><summary>저장 진단 보기</summary><pre id="saveDiagnosticText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f4f7fb;padding:10px;border-radius:8px"></pre></details></section><div id="v42Dock" aria-label="빠른 작업"><button id="v42QuickSave" type="button">💾 저장 · 반영</button><a id="v46QuickView" class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener" aria-label="LCD 화면 보기">▣ LCD 보기</a><button id="v42QuickLoad" type="button" class="secondary">↻ 현재 적용 설정 불러오기</button></div><footer id="v51mCopyright" style="text-align:center;padding:23px 8px 10px;color:#64748b;font-size:13px;letter-spacing:.2px">Made by ai &amp; hayousin</footer></main>
+<section id="saveSection"><details id="v52tDiagBox"><summary>LCD 연결·복구 기록 (이 기기)</summary><p class="v52tNote">같은 브라우저/WebView 저장공간에 기록된 최근 25건입니다. 다른 기기의 오류는 여기에서 확인할 수 없습니다.</p><div id="v52tDiagText">기록 확인 중…</div><button type="button" id="v52tDiagReload">기록 새로고침</button></details><h2>설정 저장</h2><label>관리자 키 (최초 한 번 입력)</label><div class="r209-key-wrap"><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Apps Script setup() 실행 로그의 관리자 키"><button type="button" id="r209ShowKey" aria-label="관리자 키 보기" aria-pressed="false" title="관리자 키 표시">👁</button></div><p id="r209KeyHint" style="margin:6px 0;color:#65758b;font-size:12px">관리자 키는 서버 Apps Script에 등록된 키와 정확히 같아야 합니다. 이전에 기억된 키가 다르면 지우고 다시 입력하세요.</p><label><input id="remember" type="checkbox">이 PC에 관리자 키 기억</label><div class="buttons"><button id="save">💾 설정 저장 · LCD 자동 반영</button><a class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener">LCD 화면 보기</a><button id="load" class="secondary">↻ 현재 적용 설정 불러오기</button><button id="clear" class="secondary">관리자 키 지우기</button><a class="btn secondary" href="main.html?testOffline=1&amp;v=V55X-R389" target="_blank" rel="noopener">인터넷 장애 화면 테스트</a></div><p id="status" role="status">연결 확인 중...</p><div id="v51bVerifyRow" hidden style="margin-top:10px"><button id="v51bVerifyOnly" type="button" class="secondary">🔎 저장 결과만 다시 확인 (재저장 안 함)</button><p style="font-size:12px">서버 응답이 지연되었을 때 사용하세요. 저장 요청을 다시 보내지 않습니다.</p><button id="v51bResolvePending" type="button" class="secondary" style="margin-top:8px;background:#fff3df!important;border:1px solid #e4bd76!important;color:#6b451a!important">↻ 완료된 이전 저장 확인 종료 · 새 저장 준비</button><p style="font-size:12px;color:#735d41;margin:6px 0 0">이전 저장은 완료됐지만 서버 저장값이 달라 새 저장이 막힌 경우 사용합니다. 서버의 요청 번호가 일치할 때만 확인을 종료하며, 자동 재저장하지 않습니다.</p></div><details id="saveDiagnostics" style="display:none;margin-top:10px"><summary>저장 진단 보기</summary><pre id="saveDiagnosticText" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f4f7fb;padding:10px;border-radius:8px"></pre></details></section><div id="v42Dock" aria-label="빠른 작업"><button id="v42QuickSave" type="button">💾 저장 · 반영</button><a id="v46QuickView" class="btn secondary" href="main.html?v=V55X-R410" target="_blank" rel="noopener" aria-label="LCD 화면 보기">▣ LCD 보기</a><button id="v42QuickLoad" type="button" class="secondary">↻ 현재 적용 설정 불러오기</button></div><footer id="v51mCopyright" style="text-align:center;padding:23px 8px 10px;color:#64748b;font-size:13px;letter-spacing:.2px">Made by ai &amp; hayousin</footer></main>
 <style id="r130-test-style">#v53aAnimationModal .v53a-picks{max-height:32vh;overflow:auto}#r130TestNote{margin:8px 0;padding:10px 12px;border-radius:9px;background:#e9f4ff;color:#173e67;font-size:13px;line-height:1.5}#r130TestLaunch{margin:9px 0;background:#173a70;color:#fff}#v53aStage .r129-landscape{object-fit:cover}#v53aStage #wx50Scene{position:absolute;inset:0;overflow:hidden}#v53aStage .v53a-overlay{z-index:10;pointer-events:none}</style>
 <div id="r130TestNote">12종 날씨와 일출·일몰을 현재 시각에 관계없이 테스트할 수 있습니다. 테스트 결과는 실제 LCD·서버 설정에 저장되지 않습니다.</div>
 <button type="button" id="r130TestLaunch">12종 날씨 · 일출/일몰 테스트 열기</button>
@@ -1547,7 +1547,7 @@ async function v51bVerifyOnly(){
   const got=await getRemote(30000);
   if(String(got.version)===pending.id){
    const differences=compareSavedSettingsV29(pending.want,got);
-   if(differences.length){v30Diagnostic('V51K 서버 접수 정보: '+JSON.stringify(state)+'\n서버 저장 요청 번호는 일치하지만 설정 차이가 있습니다:\n'+differences.join('\n'));message('저장 요청은 반영되었지만 일부 값이 다릅니다. 저장 진단을 확인하세요.','error');return;}
+   if(differences.length){v30Diagnostic('V51K 서버 접수 정보: '+JSON.stringify(state)+'\n서버 저장 요청 번호는 일치하지만 설정 차이가 있습니다:\n'+differences.join('\n'));message('이전 저장 요청은 완료됐지만 값이 다릅니다. 서버 코드를 업데이트했다면 「완료된 이전 저장 확인 종료 · 새 저장 준비」로 이전 요청을 종료한 뒤 새로 저장하세요.','error');return;}
    // Preserve any changes made in the editor since the original request.
    const editingChanged=JSON.stringify(v30Snapshot())!==JSON.stringify(pending.want);
    if(!editingChanged){fill(got);unsavedChanges=false;try{v39WeatherDirty=false}catch(_){}}
@@ -1570,6 +1570,37 @@ async function v51bVerifyOnly(){
  finally{btn.disabled=false;}
 }
 $('v51bVerifyOnly').onclick=v51bVerifyOnly;
+// R410 UI TUNE-07: End tracking only for a request that the server has
+// demonstrably completed. Never resubmit from this recovery control.
+async function v51bResolveVerifiedPending(){
+ const pending=v51bPending;
+ if(!pending)return message('종료할 이전 저장 요청이 없습니다.');
+ if(savingNow)return message('저장 확인 중에는 종료할 수 없습니다.','error');
+ const button=$('v51bResolvePending');
+ if(button)button.disabled=true;
+ try{
+  const got=await getRemote(30000);
+  if(String(got.version)!==String(pending.id)){
+   v30Diagnostic('이전 저장 확인 종료 보류\n기존 요청 번호: '+pending.id+'\n현재 서버 번호: '+String(got.version||'없음')+'\n다른 저장 요청이 감지됐으므로 임의로 확인을 종료하지 않았습니다.');
+   message('현재 서버 요청 번호가 달라 이전 저장을 안전하게 종료할 수 없습니다. 저장 진단을 확인하세요.','error');
+   return;
+  }
+  const differences=compareSavedSettingsV29(pending.want,got);
+  if(!differences.length){
+   v51bClearPending();
+   message('기존 저장 요청은 이미 정상 반영됐습니다. 새로운 설정을 저장할 수 있습니다.','ok');
+   return;
+  }
+  const summary=differences.slice(0,3).join('\n');
+  if(!confirm('이전 요청은 서버에서 처리됐지만 저장값이 일부 다릅니다.\n\n'+summary+'\n\n이전 저장 확인만 종료하고 현재 화면의 편집값을 유지할까요?\n새 저장은 자동으로 실행되지 않습니다.'))return;
+  v51bClearPending();
+  unsavedChanges=true; // Protect the editor against background synchronization.
+  v30Diagnostic('TUNE-07 이전 저장 요청 종료\n이전 요청: '+pending.id+'\n현재 서버 요청: '+String(got.version)+'\n차이: '+differences.join(' / ')+'\n현재 편집값을 보존했습니다. 새 저장 버튼을 눌러야 서버에 반영됩니다.');
+  message('이전 저장 확인을 종료했습니다. 현재 편집값은 유지됐습니다. 날짜 크기를 확인하고 「저장·반영」을 새로 누르세요.','error');
+ }catch(e){message('이전 저장 확인 종료 실패: '+String(e.message||e),'error');}
+ finally{if(button)button.disabled=false;}
+}
+$('v51bResolvePending').onclick=v51bResolveVerifiedPending;
 v51bRestorePending();
 function sleep(t){return new Promise(r=>setTimeout(r,t))}
 function submitSaveForm(payload){
