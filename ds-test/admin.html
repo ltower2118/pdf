@@ -9578,4 +9578,102 @@ function enhance(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',enhance,{once:true});else enhance();
 })();
 </script>
+
+<style id="ds-test-r410-tune06-flat-weather-text">
+
+/* DS-TEST R410 UI TUNE-06: Weather + Message pages only.
+   Remove third-level decorative cards, retain their controls, headings,
+   grouping, preview canvas and all existing event handlers. */
+/* WEATHER: Keep the main weather screen and collapsible group frames.
+   Inner provider / diagnostics / icon / layout cards become borderless sections. */
+#v51uTabbed #v42WeatherPanel .r235-body > #r117WeatherDataControls,
+#v51uTabbed #v42WeatherPanel .r235-body > #v47LocationPanel,
+#v51uTabbed #v42WeatherPanel .r235-body .v42-refresh,
+#v51uTabbed #v42WeatherPanel .r235-body #r115SourceBox,
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics,
+#v51uTabbed #v42WeatherPanel .r234-body > #v49IconPanel,
+#v51uTabbed #v42WeatherPanel .r234-body > .v45-weather-background,
+#v51uTabbed #v42WeatherPanel .r234-body > .v44-weather-fields,
+#v51uTabbed #v42WeatherPanel .r234-body > .v51x-selector {
+  box-sizing:border-box!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  margin:0!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r115SourceBox,
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics{
+  padding:12px 0!important;
+  color:#243f58!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r115SourceBox{padding-top:0!important;}
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics{
+  border-top:1px solid #dce6ef!important;
+  margin-top:2px!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body .v42-refresh{padding:0!important;}
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls{
+  display:grid!important;gap:10px!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls select,
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls input:not([type=checkbox]){
+  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body #r117WeatherDataControls p,
+#v51uTabbed #v42WeatherPanel .r235-body #r116WeatherDiagnostics p{
+  color:#65788a!important;line-height:1.55!important;
+  overflow-wrap:anywhere!important;
+}
+#v51uTabbed #v42WeatherPanel .r235-body > #v47LocationPanel{
+  padding:0!important;
+}
+#v51uTabbed #v42WeatherPanel .r234-body > #v49IconPanel,
+#v51uTabbed #v42WeatherPanel .r234-body > .v45-weather-background,
+#v51uTabbed #v42WeatherPanel .r234-body > .v44-weather-fields,
+#v51uTabbed #v42WeatherPanel .r234-body > .v51x-selector{
+  padding:0!important;
+}
+/* MESSAGE: The scheduled library preview is CONTENT, not another card.
+   Preserve the 16:9 actual LCD frame, refresh button and status text. */
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  max-width:100%!important;margin:16px 0 10px!important;
+  padding:13px 0 0!important;border:0!important;
+  border-top:1px solid #dce6ef!important;
+  border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview h4{
+  margin:0 0 11px!important;color:#254961!important;
+  font-size:15px!important;font-weight:800!important;
+}
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryCanvas{
+  box-sizing:border-box!important;display:block!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  border:1px solid #8fa9bf!important;
+}
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryInfo,
+#v51uTabbed #v42TextPanel #v55xR8SchedulePanel .r93-note{
+  color:#677c8d!important;font-size:12.5px!important;
+  line-height:1.55!important;overflow-wrap:anywhere!important;
+}
+/* Where the legacy text group wraps the library controls, do not nest another card. */
+#v51uTabbed #v42TextPanel .r150-group-body > #v55xR30Library{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:0!important;margin:0!important;
+}
+#v51uTabbed #v42TextPanel .r150-group-body > #v55xR30Library .r30-body{
+  padding:12px 0!important;
+}
+/* Keep actual form fields visually bounded; never remove input borders. */
+@media(max-width:620px){
+  #v51uTabbed #v42WeatherPanel .r235-body,
+  #v51uTabbed #v42WeatherPanel .r234-body{padding:13px!important;}
+  #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview{margin-top:14px!important;}
+  #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332PreviewRefresh{
+    width:auto!important;max-width:100%!important;
+  }
+}
+
+</style>
 </body></html>
