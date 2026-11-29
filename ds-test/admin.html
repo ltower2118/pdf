@@ -9060,4 +9060,209 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  });
 })();
 </script>
+<style id="r410ui-cards-motion-styles">
+/* DS-TEST R410 UI TUNE 1: post-LCD preview region ONLY. Keep header, menus and LCD canvas unchanged. */
+:root{--r410ui-ink:#18334e;--r410ui-muted:#667c8f;--r410ui-stroke:#d9e4ee;--r410ui-main:#165780;--r410ui-ease:cubic-bezier(.2,.78,.25,1)}
+/* Space = approximately 1.3x the original 10-14px rhythm. Scope by exact existing panel IDs. */
+#v51uTabbed #v42ClockPanel,#v51uTabbed #v42TextPanel,#v51uTabbed #v42WeatherPanel,
+#v51uTabbed #v42SequencePanel,#v51uTabbed #v51hMaintenancePanel,
+#v51uTabbed #v51mShadowPanel,#v51uTabbed #saveSection,
+#v51uTabbed #r31Quick,#r31Quick{padding:18px!important;margin-bottom:13px!important;border-radius:15px!important;box-shadow:0 2px 12px rgba(20,49,78,.045)!important}
+#v51uTabbed #v42ClockPanel h2,#v51uTabbed #v42TextPanel h2,#v51uTabbed #v42WeatherPanel h2,
+#v51uTabbed #v42SequencePanel h2,#v51uTabbed #v51hMaintenancePanel h2,
+#v51uTabbed #saveSection h2{color:var(--r410ui-ink)!important;letter-spacing:-.025em!important;line-height:1.35!important;margin-bottom:14px!important}
+#v51uTabbed #v42ClockPanel .v43-layout,#v51uTabbed #v42WeatherPanel .v43-layout,
+#v51uTabbed #v42ClockPanel .v45-bg-grid,#v51uTabbed #v42WeatherPanel .v45-bg-grid,
+#v51uTabbed #v42ClockPanel .r389-clock-groups{gap:13px!important}
+#v51uTabbed #v42ClockPanel .v44-field-grid,#v51uTabbed #v42WeatherPanel .v44-field-grid,
+#v51uTabbed #v42SequencePanel .v33grid,#v51uTabbed #v42TextPanel .r30-buttons{gap:11px!important}
+#v51uTabbed #v42ClockPanel .v44-weather-fields,#v51uTabbed #v42WeatherPanel .v44-weather-fields,
+#v51uTabbed #v42WeatherPanel #v49IconPanel,#v51uTabbed #v42WeatherPanel .v45-weather-background,
+#v51uTabbed #v42TextPanel .v55x-r30-library,
+#r350TextLayout,#r350MessageSequence{padding:15px!important;margin:13px 0!important;border-radius:13px!important}
+/* Compact descriptive copy, without hiding fields, status text or warning labels. */
+#r31Quick > small{color:var(--r410ui-muted)!important;font-size:12px!important;line-height:1.45!important;display:block;max-width:100%}
+#v51uTabbed #v42ClockPanel .v43-hint,#v51uTabbed #v42WeatherPanel .v43-hint,
+#v51uTabbed #v42WeatherPanel .v51x-selector small,
+#v51uTabbed #v42TextPanel .r30-body>p:not([role]),
+#v51uTabbed #v51hMaintenancePanel>p,
+#v51uTabbed #v42WeatherPanel #v49IconPanel>p{
+ color:var(--r410ui-muted)!important;font-size:12.5px!important;line-height:1.5!important;margin:7px 0 9px!important}
+.r410ui-help-collapsed{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.r410ui-help-expanded{display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+.r410ui-more{min-height:30px!important;width:auto!important;display:inline-flex!important;align-items:center!important;padding:4px 9px!important;margin:-3px 0 8px!important;border-radius:7px!important;background:transparent!important;color:#406e91!important;border:1px solid #cbddea!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
+.r410ui-more:hover{background:#edf5fb!important}
+/* Elevate the one or two numbers people actually change. */
+#r31Quick .r31-head{margin-bottom:12px!important}
+#r31Quick .r31-head>strong{font-size:17px!important;color:var(--r410ui-ink)!important}
+#r31Quick #r31Status{color:var(--r410ui-muted)!important;font-size:12px!important}
+#r31Quick .r31-grid{gap:13px!important}
+#r31Quick #r31Size,#r31Quick #r31X{font-weight:850!important;font-variant-numeric:tabular-nums!important;font-size:20px!important;color:#143b5d!important;background:#fff!important}
+#r31Quick #r31Size{color:var(--r410ui-main)!important;border-color:#83acc7!important}
+#r31Quick #r31GoDetails{background:#e9f1f7!important;color:#2c5979!important;border:1px solid #cbdde9!important;box-shadow:none!important}
+#v51uTabbed #v42ClockPanel input[type=number],#v51uTabbed #v42WeatherPanel input[type=number],
+#v51uTabbed #v42TextPanel input[type=number]{font-variant-numeric:tabular-nums;font-weight:700}
+/* Primary CTA remains the existing, connected save button. Secondary options intentionally quieter. */
+#v42Dock #v42QuickSave{background:#155680!important;border-color:#155680!important;color:#fff!important;font-weight:850!important;letter-spacing:-.025em!important;box-shadow:0 5px 15px rgba(21,86,128,.22)!important}
+#v42Dock #v42QuickLoad{background:#edf3f7!important;color:#435e73!important;border-color:#d1e0ea!important;box-shadow:none!important;font-weight:700!important}
+#v42Dock #v46QuickView{background:#e8f1f8!important;color:#245477!important;border-color:#bed5e6!important;box-shadow:none!important}
+#r294Actions [data-r294=add],#v13Add,#r30Save{box-shadow:0 2px 7px rgba(24,83,129,.13)!important;font-weight:800!important}
+/* A slim, information-first strip directly after the LCD; it does not move or resize the preview. */
+#r410uiInsight{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:13px;margin:13px 0;padding:13px 16px;background:#f3f8fc;border:1px solid var(--r410ui-stroke);border-radius:13px;box-sizing:border-box}
+#r410uiInsight[hidden]{display:none!important}
+#r410uiInsight .r410ui-values{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
+#r410uiInsight .r410ui-value{display:flex;flex-direction:column;gap:2px;min-width:0}
+#r410uiInsight .r410ui-value+.r410ui-value{border-left:1px solid #d3e1ed;padding-left:14px}
+#r410uiInsight .r410ui-label{font-size:11px;font-weight:750;color:#688197;white-space:nowrap}
+#r410uiInsight .r410ui-number{font-size:18px;font-weight:850;color:#1b4265;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+#r410uiInsight #r410uiSave{background:#155680!important;color:#fff!important;border:1px solid #155680!important;border-radius:9px!important;padding:10px 14px!important;min-height:42px!important;font-weight:800!important;font-size:13px!important;box-shadow:none!important}
+/* Responsive cards; 13->17px, 9->12px, 10->13px. Keep original header/navigation untouched. */
+@media(max-width:620px){
+ #v51uTabbed #v42ClockPanel,#v51uTabbed #v42TextPanel,#v51uTabbed #v42WeatherPanel,
+ #v51uTabbed #v42SequencePanel,#v51uTabbed #v51hMaintenancePanel,#v51uTabbed #v51mShadowPanel,
+ #v51uTabbed #saveSection,#v51uTabbed #r31Quick,#r31Quick{padding:16px!important;margin-bottom:13px!important}
+ #v51uTabbed #v42ClockPanel .v43-layout,#v51uTabbed #v42WeatherPanel .v43-layout,
+ #v51uTabbed #v42ClockPanel .v44-field-grid,#v51uTabbed #v42WeatherPanel .v44-field-grid{gap:11px!important}
+ #v51uTabbed #v42ClockPanel .v44-weather-fields,#v51uTabbed #v42WeatherPanel .v44-weather-fields,
+ #v51uTabbed #v42TextPanel .v55x-r30-library,#r350TextLayout{padding:12px!important;margin:12px 0!important}
+ #r410uiInsight{padding:12px 14px!important;margin:12px 0 13px!important;gap:12px}
+ #r410uiInsight .r410ui-number{font-size:17px}
+ #r410uiInsight #r410uiSave{display:none!important} /* Mobile already has a fixed save CTA. */
+ #v42Dock #v42QuickSave{font-size:15px!important}
+}
+/* All motion is confined to settings surfaces; never animate LCD pixel layers/handles. */
+#r31Quick button,#v42ClockPanel button,#v42TextPanel button,#v42WeatherPanel button,
+#v42SequencePanel button,#v51hMaintenancePanel button,#saveSection button,
+#v42Dock>button,#r410uiInsight button,#r294Actions button{
+ transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s var(--r410ui-ease)!important}
+#r31Quick button:active,#v42ClockPanel button:active,#v42TextPanel button:active,#v42WeatherPanel button:active,
+#v42SequencePanel button:active,#v51hMaintenancePanel button:active,#saveSection button:active,
+#v42Dock>button:active,#r410uiInsight button:active,#r294Actions button:active{transform:scale(.982)}
+@keyframes r410ui-panel-enter{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes r410ui-modal-enter{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes r410ui-modal-exit{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(6px) scale(.99)}}
+@keyframes r410ui-list-flash{from{background-color:#e1f3fb}to{background-color:transparent}}
+@keyframes r410ui-toast{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+body.v51o-view-edit:has([data-v42tab="clock"][aria-selected="true"]) #v42ClockPanel,
+body.v51o-view-edit:has([data-v42tab="message"][aria-selected="true"]) #v42TextPanel,
+body.v51o-view-edit:has([data-v42tab="weather"][aria-selected="true"]) #v42WeatherPanel,
+body.v51o-view-sequence #v42SequencePanel,
+body.v51o-view-maintenance #v51hMaintenancePanel{animation:r410ui-panel-enter .22s var(--r410ui-ease) both}
+#previewModal:not([hidden]) .preview-modal-bar,
+#v53aAnimationModal:not([hidden]) > div,
+#r322ImageManager:not([hidden]) .r322-dialog,
+#v51hPreviewLayer.show .v51h-inner{animation:r410ui-modal-enter .19s var(--r410ui-ease) both}
+#previewModal.r410ui-closing .preview-modal-bar,
+#v53aAnimationModal.r410ui-closing > div,
+#r322ImageManager.r410ui-closing .r322-dialog,
+#v51hPreviewLayer.r410ui-closing .v51h-inner{animation:r410ui-modal-exit .15s ease both!important}
+.r410ui-list-update{animation:r410ui-list-flash .35s ease both}
+#r410uiToast{position:fixed;bottom:calc(93px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147482000;max-width:min(92vw,390px);width:max-content;padding:10px 16px;background:#193f5d;color:white;border:1px solid #456e8b;box-shadow:0 8px 22px #102c4b37;border-radius:10px;font-size:13px;font-weight:750;line-height:1.4;pointer-events:none;text-align:center;animation:r410ui-toast .18s ease}
+#r410uiToast[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ #r31Quick button,#v42ClockPanel button,#v42TextPanel button,#v42WeatherPanel button,#v42SequencePanel button,
+ #v51hMaintenancePanel button,#saveSection button,#v42Dock>button,#r410uiInsight button,#r294Actions button{transition:none!important;transform:none!important}
+ body.v51o-view-edit:has([data-v42tab="clock"][aria-selected="true"]) #v42ClockPanel,
+ body.v51o-view-edit:has([data-v42tab="message"][aria-selected="true"]) #v42TextPanel,
+ body.v51o-view-edit:has([data-v42tab="weather"][aria-selected="true"]) #v42WeatherPanel,
+ body.v51o-view-sequence #v42SequencePanel,body.v51o-view-maintenance #v51hMaintenancePanel,
+ #previewModal:not([hidden]) .preview-modal-bar,#v53aAnimationModal:not([hidden])>div,
+ #r322ImageManager:not([hidden]) .r322-dialog,#v51hPreviewLayer.show .v51h-inner,
+ #r410uiToast,.r410ui-list-update{animation:none!important}
+}
+</style>
+<script id="r410ui-cards-motion-runtime">
+(function(){'use strict';
+ // Decoration only. Never replace R410 save/load/navigation/editing handlers.
+ const $=id=>document.getElementById(id),preview=$('previewSection');
+ if(!preview)return;
+ // A concise status strip lives strictly AFTER the original LCD preview, never in header or menu.
+ const strip=document.createElement('div');strip.id='r410uiInsight';strip.setAttribute('aria-label','현재 편집 요약');
+ strip.innerHTML='<div class="r410ui-values"><div class="r410ui-value"><span class="r410ui-label">편집 화면</span><strong class="r410ui-number" id="r410uiScreen">날짜·시간</strong></div><div class="r410ui-value"><span class="r410ui-label" id="r410uiMetricLabel">시간 글자</span><strong class="r410ui-number" id="r410uiMetricValue">—</strong></div></div><button id="r410uiSave" type="button" aria-label="기존 저장 반영 기능 실행">저장 · 반영</button>';
+ // The R410 message-page Add/Copy/Delete actions stay directly under the LCD.
+ // This compact KPI appears after those actions (or immediately below the LCD on other tabs).
+ const followPreview=()=>{
+  const anchor=preview.querySelector('#r294Actions')||$('preview')||preview;
+  if(anchor.nextElementSibling!==strip)anchor.insertAdjacentElement('afterend',strip);
+ };
+ new MutationObserver(followPreview).observe(preview,{childList:true});
+ followPreview();
+ $('r410uiSave').addEventListener('click',()=>{const original=$('v42QuickSave');if(original)original.click();});
+ const labels={clock:'날짜·시간',message:'문자',weather:'날씨'};
+ function setScreen(){
+  const selected=document.querySelector('#v42Tabs [data-v42tab][aria-selected="true"]')||document.querySelector('#v42Tabs [data-v42tab].active');
+  const tab=selected&&selected.getAttribute('data-v42tab')||'clock';
+  if(!document.body.classList.contains('v51o-view-edit')){strip.hidden=true;return;}
+  strip.hidden=false;
+  $('r410uiScreen').textContent=labels[tab]||labels.clock;
+  let label='',value='';
+  if(tab==='message'){
+   label='보관 레이아웃';value=($('r30Count')&&$('r30Count').textContent.trim())||'0개';
+  }else if(tab==='weather'){
+   label='날씨 기본 크기';value=($('weatherPageSize')&&$('weatherPageSize').value)?$('weatherPageSize').value+'px':'—';
+  }else{
+   label='시간 글자 크기';value=($('timeSize')&&$('timeSize').value)?$('timeSize').value+'px':'—';
+  }
+  $('r410uiMetricLabel').textContent=label;$('r410uiMetricValue').textContent=value;
+ }
+ let queued=false;
+ function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;setScreen();});}
+ document.addEventListener('input',e=>{if(e.target&&['timeSize','weatherPageSize'].includes(e.target.id))schedule();},true);
+ document.addEventListener('change',schedule,true);
+ const tabs=$('v42Tabs');if(tabs)new MutationObserver(schedule).observe(tabs,{subtree:true,attributes:true,attributeFilter:['class','aria-selected']});
+ const cnt=$('r30Count');if(cnt)new MutationObserver(schedule).observe(cnt,{subtree:true,childList:true,characterData:true});
+ new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:['class']});
+ setScreen();
+ // Progressive disclosure: trim ONLY repetitive explanation, preserve source wording and full access.
+ const helps=['#v42WeatherPanel #v49IconPanel > p','#v42TextPanel #v55xR30Library .r30-body > p:not([id])',
+ '#v51hMaintenancePanel > p','#v42WeatherPanel .v51x-selector > small'];
+ let idx=0;
+ document.querySelectorAll(helps.join(',')).forEach(p=>{
+  if(p.textContent.trim().length<72||p.dataset.r410uiDone)return;
+  p.dataset.r410uiDone='1';p.id=p.id||'r410uiHelp'+(++idx);p.classList.add('r410ui-help-collapsed');
+  const btn=document.createElement('button');btn.type='button';btn.className='r410ui-more';btn.textContent='설명 더 보기';
+  btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',p.id);
+  p.insertAdjacentElement('afterend',btn);
+  btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')==='true';p.classList.toggle('r410ui-help-collapsed',open);p.classList.toggle('r410ui-help-expanded',!open);btn.setAttribute('aria-expanded',String(!open));btn.textContent=open?'설명 더 보기':'설명 접기';});
+ });
+ // Explicit modal close buttons: short exit motion then hand the same click to the ORIGINAL handler.
+ // Fail-open: no interception for reduced-motion, hidden panels or reentrant clicks.
+ const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){
+  [['previewModalClose','previewModal'],['v53aModalClose','v53aAnimationModal'],
+   ['r322Close','r322ImageManager'],['v51hPreviewExit','v51hPreviewLayer']].forEach(([bid,pid])=>{
+    const b=$(bid),root=$(pid);if(!b||!root)return;
+    let replay=false,closing=false;
+    b.addEventListener('click',e=>{
+      if(replay){replay=false;return;}
+      if(closing||root.hidden||(!root.classList.contains('show')&&pid==='v51hPreviewLayer'))return;
+      closing=true;e.preventDefault();e.stopImmediatePropagation();root.classList.add('r410ui-closing');
+      window.setTimeout(()=>{root.classList.remove('r410ui-closing');closing=false;replay=true;b.click();},145);
+    },true);
+  });
+ }
+ // List actions get immediate tactile feedback. Report an update only after the existing DOM changes.
+ const toast=document.createElement('div');toast.id='r410uiToast';toast.hidden=true;toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
+ let toastTimer=0,lastActionAt=0;
+ function notice(t){toast.textContent=t;toast.hidden=false;window.clearTimeout(toastTimer);toastTimer=window.setTimeout(()=>toast.hidden=true,1450);}
+ document.addEventListener('click',e=>{
+  const b=e.target&&e.target.closest&&e.target.closest('#r294Actions [data-r294],#v13Add,#v13Delete,#r30Save,#r30Delete,#r30Overwrite,#r322Upload');
+  if(!b)return;
+  lastActionAt=Date.now();
+  // Do not claim saved/added/deleted before application confirms a DOM change.
+  notice('목록 변경을 처리하고 있습니다');
+ },true);
+ ['v13Canvas','r30Select','r322ImageList'].forEach(id=>{
+  const list=$(id);if(!list)return;
+  let pending=false;
+  new MutationObserver(()=>{
+   if(Date.now()-lastActionAt>8000||pending)return;pending=true;
+   window.requestAnimationFrame(()=>{pending=false;if(Date.now()-lastActionAt>8000)return;
+    list.classList.remove('r410ui-list-update');void list.offsetWidth;list.classList.add('r410ui-list-update');
+    notice('화면 목록이 업데이트됐습니다');lastActionAt=0;
+   });
+  }).observe(list,{childList:true,subtree:id!=='v13Canvas'});
+ });
+})();
+</script>
 </body></html>
