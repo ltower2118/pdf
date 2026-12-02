@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 입력 V21</title>
+<title>작업(공사) 보고서 입력 V22</title>
 <style>
 :root{--ink:#1c2530;--paper:#f6f4ee;--line:#cfc9bb;--amber:#e2a63b;--steel:#6b7785;--ok:#3f7d68;--bad:#c1443c;}
 *{box-sizing:border-box}body{margin:0;background:#e8ecf3;font-family:"Malgun Gothic","맑은 고딕",Arial,sans-serif;color:var(--ink)}
@@ -183,7 +183,7 @@
   }
 }
 
-/* V21: distinct photo/description item cards */
+/* V22: distinct photo/description item cards */
 .item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:16px 12px 22px;border:0;background:#eef2f8}
 .item-card{min-width:0;border:2px solid #aabbd2!important;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(20,42,77,.12)}
 .item-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18317a;color:#fff;padding:11px 13px;font-size:15px;font-weight:800}
@@ -196,7 +196,7 @@
 .item-card .photo-actions{width:100%}
 @media(max-width:600px){.item-grid{grid-template-columns:1fr;gap:16px;padding:12px 10px 20px}.item-card .photo-box{height:220px;min-height:220px}}
 
-/* V21: report-width, single-column item cards and natural image proportions */
+/* V22: report-width, single-column item cards and natural image proportions */
 .item-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;padding:14px 0 22px!important;background:transparent!important}
 .item-card{width:100%!important;max-width:100%!important;min-width:0!important}
 .item-card .photo-box{height:auto!important;min-height:200px!important;max-height:none!important;display:flex;align-items:center;justify-content:center;background:#f5f7fa;overflow:hidden}
@@ -213,7 +213,7 @@
 .photo-lightbox-actions button{padding:12px 20px;background:#fff;color:#17283b;border:0;border-radius:9px;font-weight:700;cursor:pointer}
 @media(max-width:600px){.item-grid{padding:10px 0 18px!important;gap:16px!important}.item-card .photo-box img{max-height:75vh!important}.item-card .photo-box:has(.photo-actions){min-height:180px!important}}
 
-/* V21: Galaxy S Pen direct photo annotation */
+/* V22: Galaxy S Pen direct photo annotation */
 .pen-editor[hidden]{display:none!important}
 .pen-editor{position:fixed;inset:0;z-index:100005;background:#0b1220;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .pen-toolbar{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:9px;background:#172a48}
@@ -241,7 +241,7 @@
 
   <!--구글시트연결-파일명: 점검기록_report파일 -->
 <div class="app">
-  <header class="head"><h1>작업(공사) 보고서 입력 V21</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
+  <header class="head"><h1>작업(공사) 보고서 입력 V22</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
   <div class="edit-banner" id="editBanner">기존 보고서를 수정하는 중입니다. 내용/이미지 변경 후 수정 저장하면 같은 Google 시트 파일에 최신 내용이 반영되고, 교체된 기존 이미지는 image 폴더에서 삭제됩니다.</div>
 
   <section class="panel">
@@ -319,7 +319,7 @@
 <div class="bottom">
   <button class="save-btn" id="saveBtn">구글시트로 저장</button>
   <button class="pdf-btn" id="pdfBtn">PDF로 저장하기</button>
-  <button class="link-btn" onclick="location.href='facility_list.html?v=19'">목록 보기</button>
+  <button class="link-btn" onclick="location.href='facility_list.html?v=22'">목록 보기</button>
 </div>
 
 
@@ -330,9 +330,9 @@
 </dialog>
 <script>
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.15-FACILITY-V21';
+const REQUIRED_BACKEND_VERSION='2.9.16-FACILITY-V22';
 
-// V21: read-only GET requests use JSON first, then JSONP if transport fails.
+// V22: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -599,7 +599,7 @@ function initializeBlankReport(){
     mainSaveBtn.textContent='구글시트로 저장';
   }
 
-  document.title='작업(공사) 보고서 입력 V21';
+  document.title='작업(공사) 보고서 입력 V22';
 
   items=[];
   nextId=1;
@@ -705,7 +705,7 @@ async function loadReportForEdit(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn)saveBtn.textContent='수정 저장';
 
-  document.title='작업(공사) 보고서 수정 V21';
+  document.title='작업(공사) 보고서 수정 V22';
 
   showStatus('기존 보고서를 불러왔습니다. 수정 후 "수정 저장"을 누르세요.','ok');
   hideBusy();
@@ -737,7 +737,7 @@ function openNewReportPageFromEditCancel(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn) saveBtn.textContent='구글시트로 저장';
 
-  document.title='작업(공사) 보고서 입력 V21';
+  document.title='작업(공사) 보고서 입력 V22';
 
   try{
     const u=new URL(location.href);
@@ -846,7 +846,7 @@ async function initializeDraftSystem(){
         saveBtn.textContent='구글시트로 저장';
       }
 
-      document.title='작업(공사) 보고서 입력 V21';
+      document.title='작업(공사) 보고서 입력 V22';
 
       try{
         const u=new URL(location.href);
@@ -1707,7 +1707,7 @@ async function saveReport(){
 }
 
 
-// V21: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
+// V22: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
 // 모바일 브라우저에 따라 카메라/갤러리/파일 선택 항목은 다르게 표시됩니다.
 function openPhotoPicker(id){
   const input=document.getElementById('gallery-'+Number(id));
@@ -1716,7 +1716,7 @@ function openPhotoPicker(id){
   input.click();
 }
 
-// V21: enlarged photo view and direct replacement using the existing file picker.
+// V22: enlarged photo view and direct replacement using the existing file picker.
 let lightboxItemId=null;
 function openPhotoLightbox(id){
   const it=items.find(x=>x.id===id);
@@ -1746,7 +1746,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-// V21: independent photo and ink layers; eraser removes ink only.
+// V22: independent photo and ink layers; eraser removes ink only.
 let penItemId=null,penMode='draw',penPointer=null,penBaseImage=null;
 let penHistory=[],penFuture=[],penBusy=false;
 const penCanvas=document.getElementById('penCanvas');
@@ -1764,7 +1764,7 @@ function penRender(){
 }
 function penRestore(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{penInkCtx.globalCompositeOperation='source-over';penInkCtx.clearRect(0,0,penInk.width,penInk.height);penInkCtx.drawImage(img,0,0);penRender();resolve();};img.onerror=()=>reject(Error('필기 기록 복원 실패'));img.src=src;});}
 function penImage(src){return new Promise((resolve,reject)=>{const img=new Image();if(!String(src).startsWith('data:'))img.crossOrigin='anonymous';img.onload=()=>resolve(img);img.onerror=()=>reject(Error('원본 사진을 불러올 수 없습니다.'));img.src=src;});}
-// V21: Prefer ordinary JSON fetch, as already used by report detail/list.
+// V22: Prefer ordinary JSON fetch, as already used by report detail/list.
 // JSONP remains a fallback for browsers where CORS redirects prevent fetch.
 async function fetchPenPhotoChunk(reportId,photoId,part,transport='json'){
  const base=WEBAPP_URL+'?action=photoData&reportId='+encodeURIComponent(reportId)+'&photoId='+encodeURIComponent(photoId)+'&part='+part+'&_='+Date.now();
