@@ -281,7 +281,7 @@ mark{
 <body>
 
 <header>
-  <h2>서울숲엘타워 소방점검 검색</h2>
+  <h2>서울숲엘타워 소방점검 검색 <small style="font-size:12px">R001</small></h2>
   <p>2017–2026 종합·작동점검 / 원본·신고자료 통합 검색</p>
 </header>
 
@@ -596,6 +596,35 @@ function showLoading(message){
    Google Sheet 데이터 불러오기
    ========================================= */
 
+let fireLoading = false;
+function fireJsonp(url){
+  return new Promise((resolve,reject)=>{
+    const callback='fireR001_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+    const script=document.createElement('script');
+    const target=new URL(url);
+    target.searchParams.set('callback',callback);
+    target.searchParams.set('_',Date.now());
+    let timer;
+    function cleanup(){clearTimeout(timer);script.remove();delete window[callback];}
+    window[callback]=value=>{cleanup();resolve(value);};
+    script.onerror=()=>{cleanup();reject(new Error('JSONP 연결 실패: 웹앱 배포 및 접근 권한 확인'));};
+    timer=setTimeout(()=>{cleanup();reject(new Error('JSONP 응답 시간 초과: 서버 실행 로그 확인'));},20000);
+    script.src=target.href;document.head.appendChild(script);
+  });
+}
+async function requestFireData(url){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+    const res=await fetch(url,{method:'GET',cache:'no-store',signal:controller.signal});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    return await res.json();
+  }catch(first){
+    try{return await fireJsonp(url);}
+    catch(second){throw new Error('기본 연결: '+first.message+' / '+second.message);}
+  }finally{clearTimeout(timer);}
+}
+
 async function loadData(){
 
   const u = apiUrl();
@@ -609,6 +638,8 @@ async function loadData(){
   }
 
 
+  if(fireLoading)return;
+  fireLoading=true;
   /* 로딩 애니메이션 시작 */
 
   showLoading(
@@ -625,28 +656,7 @@ async function loadData(){
 
   try{
 
-    const res =
-      await fetch(
-        u,
-        {
-          method:'GET',
-          cache:'no-store'
-        }
-      );
-
-
-    if(!res.ok){
-
-      throw new Error(
-        'HTTP ' + res.status
-      );
-
-    }
-
-
-    const json =
-      await res.json();
-
+    const json = await requestFireData(u);
 
     if(!json.ok){
 
@@ -734,7 +744,7 @@ async function loadData(){
     $('status').className =
       'badge bad';
 
-  }
+  } finally { fireLoading=false; }
 
 }
 
