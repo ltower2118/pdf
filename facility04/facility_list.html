@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 목록 V26</title>
+<title>작업(공사) 보고서 목록 V27</title>
 <style>
   /* 구글시트연결파일 : 점검기록 시트 */
     :root{--ink:#1c2530;--paper:#e8ecf3;--line:#fff;--amber:#e2a63b;--steel:#6b7785;--bad:#c1443c;--ok:#3f7d68}
@@ -59,11 +59,13 @@
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#18317a">
-</head>
+<style>
+.fac-dialog{position:fixed;inset:0;margin:auto;width:min( calc(100% - 32px),420px);max-height:85dvh;overflow:auto;border:0;border-radius:20px;padding:24px;background:#fff;color:#1c2530;box-shadow:0 18px 65px #0005;text-align:center;font:inherit;box-sizing:border-box}.fac-dialog::backdrop{background:rgba(10,20,40,.58)}.fac-dialog h2{font-size:21px;margin:10px 0}.fac-dialog p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#526174;font-size:15px}.fac-dialog input{width:100%;box-sizing:border-box;border:1px solid #b9c5d5;border-radius:10px;padding:13px;font-size:16px;margin:8px 0 12px;text-align:center}.fac-dialog .fac-actions{display:flex;gap:10px;margin-top:16px}.fac-dialog button{flex:1;border:1px solid #d5dce6;background:#fff;color:#17283b;border-radius:10px;padding:13px 8px;font-size:16px;font-weight:700;cursor:pointer}.fac-dialog button.fac-primary{background:#18317a;color:#fff;border-color:#18317a}.fac-dialog button.fac-danger{background:#c1443c;color:#fff;border-color:#c1443c}.fac-symbol{display:grid;place-items:center;margin:auto;width:48px;height:48px;border-radius:50%;background:#edf2fc;color:#18317a;font-size:25px;font-weight:bold}.fac-dialog .fac-stack{flex-direction:column}
+</style></head>
 <body>
 <div class="app">
   <header class="head">
-    <h2>작업(공사) 보고서 목록 V26</h2>
+    <h2>작업(공사) 보고서 목록 V27</h2>
     <!-- <p>마스터 Google 시트의 '점검목록'을 JSONP 방식으로 직접 읽습니다. fetch/CORS 오류를 사용하지 않습니다.</p> -->
   </header>
 
@@ -71,7 +73,7 @@
     <input id="search" placeholder="날짜 · 작업명 · 업체 · 세부내용 검색">
     <button class="btn" id="refreshBtn">새로고침</button>
     <button class="btn" id="verifyBtn">Drive 확인</button>
-    <a class="btn primary" href="facility_input.html?new=1&v=26">새 보고서</a>
+    <a class="btn primary" href="facility_input.html?new=1&v=27">새 보고서</a>
   </div>
 
   <div class="tabs">
@@ -87,6 +89,27 @@
 </div>
 
 <script>
+
+function facPopup(message,opts={}){
+ return new Promise(resolve=>{
+  const d=document.createElement('dialog');d.className='fac-dialog';d.setAttribute('aria-label',opts.title||'안내');
+  const icon=document.createElement('div');icon.className='fac-symbol';icon.textContent=opts.danger?'!':opts.input?'⌑':'i';d.append(icon);
+  const h=document.createElement('h2');h.textContent=opts.title||'안내';d.append(h);
+  const p=document.createElement('p');p.textContent=message;d.append(p);
+  let input;if(opts.input){input=document.createElement('input');input.type=opts.password?'password':'text';input.value=opts.value||'';input.placeholder=opts.password?'비밀번호 입력':'파일명 입력';input.setAttribute('aria-label',input.placeholder);input.autocomplete='off';d.append(input);}
+  const row=document.createElement('div');row.className='fac-actions';d.append(row);
+  let done=false;function finish(v){if(done)return;done=true;d.close();d.remove();resolve(v);}
+  function accept(){if(input&&!input.value.trim()){input.setCustomValidity('값을 입력하세요.');input.reportValidity();return;}if(opts.onAccept){opts.onAccept(input?input.value:true);}finish(input?input.value:true);}
+  if(opts.cancel){const b=document.createElement('button');b.textContent='취소';b.onclick=()=>finish(null);row.append(b);}
+  const b=document.createElement('button');b.className=opts.danger?'fac-danger':'fac-primary';b.textContent=opts.ok||'확인';b.onclick=accept;row.append(b);
+  d.oncancel=e=>{e.preventDefault();finish(null);};if(input){input.oninput=()=>input.setCustomValidity('');input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();accept();}};}
+  document.body.append(d);d.showModal();if(input)input.focus();else b.focus();
+ });
+}
+const facAlert=(m)=>facPopup(m);
+const facConfirm=(m)=>facPopup(m,{title:'확인',cancel:true});
+const facPrompt=(m,v='')=>facPopup(m,{title:'파일명 입력',input:true,value:v,cancel:true});
+
 /*
  * 중요:
  * 이 버전은 마스터 Google 시트 '점검목록'을 직접 읽지 않습니다.
@@ -94,9 +117,9 @@
  * report 폴더 안에 현재 실제 존재하는 보고서만 표시합니다.
  */
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.20-FACILITY-V26';
+const REQUIRED_BACKEND_VERSION='2.9.21-FACILITY-V27';
 
-// V26: read-only GET requests use JSON first, then JSONP if transport fails.
+// V27: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -145,27 +168,18 @@ function esc(s){
 }
 
 function openSheetWithPassword(url){
-  const pw=prompt('구글시트를 보려면 비밀번호를 입력하세요.');
-
-  if(pw===null)return;
-
-  if(pw!==SHEET_OPEN_PASSWORD){
-    alert('비밀번호가 올바르지 않습니다.');
-    return;
-  }
-
-  window.open(url,'_blank','noopener');
+  facPopup('구글시트를 보려면 비밀번호를 입력하세요.',{title:'구글시트 열기',input:true,password:true,cancel:true,onAccept:pw=>{if(pw===SHEET_OPEN_PASSWORD)window.open(url,'_blank','noopener');}}).then(pw=>{if(pw!==null&&pw!==SHEET_OPEN_PASSWORD)facAlert('비밀번호가 올바르지 않습니다.');});
 }
 
 function editReport(report){
   if(!report || !report.reportId){
-    alert('수정할 보고서 정보가 없습니다.');
+    facAlert('수정할 보고서 정보가 없습니다.');
     return;
   }
 
   const params=new URLSearchParams();
   params.set('edit',String(report.reportId));
-  params.set('v','25');
+  params.set('v','27');
 
 
   if(report.spreadsheetId){
@@ -177,25 +191,13 @@ function editReport(report){
 
 async function deleteReport(report){
   if(!report || !report.reportId){
-    alert('삭제할 보고서 정보가 없습니다.');
+    facAlert('삭제할 보고서 정보가 없습니다.');
     return;
   }
-
-  const pw=prompt('보고서를 삭제하려면 비밀번호를 입력하세요.');
-  if(pw===null)return;
-
-
 
   const name=report.jobName||report.title||'보고서';
-
-  if(!confirm(
-    '정말 삭제하시겠습니까?\n\n'+
-    name+'\n'+
-    (report.date||'')+
-    '\n\n삭제하면 report 폴더의 Google 시트와 관련 사진도 휴지통으로 이동합니다.'
-  )){
-    return;
-  }
+  const pw=await facPopup(name+'\n'+(report.date||'')+'\n\n보고서와 연결 사진을 휴지통으로 이동합니다.',{title:'보고서 삭제',input:true,password:true,cancel:true,danger:true,ok:'삭제'});
+  if(pw===null)return;
 
   const status=document.getElementById('status');
   status.style.display='block';
@@ -226,7 +228,7 @@ async function deleteReport(report){
       throw new Error(json.message||'삭제 실패');
     }
 
-    alert('삭제되었습니다.');
+    await facAlert('삭제되었습니다.');
     await loadData();
 
   }catch(err){
