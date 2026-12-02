@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 입력 V23</title>
+<title>작업(공사) 보고서 입력 V24</title>
 <style>
 :root{--ink:#1c2530;--paper:#f6f4ee;--line:#cfc9bb;--amber:#e2a63b;--steel:#6b7785;--ok:#3f7d68;--bad:#c1443c;}
 *{box-sizing:border-box}body{margin:0;background:#e8ecf3;font-family:"Malgun Gothic","맑은 고딕",Arial,sans-serif;color:var(--ink)}
@@ -183,7 +183,7 @@
   }
 }
 
-/* V23: distinct photo/description item cards */
+/* V24: distinct photo/description item cards */
 .item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:16px 12px 22px;border:0;background:#eef2f8}
 .item-card{min-width:0;border:2px solid #aabbd2!important;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(20,42,77,.12)}
 .item-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18317a;color:#fff;padding:11px 13px;font-size:15px;font-weight:800}
@@ -196,7 +196,7 @@
 .item-card .photo-actions{width:100%}
 @media(max-width:600px){.item-grid{grid-template-columns:1fr;gap:16px;padding:12px 10px 20px}.item-card .photo-box{height:220px;min-height:220px}}
 
-/* V23: report-width, single-column item cards and natural image proportions */
+/* V24: report-width, single-column item cards and natural image proportions */
 .item-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;padding:14px 0 22px!important;background:transparent!important}
 .item-card{width:100%!important;max-width:100%!important;min-width:0!important}
 .item-card .photo-box{height:auto!important;min-height:200px!important;max-height:none!important;display:flex;align-items:center;justify-content:center;background:#f5f7fa;overflow:hidden}
@@ -213,7 +213,7 @@
 .photo-lightbox-actions button{padding:12px 20px;background:#fff;color:#17283b;border:0;border-radius:9px;font-weight:700;cursor:pointer}
 @media(max-width:600px){.item-grid{padding:10px 0 18px!important;gap:16px!important}.item-card .photo-box img{max-height:75vh!important}.item-card .photo-box:has(.photo-actions){min-height:180px!important}}
 
-/* V23: Galaxy S Pen direct photo annotation */
+/* V24: Galaxy S Pen direct photo annotation */
 .pen-editor[hidden]{display:none!important}
 .pen-editor{position:fixed;inset:0;z-index:100005;background:#0b1220;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .pen-toolbar{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:9px;background:#172a48}
@@ -229,6 +229,8 @@
 
 .sheet-preview input,.sheet-preview textarea{display:block;width:100%;min-width:0;border:1px solid transparent;background:transparent;font:inherit;color:inherit;padding:8px 4px;border-radius:4px;outline:none;resize:none;box-sizing:border-box}
 .sheet-preview input:focus,.sheet-preview textarea:focus{border-color:#18317a;background:#f4f7ff}.sheet-title input{text-align:center;font-weight:700}.sheet-preview .meta-value{min-width:0;padding:5px 8px}.sheet-preview .meta-label{align-content:center;word-break:keep-all}.sheet-preview textarea{overflow:hidden;min-height:48px}.bottom{display:flex;flex-wrap:nowrap;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}.bottom .save-btn{flex:2 1 0;width:auto;padding:12px 8px}.bottom .link-btn{flex:1 1 0;padding:12px 8px}.app{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+
+.pen-top{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px;background:#172a48;flex:none}.pen-top strong{margin-right:auto;font-size:14px}.pen-top button{border:0;border-radius:9px;padding:13px 15px;min-height:48px;font-size:16px;font-weight:800;color:#17283b;background:white}.pen-top #penApply{background:#2563eb;color:white}.pen-toolbar[hidden]{display:none!important}.pen-toolbar select{padding:8px;border-radius:7px}.pen-editor{height:100dvh;overscroll-behavior:contain}.pen-workspace{min-height:0}.pen-toolbar{padding-bottom:8px}.pen-toolbar:last-child{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -246,7 +248,7 @@
 
   <!--구글시트연결-파일명: 점검기록_report파일 -->
 <div class="app">
-  <header class="head"><h1>작업(공사) 보고서 입력 V23</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
+  <header class="head"><h1>작업(공사) 보고서 입력 V24</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
   <div class="edit-banner" id="editBanner">기존 보고서를 수정하는 중입니다. 내용/이미지 변경 후 수정 저장하면 같은 Google 시트 파일에 최신 내용이 반영되고, 교체된 기존 이미지는 image 폴더에서 삭제됩니다.</div>
 
 <section class="panelwide">
@@ -276,19 +278,14 @@
 </div>
 
 <div id="penEditor" class="pen-editor" role="dialog" aria-modal="true" aria-label="사진 위에 S펜 필기" hidden>
-  <div class="pen-toolbar">
-    <button type="button" id="penDraw" class="active">✍ 펜</button>
-    <button type="button" id="penErase">지우개</button>
-    <label>색 <input id="penColor" type="color" value="#ff2222"></label>
-    <label>굵기 <input id="penSize" type="range" min="2" max="28" value="6"><span id="penSizeLabel">6</span></label>
-    <button type="button" id="penUndo">↶ 취소</button>
-    <button type="button" id="penRedo">↷ 다시</button>
-    <button type="button" id="penClear">필기 지우기</button>
-    <button type="button" id="penApply">✓ 사진에 적용</button>
-    <button type="button" id="penCancel">닫기</button>
+  <div class="pen-top"><strong>사진 편집</strong><button id="penApply" type="button">✓ 사진에 적용</button><button id="penCancel" type="button">닫기</button></div>
+  <div class="pen-workspace"><canvas id="penCanvas" aria-label="사진 편집"></canvas></div>
+  <div class="pen-toolbar" id="penTools">
+    <button type="button" id="penDraw" class="active">✍ 펜</button><button type="button" id="penErase">지우개</button><button type="button" id="penText">T 텍스트</button>
+    <label>색 <input id="penColor" type="color" value="#ff2222"></label><label>굵기 <input id="penSize" type="range" min="2" max="28" value="6"><span id="penSizeLabel">6</span></label>
+    <button type="button" id="penUndo">↶ 취소</button><button type="button" id="penRedo">↷ 다시</button><button type="button" id="penClear">필기 지우기</button>
   </div>
-  <div class="pen-workspace"><canvas id="penCanvas" aria-label="사진 위에 펜으로 필기하는 영역"></canvas></div>
-  <div class="pen-hint">S펜 또는 손가락으로 사진 위에 직접 쓰세요. 적용 후 보고서 저장을 눌러야 서버에 저장됩니다.</div>
+  <div class="pen-toolbar" id="textTools" hidden><button id="textAdd" type="button">+ 글자</button><button id="textEdit" type="button">내용 수정</button><label>색 <input id="textColor" type="color" value="#ff2222"></label><label>크기 <input id="textSize" type="range" min="12" max="220" value="48"></label><select id="textFont" aria-label="글꼴"><option value="sans-serif">고딕</option><option value="serif">명조</option><option value="monospace">고정폭</option></select><button id="textBold" type="button">B</button><button id="textItalic" type="button">I</button><button id="textDelete" type="button">삭제</button></div>
 </div>
 
 <div id="printReport">
@@ -312,7 +309,7 @@
 
 <div class="bottom">
   <button class="save-btn" id="saveBtn">구글시트로 저장</button>
-  <button class="link-btn" onclick="location.href='facility_list.html?v=23'">목록 보기</button>
+  <button class="link-btn" onclick="location.href='facility_list.html?v=24'">목록 보기</button>
 </div>
 
 
@@ -323,9 +320,9 @@
 </dialog>
 <script>
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.17-FACILITY-V23';
+const REQUIRED_BACKEND_VERSION='2.9.18-FACILITY-V24';
 
-// V23: read-only GET requests use JSON first, then JSONP if transport fails.
+// V24: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -592,7 +589,7 @@ function initializeBlankReport(){
     mainSaveBtn.textContent='구글시트로 저장';
   }
 
-  document.title='작업(공사) 보고서 입력 V23';
+  document.title='작업(공사) 보고서 입력 V24';
 
   items=[];
   nextId=1;
@@ -698,7 +695,7 @@ async function loadReportForEdit(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn)saveBtn.textContent='수정 저장';
 
-  document.title='작업(공사) 보고서 수정 V23';
+  document.title='작업(공사) 보고서 수정 V24';
 
   showStatus('기존 보고서를 불러왔습니다. 수정 후 "수정 저장"을 누르세요.','ok');
   hideBusy();
@@ -730,7 +727,7 @@ function openNewReportPageFromEditCancel(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn) saveBtn.textContent='구글시트로 저장';
 
-  document.title='작업(공사) 보고서 입력 V23';
+  document.title='작업(공사) 보고서 입력 V24';
 
   try{
     const u=new URL(location.href);
@@ -839,7 +836,7 @@ async function initializeDraftSystem(){
         saveBtn.textContent='구글시트로 저장';
       }
 
-      document.title='작업(공사) 보고서 입력 V23';
+      document.title='작업(공사) 보고서 입력 V24';
 
       try{
         const u=new URL(location.href);
@@ -1700,7 +1697,7 @@ async function saveReport(){
 }
 
 
-// V23: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
+// V24: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
 // 모바일 브라우저에 따라 카메라/갤러리/파일 선택 항목은 다르게 표시됩니다.
 function openPhotoPicker(id){
   const input=document.getElementById('gallery-'+Number(id));
@@ -1709,7 +1706,7 @@ function openPhotoPicker(id){
   input.click();
 }
 
-// V23: enlarged photo view and direct replacement using the existing file picker.
+// V24: enlarged photo view and direct replacement using the existing file picker.
 let lightboxItemId=null;
 function openPhotoLightbox(id){
   const it=items.find(x=>x.id===id);
@@ -1739,25 +1736,36 @@ document.addEventListener('keydown',e=>{
 });
 
 
-// V23: independent photo and ink layers; eraser removes ink only.
+// V24: independent photo and ink layers; eraser removes ink only.
 let penItemId=null,penMode='draw',penPointer=null,penBaseImage=null;
 let penHistory=[],penFuture=[],penBusy=false;
 const penCanvas=document.getElementById('penCanvas');
 const penCtx=penCanvas.getContext('2d');
 const penInk=document.createElement('canvas');
 const penInkCtx=penInk.getContext('2d');
-function penSnapshot(){return penInk.toDataURL('image/png');}
-function penSetMode(mode){penMode=mode;document.getElementById('penDraw').classList.toggle('active',mode==='draw');document.getElementById('penErase').classList.toggle('active',mode==='erase');}
-function penRender(){
+let penTexts=[],selectedText=-1,textDrag=null,penRestoring=false;
+const $pen=id=>document.getElementById(id);
+function penSnapshot(){return {ink:penInk.toDataURL('image/png'),texts:JSON.parse(JSON.stringify(penTexts))};}
+function penCommit(){penHistory.push(penSnapshot());if(penHistory.length>20)penHistory.shift();penFuture=[];}
+function penSetMode(mode){penMode=mode;for(const [id,m] of [['penDraw','draw'],['penErase','erase'],['penText','text']])$pen(id).classList.toggle('active',mode===m);$pen('textTools').hidden=mode!=='text';if(mode!=='text')selectedText=-1;penRender();}
+function textBounds(t){penCtx.font=`${t.italic?'italic ':''}${t.bold?'bold ':''}${t.size}px ${t.font}`;const lines=t.text.split('\n');return {x:t.x,y:t.y,w:Math.max(12,...lines.map(l=>penCtx.measureText(l).width)),h:lines.length*t.size*1.2};}
+function penRender(showSelection=true){
  if(!penBaseImage)return;
- penCtx.globalCompositeOperation='source-over';penCtx.clearRect(0,0,penCanvas.width,penCanvas.height);
- penCtx.fillStyle='#fff';penCtx.fillRect(0,0,penCanvas.width,penCanvas.height);
- penCtx.drawImage(penBaseImage,0,0,penCanvas.width,penCanvas.height);
- penCtx.drawImage(penInk,0,0);
+ penCtx.globalCompositeOperation='source-over';penCtx.clearRect(0,0,penCanvas.width,penCanvas.height);penCtx.fillStyle='#fff';penCtx.fillRect(0,0,penCanvas.width,penCanvas.height);penCtx.drawImage(penBaseImage,0,0,penCanvas.width,penCanvas.height);penCtx.drawImage(penInk,0,0);
+ penTexts.forEach(t=>{textBounds(t);penCtx.fillStyle=t.color;penCtx.textBaseline='top';t.text.split('\n').forEach((l,i)=>penCtx.fillText(l,t.x,t.y+i*t.size*1.2));});
+ const t=penTexts[selectedText];if(showSelection&&penMode==='text'&&t){const b=textBounds(t),r=handleRadius();penCtx.strokeStyle='#2588ff';penCtx.lineWidth=r/3;penCtx.strokeRect(b.x,b.y,b.w,b.h);for(const [x,y] of handles(b)){penCtx.beginPath();penCtx.arc(x,y,r,0,Math.PI*2);penCtx.fillStyle='#fff';penCtx.fill();penCtx.stroke();}}
 }
-function penRestore(src){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{penInkCtx.globalCompositeOperation='source-over';penInkCtx.clearRect(0,0,penInk.width,penInk.height);penInkCtx.drawImage(img,0,0);penRender();resolve();};img.onerror=()=>reject(Error('필기 기록 복원 실패'));img.src=src;});}
+function handleRadius(){return 7*penCanvas.width/Math.max(1,penCanvas.getBoundingClientRect().width);}
+function handles(b){return [[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]];}
+function penRestore(state){penRestoring=true;return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{penInkCtx.globalCompositeOperation='source-over';penInkCtx.clearRect(0,0,penInk.width,penInk.height);penInkCtx.drawImage(img,0,0);penTexts=JSON.parse(JSON.stringify(state.texts));selectedText=-1;penRestoring=false;penRender();resolve();};img.onerror=()=>{penRestoring=false;reject(Error('복원 실패'));};img.src=state.ink;});}
+function syncText(){const t=penTexts[selectedText];if(!t)return;$pen('textColor').value=t.color;$pen('textSize').value=t.size;$pen('textFont').value=t.font;$pen('textBold').classList.toggle('active',t.bold);$pen('textItalic').classList.toggle('active',t.italic);}
+function addText(){if(penRestoring)return;const v=prompt('사진에 넣을 글자를 입력하세요.');if(!v||!v.trim())return;penSetMode('text');penTexts.push({text:v.slice(0,500),x:penCanvas.width*.1,y:penCanvas.height*.45,size:Math.max(12,Math.min(220,Math.round(penCanvas.width*.055))),color:$pen('textColor').value,font:$pen('textFont').value,bold:true,italic:false});selectedText=penTexts.length-1;syncText();penCommit();penRender();}
+function changeText(fn,commit=true){if(penRestoring||!penTexts[selectedText])return;fn(penTexts[selectedText]);syncText();if(commit)penCommit();penRender();}
+$pen('penText').onclick=()=>{penSetMode('text');if(!penTexts.length)addText();};$pen('textAdd').onclick=addText;
+$pen('textEdit').onclick=()=>{const t=penTexts[selectedText];if(!t)return;const v=prompt('글자 수정',t.text);if(v&&v.trim())changeText(t=>t.text=v.slice(0,500));};
+$pen('textColor').onchange=e=>changeText(t=>t.color=e.target.value);$pen('textFont').onchange=e=>changeText(t=>t.font=e.target.value);$pen('textSize').oninput=e=>changeText(t=>t.size=Number(e.target.value),false);$pen('textSize').onchange=()=>{if(penTexts[selectedText])penCommit();};$pen('textBold').onclick=()=>changeText(t=>t.bold=!t.bold);$pen('textItalic').onclick=()=>changeText(t=>t.italic=!t.italic);$pen('textDelete').onclick=()=>{if(penRestoring||selectedText<0)return;penTexts.splice(selectedText,1);selectedText=-1;penCommit();penRender();};
 function penImage(src){return new Promise((resolve,reject)=>{const img=new Image();if(!String(src).startsWith('data:'))img.crossOrigin='anonymous';img.onload=()=>resolve(img);img.onerror=()=>reject(Error('원본 사진을 불러올 수 없습니다.'));img.src=src;});}
-// V23: Prefer ordinary JSON fetch, as already used by report detail/list.
+// V24: Prefer ordinary JSON fetch, as already used by report detail/list.
 // JSONP remains a fallback for browsers where CORS redirects prevent fetch.
 async function fetchPenPhotoChunk(reportId,photoId,part,transport='json'){
  const base=WEBAPP_URL+'?action=photoData&reportId='+encodeURIComponent(reportId)+'&photoId='+encodeURIComponent(photoId)+'&part='+part+'&_='+Date.now();
@@ -1809,7 +1817,7 @@ async function openPenEditor(id){
   const img=await penImage(src);const factor=Math.min(1,1400/img.width,1400/img.height);
   penCanvas.width=penInk.width=Math.max(1,Math.round(img.width*factor));
   penCanvas.height=penInk.height=Math.max(1,Math.round(img.height*factor));
-  penBaseImage=img;penInkCtx.clearRect(0,0,penInk.width,penInk.height);penRender();
+  penTexts=[];selectedText=-1;textDrag=null;penBaseImage=img;penInkCtx.clearRect(0,0,penInk.width,penInk.height);penRender();
   // Detect cross-origin canvas issues before entering edit mode.
   penCanvas.toDataURL('image/jpeg',.5);
   penHistory=[penSnapshot()];penFuture=[];penItemId=id;penSetMode('draw');
@@ -1820,7 +1828,12 @@ async function openPenEditor(id){
 function closePenEditor(){document.getElementById('penEditor').hidden=true;penPointer=null;penItemId=null;penInkCtx.globalCompositeOperation='source-over';}
 function penPoint(e){const r=penCanvas.getBoundingClientRect();return {x:(e.clientX-r.left)*penCanvas.width/r.width,y:(e.clientY-r.top)*penCanvas.height/r.height};}
 penCanvas.addEventListener('pointerdown',e=>{
- if(penItemId===null||penPointer!==null)return;e.preventDefault();const p=penPoint(e);
+ if(penItemId===null||penPointer!==null||penRestoring)return;e.preventDefault();const p=penPoint(e);
+ if(penMode==='text'){
+ const t=penTexts[selectedText];let resize=false;if(t){const b=textBounds(t);resize=handles(b).some(([x,y])=>Math.hypot(p.x-x,p.y-y)<handleRadius()*2);}
+ if(!resize){selectedText=-1;for(let i=penTexts.length-1;i>=0;i--){const b=textBounds(penTexts[i]);if(p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h){selectedText=i;break;}}}
+ const hit=penTexts[selectedText];if(hit){const b=textBounds(hit);textDrag={resize,x:p.x,y:p.y,ox:hit.x,oy:hit.y,size:hit.size,cx:b.x+b.w/2,cy:b.y+b.h/2};penPointer=e.pointerId;penCanvas.setPointerCapture(e.pointerId);syncText();}penRender();return;
+ }
  penPointer=e.pointerId;penCanvas.setPointerCapture(e.pointerId);
  penInkCtx.beginPath();penInkCtx.moveTo(p.x,p.y);penInkCtx.lineCap='round';penInkCtx.lineJoin='round';
  penInkCtx.globalCompositeOperation=penMode==='erase'?'destination-out':'source-over';
@@ -1828,20 +1841,20 @@ penCanvas.addEventListener('pointerdown',e=>{
  penInkCtx.lineWidth=Number(document.getElementById('penSize').value)*(penMode==='erase'?4:1)*Math.max(.55,e.pressure||.55);
  penInkCtx.lineTo(p.x+.01,p.y+.01);penInkCtx.stroke();penRender();
 });
-penCanvas.addEventListener('pointermove',e=>{if(e.pointerId!==penPointer)return;e.preventDefault();const p=penPoint(e);penInkCtx.lineTo(p.x,p.y);penInkCtx.stroke();penRender();});
-function penFinish(e){if(e.pointerId!==penPointer)return;penInkCtx.closePath();penInkCtx.globalCompositeOperation='source-over';penPointer=null;penHistory.push(penSnapshot());if(penHistory.length>20)penHistory.shift();penFuture=[];penRender();}
+penCanvas.addEventListener('pointermove',e=>{if(e.pointerId!==penPointer)return;e.preventDefault();const p=penPoint(e);if(textDrag){const t=penTexts[selectedText],d=textDrag;if(t){if(d.resize){t.size=Math.round(Math.max(12,Math.min(220,d.size*Math.hypot(p.x-d.cx,p.y-d.cy)/Math.max(1,Math.hypot(d.x-d.cx,d.y-d.cy)))));}else{t.x=Math.max(0,Math.min(penCanvas.width-12,d.ox+p.x-d.x));t.y=Math.max(0,Math.min(penCanvas.height-12,d.oy+p.y-d.y));}syncText();penRender();}return;}penInkCtx.lineTo(p.x,p.y);penInkCtx.stroke();penRender();});
+function penFinish(e){if(e.pointerId!==penPointer)return;if(textDrag){textDrag=null;penPointer=null;penCommit();penRender();return;}penInkCtx.closePath();penInkCtx.globalCompositeOperation='source-over';penPointer=null;penHistory.push(penSnapshot());if(penHistory.length>20)penHistory.shift();penFuture=[];penRender();}
 penCanvas.addEventListener('pointerup',penFinish);penCanvas.addEventListener('pointercancel',penFinish);
 document.getElementById('penDraw').onclick=()=>penSetMode('draw');document.getElementById('penErase').onclick=()=>penSetMode('erase');
 document.getElementById('penSize').oninput=e=>document.getElementById('penSizeLabel').textContent=e.target.value;
-document.getElementById('penUndo').onclick=async()=>{if(penHistory.length<2)return;penFuture.push(penHistory.pop());await penRestore(penHistory[penHistory.length-1]);};
-document.getElementById('penRedo').onclick=async()=>{if(!penFuture.length)return;const src=penFuture.pop();penHistory.push(src);await penRestore(src);};
+document.getElementById('penUndo').onclick=async()=>{if(penRestoring||penPointer!==null||penHistory.length<2)return;penFuture.push(penHistory.pop());await penRestore(penHistory[penHistory.length-1]);};
+document.getElementById('penRedo').onclick=async()=>{if(penRestoring||penPointer!==null||!penFuture.length)return;const src=penFuture.pop();penHistory.push(src);await penRestore(src);};
 document.getElementById('penClear').onclick=async()=>{if(!confirm('현재 필기 내용을 모두 지울까요?'))return;penInkCtx.clearRect(0,0,penInk.width,penInk.height);penHistory.push(penSnapshot());penFuture=[];penRender();};
 document.getElementById('penCancel').onclick=closePenEditor;
 document.getElementById('penApply').onclick=()=>{
  if(penItemId===null)return;const it=items.find(x=>x.id===penItemId);if(!it)return;
- penRender();let quality=.8,photo=penCanvas.toDataURL('image/jpeg',quality);
+ if(penRestoring||penPointer!==null)return;penRender(false);let quality=.8,photo=penCanvas.toDataURL('image/jpeg',quality);
  while(photo.length>1050000&&quality>.3){quality-=.1;photo=penCanvas.toDataURL('image/jpeg',quality);}
- if(photo.length>1050000){showStatus('사진 용량이 큽니다.','err');return;}
+ if(photo.length>1050000){penRender();alert('사진 용량이 큽니다.');return;}
  it.photo=photo;closePenEditor();renderItems();scheduleDraftSave();showStatus('S펜 필기를 적용했습니다. 수정 저장을 눌러 서버에 반영하세요.','ok');
 };
 document.getElementById('photoLightboxPen').onclick=()=>{if(lightboxItemId!==null)openPenEditor(lightboxItemId);};
