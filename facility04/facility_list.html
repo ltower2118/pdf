@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 목록 V19</title>
+<title>작업(공사) 보고서 목록 V20</title>
 <style>
   /* 구글시트연결파일 : 점검기록 시트 */
     :root{--ink:#1c2530;--paper:#e8ecf3;--line:#fff;--amber:#e2a63b;--steel:#6b7785;--bad:#c1443c;--ok:#3f7d68}
@@ -61,7 +61,7 @@
 <body>
 <div class="app">
   <header class="head">
-    <h2>작업(공사) 보고서 목록 V19</h2>
+    <h2>작업(공사) 보고서 목록 V20</h2>
     <!-- <p>마스터 Google 시트의 '점검목록'을 JSONP 방식으로 직접 읽습니다. fetch/CORS 오류를 사용하지 않습니다.</p> -->
   </header>
 
@@ -91,9 +91,9 @@
  * report 폴더 안에 현재 실제 존재하는 보고서만 표시합니다.
  */
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.13-FACILITY-V19';
+const REQUIRED_BACKEND_VERSION='2.9.14-FACILITY-V20';
 
-// V19: read-only GET requests use JSON first, then JSONP if transport fails.
+// V20: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -126,7 +126,7 @@ async function readWebApp(url, options={}) {
 
 // 구글시트 열기 비밀번호
 const SHEET_OPEN_PASSWORD='1234';
-const DELETE_PASSWORD='1234';
+
 
 let reports=[];
 let currentView='list';
@@ -162,6 +162,7 @@ function editReport(report){
 
   const params=new URLSearchParams();
   params.set('edit',String(report.reportId));
+  params.set('v','20');
 
   if(report.spreadsheetId){
     params.set('sheet',String(report.spreadsheetId));
@@ -179,10 +180,7 @@ async function deleteReport(report){
   const pw=prompt('보고서를 삭제하려면 비밀번호를 입력하세요.');
   if(pw===null)return;
 
-  if(pw!==DELETE_PASSWORD){
-    alert('비밀번호가 올바르지 않습니다.');
-    return;
-  }
+
 
   const name=report.jobName||report.title||'보고서';
 
@@ -190,7 +188,7 @@ async function deleteReport(report){
     '정말 삭제하시겠습니까?\n\n'+
     name+'\n'+
     (report.date||'')+
-    '\n\n삭제하면 report 폴더의 Google 시트와 관련 사진/PDF도 휴지통으로 이동합니다.'
+    '\n\n삭제하면 report 폴더의 Google 시트와 관련 사진도 휴지통으로 이동합니다.'
   )){
     return;
   }
@@ -245,7 +243,7 @@ function showListLoading(message='보고서 목록 불러오는 중...'){
   `;
 }
 
-async function loadData(){
+async function loadData(fresh=false){
   const status=document.getElementById('status');
   const refreshBtn=document.getElementById('refreshBtn');
 
@@ -257,7 +255,7 @@ async function loadData(){
   showListLoading('report 폴더의 보고서 목록 불러오는 중...');
 
   try{
-    const url=WEBAPP_URL+'?action=list&_='+Date.now();
+    const url=WEBAPP_URL+'?action=list'+(fresh?'&fresh=1':'')+'&_='+Date.now();
 
     const res=await readWebApp(url,{
       method:'GET',
@@ -527,7 +525,7 @@ document.querySelectorAll('.tab').forEach(t=>
 );
 
 document.getElementById('search').addEventListener('input',render);
-document.getElementById('refreshBtn').addEventListener('click',loadData);
+document.getElementById('refreshBtn').addEventListener('click',()=>loadData(true));
 
 setView('list');
 loadData();
