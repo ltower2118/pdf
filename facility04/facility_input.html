@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 입력 V29</title>
+<title>작업(공사) 보고서 입력 V30</title>
 <style>
 :root{--ink:#1c2530;--paper:#f6f4ee;--line:#cfc9bb;--amber:#e2a63b;--steel:#6b7785;--ok:#3f7d68;--bad:#c1443c;}
 *{box-sizing:border-box}body{margin:0;background:#e8ecf3;font-family:"Malgun Gothic","맑은 고딕",Arial,sans-serif;color:var(--ink)}
@@ -183,7 +183,7 @@
   }
 }
 
-/* V29: distinct photo/description item cards */
+/* V30: distinct photo/description item cards */
 .item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:16px 12px 22px;border:0;background:#eef2f8}
 .item-card{min-width:0;border:2px solid #aabbd2!important;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(20,42,77,.12)}
 .item-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18317a;color:#fff;padding:11px 13px;font-size:15px;font-weight:800}
@@ -196,7 +196,7 @@
 .item-card .photo-actions{width:100%}
 @media(max-width:600px){.item-grid{grid-template-columns:1fr;gap:16px;padding:12px 10px 20px}.item-card .photo-box{height:220px;min-height:220px}}
 
-/* V29: report-width, single-column item cards and natural image proportions */
+/* V30: report-width, single-column item cards and natural image proportions */
 .item-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;padding:14px 0 22px!important;background:transparent!important}
 .item-card{width:100%!important;max-width:100%!important;min-width:0!important}
 .item-card .photo-box{height:auto!important;min-height:200px!important;max-height:none!important;display:flex;align-items:center;justify-content:center;background:#f5f7fa;overflow:hidden}
@@ -213,7 +213,7 @@
 .photo-lightbox-actions button{padding:12px 20px;background:#fff;color:#17283b;border:0;border-radius:9px;font-weight:700;cursor:pointer}
 @media(max-width:600px){.item-grid{padding:10px 0 18px!important;gap:16px!important}.item-card .photo-box img{max-height:75vh!important}.item-card .photo-box:has(.photo-actions){min-height:180px!important}}
 
-/* V29: Galaxy S Pen direct photo annotation */
+/* V30: Galaxy S Pen direct photo annotation */
 .pen-editor[hidden]{display:none!important}
 .pen-editor{position:fixed;inset:0;z-index:100005;background:#0b1220;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .pen-toolbar{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:9px;background:#172a48}
@@ -252,8 +252,8 @@
 
   <!--구글시트연결-파일명: 점검기록_report파일 -->
 <div class="app">
-  <header class="head"><h1>작업(공사) 보고서 입력 V29</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
-  <div class="edit-banner" id="editBanner">기존 보고서를 수정하는 중입니다. 내용/이미지 변경 후 수정 저장하면 같은 Google 시트 파일에 최신 내용이 반영되고, 교체된 기존 이미지는 image 폴더에서 삭제됩니다.</div>
+  <header class="head"><h1>작업(공사) 보고서 입력 V30</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
+  <div class="edit-banner" id="editBanner">기존 보고서를 수정하는 중입니다. 내용/이미지 변경 후 수정 저장하면 같은 Google 시트 파일에 최신 내용이 반영되고, 교체된 기존 이미지는 images 폴더에서 삭제됩니다.</div>
 
 <section class="panelwide">
     <div class="sheet-preview">
@@ -309,7 +309,7 @@
 
 <div class="bottom">
   <button class="save-btn" id="saveBtn">저장하기</button>
-  <button class="link-btn" onclick="location.href='facility_list.html?v=29'">목록 보기</button>
+  <button class="link-btn" onclick="location.href='facility_list.html?v=30'">목록 보기</button>
 </div>
 
 
@@ -341,9 +341,9 @@ const facConfirm=(m)=>facPopup(m,{title:'확인',cancel:true});
 const facPrompt=(m,v='')=>facPopup(m,{title:'파일명 입력',input:true,value:v,cancel:true});
 
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.23-FACILITY-V29';
+const REQUIRED_BACKEND_VERSION='2.9.24-FACILITY-V30';
 
-// V29: read-only GET requests use JSON first, then JSONP if transport fails.
+// V30: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -507,7 +507,7 @@ function collectDraftData(){
     siteName:getFieldValue('siteName','서울숲엘타워'),
     inspector:getFieldValue('inspector',''),
     nextId:nextId,
-    items:items.map(x=>({id:x.id,text:x.text||'',photo:x.photo||'',photoId:x.photoId||''}))
+    items:items.map(x=>({id:x.id,text:x.text||'',photo:x.photo||'',photoId:x.photoId||'',photoPreview:x.photoPreview||''}))
   };
 }
 
@@ -552,6 +552,7 @@ async function restoreDraft(draft,showMessage=true){
       id:Number(x.id)||i+1,
       text:String(x.text||''),
       photo:String(x.photo||''),
+      photoPreview:String(x.photoPreview||''),
       photoId:String(x.photoId||'')
     })):[];
     
@@ -610,7 +611,7 @@ function initializeBlankReport(){
     mainSaveBtn.textContent='구글시트로 저장';
   }
 
-  document.title='작업(공사) 보고서 입력 V29';
+  document.title='작업(공사) 보고서 입력 V30';
 
   items=[];
   nextId=1;
@@ -709,6 +710,7 @@ async function loadReportForEdit(){
 
   renderItems();
   updatePreview();
+  await restoreServerPhotos();
 
   const banner=document.getElementById('editBanner');
   if(banner)banner.classList.add('show');
@@ -716,7 +718,7 @@ async function loadReportForEdit(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn)saveBtn.textContent='수정 저장';
 
-  document.title='작업(공사) 보고서 수정 V29';
+  document.title='작업(공사) 보고서 수정 V30';
 
   showStatus('기존 보고서를 불러왔습니다. 수정 후 "수정 저장"을 누르세요.','ok');
   hideBusy();
@@ -748,7 +750,7 @@ function openNewReportPageFromEditCancel(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn) saveBtn.textContent='구글시트로 저장';
 
-  document.title='작업(공사) 보고서 입력 V29';
+  document.title='작업(공사) 보고서 입력 V30';
 
   try{
     const u=new URL(location.href);
@@ -819,6 +821,7 @@ async function initializeDraftSystem(){
 
       if(draft){
         await restoreDraft(draft,false);
+        await restoreServerPhotos();
         showStatus('작성중인 수정 내용을 불러왔습니다.','ok');
       }
 
@@ -857,7 +860,7 @@ async function initializeDraftSystem(){
         saveBtn.textContent='구글시트로 저장';
       }
 
-      document.title='작업(공사) 보고서 입력 V29';
+      document.title='작업(공사) 보고서 입력 V30';
 
       try{
         const u=new URL(location.href);
@@ -960,6 +963,7 @@ function removeItem(id){
     showStatus('항목은 최소 1개가 필요합니다.','err');
     return;
   }
+  if(items.find(x=>x.id===id)?.photoError){facAlert("복원 실패 사진은 먼저 다시 불러오세요.");return;}
   items=items.filter(x=>x.id!==id);
   renderItems();
   scheduleDraftSave();
@@ -972,8 +976,8 @@ function renderItems(){
       <div class="item-card-header"><span>항목 ${i+1}</span><small>사진 · 작업내용</small></div>
       <div class="photo-box" id="photoBox-${it.id}">
         ${
-          it.photo
-          ? `<img src="${escapeHtml(it.photo)}" alt="선택한 사진" data-photo-view="${it.id}" title="눌러서 확대 보기">`
+          (it.photoPreview||it.photo)
+          ? `<img src="${escapeHtml(it.photoPreview||it.photo)}" alt="선택한 사진" data-photo-view="${it.id}" title="눌러서 확대 보기">`
           : `
             <div class="photo-actions">
               <button type="button" class="photo-action-btn camera photo-choice-btn" data-photo-choice="${it.id}">
@@ -990,7 +994,8 @@ function renderItems(){
           multiple
         >
       </div>
-      ${it.photo ? `<div class="photo-image-toolbar"><button type="button" data-photo-view="${it.id}">🔍 확대 보기</button><button type="button" data-photo-pen="${it.id}">✍ S펜 필기</button><button type="button" data-photo-choice="${it.id}">🖼 사진 변경</button></div>` : ''}
+      ${it.photoError?`<div style="padding:12px;color:#a33">사진 복원 실패: ${escapeHtml(it.photoError)} <button type="button" data-photo-retry="${it.id}">다시 불러오기</button></div>`:""}
+      ${it.photo || it.photoPreview ? `<div class="photo-image-toolbar"><button type="button" data-photo-view="${it.id}">🔍 확대 보기</button><button type="button" data-photo-pen="${it.id}">✍ S펜 필기</button><button type="button" data-photo-choice="${it.id}">🖼 사진 변경</button></div>` : ''}
 
       <div class="item-text">
         <label class="item-description-label" for="description-${it.id}">항목 ${i+1} · 사진 설명 / 작업내용</label>
@@ -1025,7 +1030,7 @@ function renderItems(){
           files.length>1 ? '선택한 사진을 한 표 셀 안에 배치하고 있습니다.' : '사진을 최적화하고 있습니다.'
         );
 
-        it.photo=await compressMultipleImages(files);
+        it.photo=await compressMultipleImages(files);it.photoPreview="";it.photoError="";
         renderItems();
         scheduleDraftSave();
 
@@ -1051,6 +1056,7 @@ function renderItems(){
     }
   });
 
+  grid.querySelectorAll("[data-photo-retry]").forEach(el=>el.onclick=()=>restoreServerPhotos());
   grid.querySelectorAll('[data-photo-choice]').forEach(el=>
     el.addEventListener('click',()=>openPhotoPicker(el.dataset.photoChoice))
   );
@@ -1273,7 +1279,7 @@ function focusSaveStatus(){
 function friendlySaveError(err){
   const msg=String((err&&err.message)||err||'저장 실패');
   if(/DriveApp|Access denied|액세스 거부|권한이 없습니다|permission/i.test(msg)){
-    return 'Google Drive 접근 권한 오류입니다. Apps Script에서 authorizeApp()을 직접 실행해 권한을 승인하고, report/image 폴더 편집 권한 및 웹앱 실행 계정(나)을 확인하세요. 상세: '+msg;
+    return 'Google Drive 접근 권한 오류입니다. Apps Script에서 authorizeApp()을 직접 실행해 권한을 승인하고, report/images 폴더 편집 권한 및 웹앱 실행 계정(나)을 확인하세요. 상세: '+msg;
   }
   return msg;
 }
@@ -1550,7 +1556,8 @@ async function saveReport(){
   const btn=document.getElementById('saveBtn');
   let isEditing=!!(editLoadedSuccessfully&&originalReportId&&originalSpreadsheetId);
 
-  if(btn.disabled||saveChoicePending)return;
+  if(btn.disabled||saveChoicePending||restoringPhotos)return;
+  if(items.some(x=>x.photoError)){await facAlert("복원되지 않은 기존 사진이 있습니다. 다시 불러온 후 저장하세요.");return;}
   const choice=isEditing?await chooseSaveMode():{copy:false};
   if(!choice)return;
   if(choice.copy)isEditing=false;
@@ -1718,7 +1725,7 @@ async function saveReport(){
 }
 
 
-// V29: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
+// V30: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
 // 모바일 브라우저에 따라 카메라/갤러리/파일 선택 항목은 다르게 표시됩니다.
 function openPhotoPicker(id){
   const input=document.getElementById('gallery-'+Number(id));
@@ -1727,13 +1734,13 @@ function openPhotoPicker(id){
   input.click();
 }
 
-// V29: enlarged photo view and direct replacement using the existing file picker.
+// V30: enlarged photo view and direct replacement using the existing file picker.
 let lightboxItemId=null;
 function openPhotoLightbox(id){
   const it=items.find(x=>x.id===id);
   if(!it||!it.photo)return;
   lightboxItemId=id;
-  document.getElementById('photoLightboxImage').src=it.photo;
+  document.getElementById('photoLightboxImage').src=it.photoPreview||it.photo;
   const box=document.getElementById('photoLightbox');
   box.hidden=false;box.classList.add('show');
 }
@@ -1757,7 +1764,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-// V29: independent photo and ink layers; eraser removes ink only.
+// V30: independent photo and ink layers; eraser removes ink only.
 let penItemId=null,penMode='draw',penPointer=null,penBaseImage=null;
 let penHistory=[],penFuture=[],penBusy=false;
 const penCanvas=document.getElementById('penCanvas');
@@ -1772,7 +1779,7 @@ function penSetMode(mode){penMode=mode;$pen('penDraw').classList.toggle('active'
 function penRender(){if(!penBaseImage)return;penCtx.globalCompositeOperation='source-over';penCtx.clearRect(0,0,penCanvas.width,penCanvas.height);penCtx.fillStyle='#fff';penCtx.fillRect(0,0,penCanvas.width,penCanvas.height);penCtx.drawImage(penBaseImage,0,0,penCanvas.width,penCanvas.height);penCtx.drawImage(penInk,0,0);}
 function penRestore(state){penRestoring=true;return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{penInkCtx.globalCompositeOperation='source-over';penInkCtx.clearRect(0,0,penInk.width,penInk.height);penInkCtx.drawImage(img,0,0);penRestoring=false;penRender();resolve();};img.onerror=()=>{penRestoring=false;reject(Error('복원 실패'));};img.src=state;});}
 function penImage(src){return new Promise((resolve,reject)=>{const img=new Image();if(!String(src).startsWith('data:'))img.crossOrigin='anonymous';img.onload=()=>resolve(img);img.onerror=()=>reject(Error('원본 사진을 불러올 수 없습니다.'));img.src=src;});}
-// V29: Prefer ordinary JSON fetch, as already used by report detail/list.
+// V30: Prefer ordinary JSON fetch, as already used by report detail/list.
 // JSONP remains a fallback for browsers where CORS redirects prevent fetch.
 async function fetchPenPhotoChunk(reportId,photoId,part,transport='json'){
  const base=WEBAPP_URL+'?action=photoData&reportId='+encodeURIComponent(reportId)+'&photoId='+encodeURIComponent(photoId)+'&part='+part+'&_='+Date.now();
@@ -1815,11 +1822,26 @@ async function fetchPenOriginalPhoto(reportId,photoId){
  }
  return 'data:'+first.mime+';base64,'+chunks.join('');
 }
+let restoringPhotos=false;
+async function restoreServerPhotos(){
+ if(restoringPhotos)return;
+ restoringPhotos=true;
+ const btn=document.getElementById('saveBtn');btn.disabled=true;
+ const targets=items.filter(x=>x.photoId&&!/^data:image\//.test(x.photo||''));
+ try{
+  for(let i=0;i<targets.length;i+=3){
+   await Promise.all(targets.slice(i,i+3).map(async it=>{
+    try{const src=await fetchPenOriginalPhoto(originalReportId,it.photoId);await penImage(src);it.photoPreview=src;it.photoError='';}
+    catch(e){it.photoError=e.message;}
+   }));renderItems();
+  }
+ }finally{restoringPhotos=false;btn.disabled=false;}
+}
 async function openPenEditor(id){
  if(penBusy)return;const it=items.find(x=>x.id===id);if(!it||!it.photo){facAlert('먼저 사진을 선택하세요.');return;}
  penBusy=true;showBusy('S펜 편집 준비 중...','사진을 읽는 중입니다.');
  try{
-  let src=it.photo;
+  let src=it.photoPreview||it.photo;
   if(!src.startsWith('data:image/')&&it.photoId&&originalReportId)src=await fetchPenOriginalPhoto(originalReportId,it.photoId);
   const img=await penImage(src);const factor=Math.min(1,1400/img.width,1400/img.height);
   penCanvas.width=penInk.width=Math.max(1,Math.round(img.width*factor));
@@ -1860,7 +1882,7 @@ document.getElementById('penApply').onclick=()=>{
  if(penRestoring||penPointer!==null||gesture)return;penRender();let quality=.8,photo=penCanvas.toDataURL('image/jpeg',quality);
  while(photo.length>1050000&&quality>.3){quality-=.1;photo=penCanvas.toDataURL('image/jpeg',quality);}
  if(photo.length>1050000){penRender();facAlert('사진 용량이 큽니다.');return;}
- it.photo=photo;closePenEditor();renderItems();scheduleDraftSave();showStatus('S펜 필기를 적용했습니다. 수정 저장을 눌러 서버에 반영하세요.','ok');
+ it.photo=photo;it.photoPreview="";it.photoError="";closePenEditor();renderItems();scheduleDraftSave();showStatus('S펜 필기를 적용했습니다. 수정 저장을 눌러 서버에 반영하세요.','ok');
 };
 document.getElementById('photoLightboxPen').onclick=()=>{if(lightboxItemId!==null)openPenEditor(lightboxItemId);};
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 목록 V29</title>
+<title>작업(공사) 보고서 목록 V30</title>
 <style>
   /* 구글시트연결파일 : 점검기록 시트 */
     :root{--ink:#1c2530;--paper:#e8ecf3;--line:#fff;--amber:#e2a63b;--steel:#6b7785;--bad:#c1443c;--ok:#3f7d68}
@@ -65,7 +65,7 @@
 <body>
 <div class="app">
   <header class="head">
-    <h2>작업(공사) 보고서 목록 V29</h2>
+    <h2>작업(공사) 보고서 목록 V30</h2>
     <!-- <p>마스터 Google 시트의 '점검목록'을 JSONP 방식으로 직접 읽습니다. fetch/CORS 오류를 사용하지 않습니다.</p> -->
   </header>
 
@@ -73,7 +73,7 @@
     <input id="search" placeholder="날짜 · 작업명 · 업체 · 세부내용 검색">
     <button class="btn" id="refreshBtn">새로고침</button>
     <button class="btn" id="verifyBtn">Drive 확인</button>
-    <a class="btn primary" href="facility_input.html?new=1&v=29">새 보고서</a>
+    <a class="btn primary" href="facility_input.html?new=1&v=30">새 보고서</a>
   </div>
 
   <div class="tabs">
@@ -117,9 +117,9 @@ const facPrompt=(m,v='')=>facPopup(m,{title:'파일명 입력',input:true,value:
  * report 폴더 안에 현재 실제 존재하는 보고서만 표시합니다.
  */
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.23-FACILITY-V29';
+const REQUIRED_BACKEND_VERSION='2.9.24-FACILITY-V30';
 
-// V29: read-only GET requests use JSON first, then JSONP if transport fails.
+// V30: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -179,7 +179,7 @@ function editReport(report){
 
   const params=new URLSearchParams();
   params.set('edit',String(report.reportId));
-  params.set('v','29');
+  params.set('v','30');
 
 
   if(report.spreadsheetId){
