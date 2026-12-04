@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>작업(공사) 보고서 입력 V31</title>
+<title>작업(공사) 보고서 입력 V32</title>
 <style>
 :root{--ink:#1c2530;--paper:#f6f4ee;--line:#cfc9bb;--amber:#e2a63b;--steel:#6b7785;--ok:#3f7d68;--bad:#c1443c;}
 *{box-sizing:border-box}body{margin:0;background:#e8ecf3;font-family:"Malgun Gothic","맑은 고딕",Arial,sans-serif;color:var(--ink)}
@@ -183,7 +183,7 @@
   }
 }
 
-/* V31: distinct photo/description item cards */
+/* V32: distinct photo/description item cards */
 .item-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:16px 12px 22px;border:0;background:#eef2f8}
 .item-card{min-width:0;border:2px solid #aabbd2!important;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(20,42,77,.12)}
 .item-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18317a;color:#fff;padding:11px 13px;font-size:15px;font-weight:800}
@@ -196,7 +196,7 @@
 .item-card .photo-actions{width:100%}
 @media(max-width:600px){.item-grid{grid-template-columns:1fr;gap:16px;padding:12px 10px 20px}.item-card .photo-box{height:220px;min-height:220px}}
 
-/* V31: report-width, single-column item cards and natural image proportions */
+/* V32: report-width, single-column item cards and natural image proportions */
 .item-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;padding:14px 0 22px!important;background:transparent!important}
 .item-card{width:100%!important;max-width:100%!important;min-width:0!important}
 .item-card .photo-box{height:auto!important;min-height:200px!important;max-height:none!important;display:flex;align-items:center;justify-content:center;background:#f5f7fa;overflow:hidden}
@@ -213,7 +213,7 @@
 .photo-lightbox-actions button{padding:12px 20px;background:#fff;color:#17283b;border:0;border-radius:9px;font-weight:700;cursor:pointer}
 @media(max-width:600px){.item-grid{padding:10px 0 18px!important;gap:16px!important}.item-card .photo-box img{max-height:75vh!important}.item-card .photo-box:has(.photo-actions){min-height:180px!important}}
 
-/* V31: Galaxy S Pen direct photo annotation */
+/* V32: Galaxy S Pen direct photo annotation */
 .pen-editor[hidden]{display:none!important}
 .pen-editor{position:fixed;inset:0;z-index:100005;background:#0b1220;color:#fff;display:flex;flex-direction:column;overflow:hidden}
 .pen-toolbar{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:9px;background:#172a48}
@@ -252,7 +252,7 @@
 
   <!--구글시트연결-파일명: 점검기록_report파일 -->
 <div class="app">
-  <header class="head"><h1>작업(공사) 보고서 입력 V31</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
+  <header class="head"><h1>작업(공사) 보고서 입력 V32</h1><p>사진(항목당 최대 2장) + 설명을 입력하고 report 폴더에 Google 시트 파일로 저장합니다.</p></header>
   <div class="edit-banner" id="editBanner">기존 보고서를 수정하는 중입니다. 내용/이미지 변경 후 수정 저장하면 같은 Google 시트 파일에 최신 내용이 반영되고, 교체된 기존 이미지는 images 폴더에서 삭제됩니다.</div>
 
 <section class="panelwide">
@@ -285,7 +285,7 @@
   <div class="pen-top"><strong>사진 편집</strong><button id="penApply" type="button">✓ 사진에 적용</button><button id="penCancel" type="button">닫기</button></div>
   <div class="pen-workspace" id="penWorkspace"><canvas id="penCanvas" aria-label="사진 편집"></canvas></div>
   <div class="pen-toolbar" id="penTools"><button type="button" id="penDraw" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 12-12-3-3L5 16z"/></svg><span>펜</span></button><button type="button" id="penErase" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14l10-10 7 7-9 9H9z M12 20h9"/></svg><span>지우개</span></button><button type="button" id="penUndo" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L3 11l6 6 M3 11h11a6 6 0 010 12"/></svg><span>취소</span></button><button type="button" id="penRedo" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l6 6-6 6 M21 11H10a6 6 0 000 12"/></svg><span>다시</span></button><button type="button" id="penReset" class=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></svg><span>맞춤</span></button></div>
-  <div class="pen-settings"><div class="pen-setting-row"><b>펜 색상</b><div class="pen-colors"><button type="button" data-pen-color="#ff2222" style="background:#ff2222" aria-label="#ff2222"></button><button type="button" data-pen-color="#2563eb" style="background:#2563eb" aria-label="#2563eb"></button><button type="button" data-pen-color="#16a34a" style="background:#16a34a" aria-label="#16a34a"></button><button type="button" data-pen-color="#eab308" style="background:#eab308" aria-label="#eab308"></button><button type="button" data-pen-color="#111111" style="background:#111111" aria-label="#111111"></button><button type="button" data-pen-color="#ffffff" style="background:#ffffff" aria-label="#ffffff"></button><input id="penColor" type="color" value="#ff2222" aria-label="사용자 색상"></div></div><div class="pen-setting-row"><b>펜 굵기</b><input id="penSize" type="range" min="2" max="28" value="6"><span id="penSizeLabel">6</span><button id="penClear" type="button">필기 지우기</button></div></div>
+  <div class="pen-settings"><div class="pen-setting-row"><b>펜 색상</b><div class="pen-colors"><button type="button" data-pen-color="#ff2222" style="background:#ff2222" aria-label="#ff2222"></button><button type="button" data-pen-color="#2563eb" style="background:#2563eb" aria-label="#2563eb"></button><button type="button" data-pen-color="#16a34a" style="background:#16a34a" aria-label="#16a34a"></button><button type="button" data-pen-color="#eab308" style="background:#eab308" aria-label="#eab308"></button><button type="button" data-pen-color="#111111" style="background:#111111" aria-label="#111111"></button><button type="button" data-pen-color="#ffffff" style="background:#ffffff" aria-label="#ffffff"></button><input id="penColor" type="color" value="#ff2222" aria-label="사용자 색상"></div></div><div class="pen-setting-row"><b>펜 굵기</b><input id="penSize" type="range" min="2" max="28" value="6"><span id="penSizeLabel">6</span><button id="penClear" type="button">원본 복원</button></div></div>
 </div>
 
 <div id="printReport">
@@ -309,7 +309,7 @@
 
 <div class="bottom">
   <button class="save-btn" id="saveBtn">저장하기</button>
-  <button class="link-btn" onclick="location.href='facility_list.html?v=31'">목록 보기</button>
+  <button class="link-btn" onclick="location.href='facility_list.html?v=32'">목록 보기</button>
 </div>
 
 
@@ -341,9 +341,9 @@ const facConfirm=(m)=>facPopup(m,{title:'확인',cancel:true});
 const facPrompt=(m,v='')=>facPopup(m,{title:'파일명 입력',input:true,value:v,cancel:true});
 
 const WEBAPP_URL='https://script.google.com/macros/s/AKfycbxs4hyRdLH2tLG6Aams9Yx6Skd0_hUsaknfqbVVosVlyL-R6JFfx-vypo0bCAAbrGRv/exec';
-const REQUIRED_BACKEND_VERSION='2.9.24-FACILITY-V30';
+const REQUIRED_BACKEND_VERSION='2.9.25-FACILITY-V32';
 
-// V31: read-only GET requests use JSON first, then JSONP if transport fails.
+// V32: read-only GET requests use JSON first, then JSONP if transport fails.
 // Never retry a write request through JSONP.
 async function readWebApp(url, options={}) {
   const controller=new AbortController();
@@ -508,7 +508,7 @@ function collectDraftData(){
     siteName:getFieldValue('siteName','서울숲엘타워'),
     inspector:getFieldValue('inspector',''),
     nextId:nextId,
-    items:items.map(x=>({id:x.id,text:x.text||'',photo:x.photo||'',photoId:x.photoId||'',photoPreview:x.photoPreview||''}))
+    items:items.map(x=>({id:x.id,text:x.text||'',photo:x.photo||'',photoId:x.photoId||'',photoPreview:x.photoPreview||'',baseId:x.baseId||'',inkId:x.inkId||'',baseData:x.baseData||'',inkData:x.inkData||''}))
   };
 }
 
@@ -555,7 +555,7 @@ async function restoreDraft(draft,showMessage=true){
       text:String(x.text||''),
       photo:String(x.photo||''),
       photoPreview:String(x.photoPreview||''),
-      photoId:String(x.photoId||'')
+      photoId:String(x.photoId||''),baseId:String(x.baseId||''),inkId:String(x.inkId||''),baseData:String(x.baseData||''),inkData:String(x.inkData||'')
     })):[];
     
     while(items.length<INITIAL_ITEM_COUNT){
@@ -613,7 +613,7 @@ function initializeBlankReport(){
     mainSaveBtn.textContent='구글시트로 저장';
   }
 
-  document.title='작업(공사) 보고서 입력 V31';
+  document.title='작업(공사) 보고서 입력 V32';
 
   items=[];
   nextId=1;
@@ -694,7 +694,7 @@ async function loadReportForEdit(){
         id:i+1,
         text:String(x.text||''),
         photo:String(x.photoDataUrl||x.photoUrl||''),
-        photoId:String(x.photoId||'')
+        photoId:String(x.photoId||''),baseId:String(x.baseId||''),inkId:String(x.inkId||''),baseData:String(x.baseData||''),inkData:String(x.inkData||'')
       }))
     : [];
 
@@ -720,7 +720,7 @@ async function loadReportForEdit(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn)saveBtn.textContent='수정 저장';
 
-  document.title='작업(공사) 보고서 수정 V31';
+  document.title='작업(공사) 보고서 수정 V32';
 
   if(items.some(x=>x.photoError))showStatus('일부 사진 복원 실패. 다시 불러오기를 누르세요.','err');
   else showStatus('기존 보고서를 불러왔습니다. 수정 후 수정 저장을 누르세요.','ok');
@@ -753,7 +753,7 @@ function openNewReportPageFromEditCancel(){
   const saveBtn=document.getElementById('saveBtn');
   if(saveBtn) saveBtn.textContent='구글시트로 저장';
 
-  document.title='작업(공사) 보고서 입력 V31';
+  document.title='작업(공사) 보고서 입력 V32';
 
   try{
     const u=new URL(location.href);
@@ -837,7 +837,7 @@ async function initializeDraftSystem(){
         saveBtn.textContent='구글시트로 저장';
       }
 
-      document.title='작업(공사) 보고서 입력 V31';
+      document.title='작업(공사) 보고서 입력 V32';
 
       try{
         const u=new URL(location.href);
@@ -924,7 +924,7 @@ function getReportItems(){
       // 기존 보고서의 thumbnail URL은 다시 업로드하지 않습니다.
       // 새로 선택/촬영한 base64 이미지만 서버로 전송합니다.
       photo:/^data:image\/[^;]+;base64,/.test(rawPhoto) ? rawPhoto : '',
-      photoId:String(x.photoId||'')
+      photoId:String(x.photoId||''),baseId:String(x.baseId||''),inkId:String(x.inkId||''),baseData:String(x.baseData||''),inkData:String(x.inkData||'')
     };
   });
 }
@@ -1007,7 +1007,7 @@ function renderItems(){
           files.length>1 ? '선택한 사진을 한 표 셀 안에 배치하고 있습니다.' : '사진을 최적화하고 있습니다.'
         );
 
-        it.photo=await compressMultipleImages(files);it.photoPreview="";it.photoError="";
+        it.photo=await compressMultipleImages(files);it.baseId=it.inkId=it.baseData=it.inkData="";it.photoPreview="";it.photoError="";
         renderItems();
         scheduleDraftSave();
 
@@ -1703,7 +1703,7 @@ async function saveReport(){
 }
 
 
-// V31: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
+// V32: 한 번 클릭하면 운영체제의 기본 사진/파일 선택기를 바로 엽니다.
 // 모바일 브라우저에 따라 카메라/갤러리/파일 선택 항목은 다르게 표시됩니다.
 function openPhotoPicker(id){
   const input=document.getElementById('gallery-'+Number(id));
@@ -1712,7 +1712,7 @@ function openPhotoPicker(id){
   input.click();
 }
 
-// V31: enlarged photo view and direct replacement using the existing file picker.
+// V32: enlarged photo view and direct replacement using the existing file picker.
 let lightboxItemId=null;
 function openPhotoLightbox(id){
   const it=items.find(x=>x.id===id);
@@ -1742,7 +1742,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-// V31: independent photo and ink layers; eraser removes ink only.
+// V32: independent photo and ink layers; eraser removes ink only.
 let penItemId=null,penMode='draw',penPointer=null,penBaseImage=null;
 let penHistory=[],penFuture=[],penBusy=false;
 const penCanvas=document.getElementById('penCanvas');
@@ -1757,7 +1757,7 @@ function penSetMode(mode){penMode=mode;$pen('penDraw').classList.toggle('active'
 function penRender(){if(!penBaseImage)return;penCtx.globalCompositeOperation='source-over';penCtx.clearRect(0,0,penCanvas.width,penCanvas.height);penCtx.fillStyle='#fff';penCtx.fillRect(0,0,penCanvas.width,penCanvas.height);penCtx.drawImage(penBaseImage,0,0,penCanvas.width,penCanvas.height);penCtx.drawImage(penInk,0,0);}
 function penRestore(state){penRestoring=true;return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{penInkCtx.globalCompositeOperation='source-over';penInkCtx.clearRect(0,0,penInk.width,penInk.height);penInkCtx.drawImage(img,0,0);penRestoring=false;penRender();resolve();};img.onerror=()=>{penRestoring=false;reject(Error('복원 실패'));};img.src=state;});}
 function penImage(src){return new Promise((resolve,reject)=>{const img=new Image();if(!String(src).startsWith('data:'))img.crossOrigin='anonymous';img.onload=()=>resolve(img);img.onerror=()=>reject(Error('원본 사진을 불러올 수 없습니다.'));img.src=src;});}
-// V31: Prefer ordinary JSON fetch, as already used by report detail/list.
+// V32: Prefer ordinary JSON fetch, as already used by report detail/list.
 // JSONP remains a fallback for browsers where CORS redirects prevent fetch.
 async function fetchPenPhotoChunk(reportId,photoId,part,transport='json'){
  const base=WEBAPP_URL+'?action=photoData&reportId='+encodeURIComponent(reportId)+'&photoId='+encodeURIComponent(photoId)+'&part='+part+'&_='+Date.now();
@@ -1819,12 +1819,16 @@ async function openPenEditor(id){
  if(penBusy)return;const it=items.find(x=>x.id===id);if(!it||!(it.photoPreview||it.photo)){facAlert('먼저 사진을 선택하세요.');return;}
  penBusy=true;showBusy('S펜 편집 준비 중...','사진을 읽는 중입니다.');
  try{
-  let src=it.photoPreview||it.photo;
+  let src=it.baseData||it.photoPreview||it.photo;
+  if(!it.baseData&&it.baseId)src=await fetchPenOriginalPhoto(originalReportId,it.baseId);
   if(!src.startsWith('data:image/')&&it.photoId&&originalReportId)src=await fetchPenOriginalPhoto(originalReportId,it.photoId);
   const img=await penImage(src);const factor=Math.min(1,1400/img.width,1400/img.height);
   penCanvas.width=penInk.width=Math.max(1,Math.round(img.width*factor));
   penCanvas.height=penInk.height=Math.max(1,Math.round(img.height*factor));
-  penBaseImage=img;penInkCtx.clearRect(0,0,penInk.width,penInk.height);penRender();
+  penBaseImage=img;penInkCtx.clearRect(0,0,penInk.width,penInk.height);
+  const ink=it.inkData||(it.inkId?await fetchPenOriginalPhoto(originalReportId,it.inkId):'');
+  if(ink){const layer=await penImage(ink);penInkCtx.drawImage(layer,0,0,penInk.width,penInk.height);}
+  penRender();
   // Detect cross-origin canvas issues before entering edit mode.
   penCanvas.toDataURL('image/jpeg',.5);
   penHistory=[penSnapshot()];penFuture=[];penItemId=id;penSetMode('draw');
@@ -1853,14 +1857,15 @@ document.getElementById('penDraw').onclick=()=>penSetMode('draw');document.getEl
 document.getElementById('penSize').oninput=e=>document.getElementById('penSizeLabel').textContent=e.target.value;
 document.getElementById('penUndo').onclick=async()=>{if(penRestoring||penPointer!==null||penHistory.length<2)return;penFuture.push(penHistory.pop());await penRestore(penHistory[penHistory.length-1]);};
 document.getElementById('penRedo').onclick=async()=>{if(penRestoring||penPointer!==null||!penFuture.length)return;const src=penFuture.pop();penHistory.push(src);await penRestore(src);};
-document.getElementById('penClear').onclick=async()=>{if(penRestoring||penPointer!==null||gesture||!await facConfirm('현재 필기 내용을 모두 지울까요?'))return;penInkCtx.clearRect(0,0,penInk.width,penInk.height);penHistory.push(penSnapshot());penFuture=[];penRender();};
+document.getElementById('penClear').onclick=async()=>{if(penRestoring||penPointer!==null||gesture||!await facConfirm('저장된 필기를 포함하여 모두 지우고 원본으로 복원할까요?'))return;penInkCtx.clearRect(0,0,penInk.width,penInk.height);penHistory.push(penSnapshot());penFuture=[];penRender();};
 document.getElementById('penCancel').onclick=closePenEditor;
 document.getElementById('penApply').onclick=()=>{
  if(penItemId===null)return;const it=items.find(x=>x.id===penItemId);if(!it)return;
  if(penRestoring||penPointer!==null||gesture)return;penRender();let quality=.8,photo=penCanvas.toDataURL('image/jpeg',quality);
  while(photo.length>1050000&&quality>.3){quality-=.1;photo=penCanvas.toDataURL('image/jpeg',quality);}
  if(photo.length>1050000){penRender();facAlert('사진 용량이 큽니다.');return;}
- it.photo=photo;it.photoPreview="";it.photoError="";closePenEditor();renderItems();scheduleDraftSave();showStatus('S펜 필기를 적용했습니다. 수정 저장을 눌러 서버에 반영하세요.','ok');
+ const base=document.createElement('canvas');base.width=penCanvas.width;base.height=penCanvas.height;base.getContext('2d').drawImage(penBaseImage,0,0,base.width,base.height);
+ it.baseData=base.toDataURL('image/jpeg',.92);it.inkData=penSnapshot();it.photo=photo;it.photoPreview="";it.photoError="";closePenEditor();renderItems();scheduleDraftSave();showStatus('S펜 필기를 적용했습니다. 수정 저장을 눌러 서버에 반영하세요.','ok');
 };
 document.getElementById('photoLightboxPen').onclick=()=>{if(lightboxItemId!==null)openPenEditor(lightboxItemId);};
 
