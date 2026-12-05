@@ -912,8 +912,10 @@ function r426WeatherNeeded(){return r426Enabled()&&r426Plan.rows.some(r=>r.type=
 function r426Priority(){const s=r426Base?.messagePrioritySchedule;if(!s?.enabled||!v55xR93ScheduleActive(s,Date.now()))return false;const v=s.layout||r426Base;return !!((Array.isArray(v.messageBlocks)&&v.messageBlocks.some(b=>String(b.text||'').trim()))||String(v.messageText||v.messageHtml||'').trim());}
 function r426Locate(now){const rows=r426Plan.rows,total=rows.reduce((n,r)=>n+r.seconds*1000,0);let elapsed=((now-r426Epoch)%total+total)%total;for(let i=0;i<rows.length;i++){const duration=rows[i].seconds*1000;if(elapsed<duration)return {index:i,remaining:duration-elapsed,total};elapsed-=duration;}return {index:0,remaining:rows[0].seconds*1000,total};}
 function r426Effective(row){const c={...r426Base,...row.layout};if(row.layout.r396Typography)c.r396Typography={...(r426Base.r396Typography||{}),...row.layout.r396Typography};c.clockPageEnabled=row.type==='clock';c.messageEnabled=row.type==='message';c.weatherPageEnabled=row.type==='weather';c.weatherOnClock=row.type==='clock'&&row.layout.weatherOnClock===true;c.messagePrioritySchedule={enabled:false,start:0,end:0};c.maintenanceMode=false;c.pageOrder=row.type;c.clockSeconds=c.messageSeconds=c.weatherSeconds=row.seconds;return c;}
-function r426Paint(c){r426Applying=true;try{r426ApplyCore(c);if(r426Enabled())updateBackground();}finally{r426Applying=false;}}
+function r451Effective(p){const c=r426Effective({type:p.type,layout:p.layout,seconds:60});c.tickerEnabled=false;c.tickerMode='off';c.tickerSchedule=[];return c;}
+function r426Paint(c){r426Applying=true;try{r426ApplyCore(c);if(r426Enabled()||r426Base?.maintenanceMode&&r426Base?.r451Priority)updateBackground();}finally{r426Applying=false;}}
 function r426Select(force=false){if(!r426Base)return;const unified=r426Enabled(),overridden=r426Base.maintenanceMode===true||r426Priority();let key,c,slot=-1;if(unified&&!overridden){const pos=r426Locate(Date.now());slot=pos.index;key=r426Plan.rev+':'+slot;c=()=>r426Effective(r426Plan.rows[slot]);}else{key=unified?'override':'legacy';c=()=>r426Base;}
+ if(r426Base.maintenanceMode===true&&r426Base.r451Priority?.layout){const p=r426Base.r451Priority;key='r451:'+r426Base.version;slot=-1;c=()=>r451Effective(p);}
  if(force||key!==r426Key){r426Slot=slot;try{r426Paint(c());r426Key=key;}catch(e){r426Key='';throw e;}}else r426Slot=slot;
  document.body.dataset.r434Schedule=r426Plan?.scheduleName||'';document.body.dataset.r426Mode=unified?'unified':'legacy';document.body.dataset.r426Layout=slot>=0?r426Plan.rows[slot].name:'';
 }
@@ -1063,6 +1065,7 @@ function r426RenderCore(){
    el.textContent='문자 우선예약 진단: '+reason+'\n현재 시간: '+new Date(now).toLocaleString('ko-KR')+'\n예약값: '+JSON.stringify(schedule||null);
  }
  if(previewMode&&previewOverride)next=previewScreen;
+ if(r426Base?.maintenanceMode===true&&r426Base.r451Priority?.layout)next=r426Base.r451Priority.type;
  screenType=next;document.body.dataset.lcdScreen=next;v51mUpdateVersionColor();
  const normalConfig=config;
  if(window.__r331LastPriority!==priorityActive){lastMessageMarkup='';window.__r331LastPriority=priorityActive;}
