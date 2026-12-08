@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R501 레이아웃 연결 플레이어 표출</title><script id="r468-context">(function(){
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R502 안정 표출</title><script id="r468-context">(function(){
  const u=new URL(location.href),isMain=/\/main\.html$/i.test(u.pathname),hash=new URLSearchParams(u.hash.slice(1)),id=u.searchParams.get('player')||'P001';
  const read=k=>{try{return localStorage.getItem(k)||'';}catch(_){return '';}};
  const plain=isMain&&window.top===window.self&&!['setup','player','monitor','kiosk','view','preview','r441Tile','weatherTest','testOffline'].some(k=>u.searchParams.has(k));
@@ -550,12 +550,22 @@ window.addEventListener('error',function(e){
  show('설정 파일 및 서버 연결 확인 중...');
 })();
 </script><script>
-/* V41 boot guard: runs BEFORE external scripts; no permanent loading screen. */
+/* R502 boot guard: loading UI completion and core renderer readiness are separate. */
 (function(){
  var done=false, timer;
+ function stopFallback(){
+  clearInterval(window.__lcdFallbackTimerV52T);
+  window.__lcdFallbackTimerV52T=null;
+ }
+ function coreReady(){
+  window.__lcdCoreStartedV52T=true;
+  clearTimeout(timer);
+  stopFallback();
+  finish(true);
+ }
  function $boot(id){return document.getElementById(id)}
  function finish(ok, detail){
-  if(done)return;done=true;clearTimeout(timer);
+  if(done)return;done=true;
   var boot=$boot('boot'),offline=$boot('offline'),hint=$boot('offlineHint');
   if(!ok){
    if(offline)offline.classList.remove('visible');
@@ -564,15 +574,16 @@ window.addEventListener('error',function(e){
   }else if(offline){offline.classList.remove('visible')}
   if(boot){boot.classList.add('hide');setTimeout(function(){if(boot.parentNode)boot.remove()},800)}
  }
- window.__lcdBootGuard={ready:function(){finish(true)},fail:function(reason){finish(false,reason)},get finished(){return done}};
+ window.__lcdBootGuard={ready:coreReady,fail:function(reason){finish(false,reason)},get finished(){return done}};
  timer=setTimeout(function(){
+  if(window.__lcdCoreStartedV52T)return;
   var detail='초기화 시간 초과 (15초). config.js / shared.js / Apps Script 주소를 확인하세요.';
   if(typeof window.DEFAULT==='undefined' && typeof window.getRemote!=='function')detail+=' 필수 스크립트가 실행되지 않았습니다.';
   finish(false,detail);
-  if(!window.__lcdCoreStartedV52T){
+  if(!window.__lcdCoreStartedV52T&&!window.r468Context?.setup&&!window.r484Blocked){
    var t=document.getElementById('time'),d=document.getElementById('date');
    var paint=function(){
-    if(window.__lcdCoreStartedV52T){clearInterval(window.__lcdFallbackTimerV52T);return;}
+    if(window.__lcdCoreStartedV52T||window.r468Context?.setup||window.r484Blocked){stopFallback();return;}
     var now=new Date();
     if(t){t.textContent=now.toLocaleTimeString('ko-KR',{hour12:false});t.style.cssText='display:block;font-size:clamp(54px,10vw,190px);color:#fff'}
     if(d){d.textContent=now.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});d.style.cssText='display:block;top:67%;left:50%;transform:translate(-50%,-50%);font-size:clamp(20px,3vw,54px);color:#fff'}
@@ -1545,7 +1556,7 @@ async function refresh(){
   if(failCount>0)window.lcdRecoveryLogV52T?.('SERVER','설정 서버 연결 복구');
   lastSyncAt=Date.now();failCount=0;$('offline').classList.remove('visible');
   if(weatherNeededV43())setTimeout(()=>refreshWeather(),100);
-  if(!firstReady){firstReady=true;clearTimeout(bootWatchdog);window.__lcdBootGuard?.ready()}
+  firstReady=true;clearTimeout(bootWatchdog);window.__lcdBootGuard?.ready();
   if(!new URLSearchParams(location.search).has('debug'))$('status').textContent='';
  }catch(e){failCount++;window.lcdRecoveryLogV52T?.('SERVER','설정 조회 실패 · 기존 화면 유지 ('+failCount+'회): '+String(e&&e.message||e));$('status').textContent='서버 동기화 오류: '+e.message;if(window.wxDebugShowV40)window.wxDebugShowV40('설정 서버 통신 오류: '+e.message);
  if(forceOffline||!navigator.onLine||failCount>=1){$('offline').classList.remove('visible');if(!firstReady){firstReady=true;clearTimeout(bootWatchdog);window.__lcdBootGuard?.fail('설정 서버 통신 실패: '+e.message)}}
@@ -1696,7 +1707,7 @@ if(previewMode){
   delete $('weatherScreen').dataset.weatherSignature;
   if(previewScreen==='weather')renderWeather();
   renderScreen();$('offline').classList.remove('visible');
-  if($('boot'))$('boot').remove();firstReady=true;
+  firstReady=true;clearTimeout(bootWatchdog);window.__lcdBootGuard?.ready();
  });
  window.parent.postMessage({kind:'lcd-preview-ready'},location.origin);
  if(!new URLSearchParams(location.search).has('r441Tile'))setTimeout(()=>{if(!previewOverride)refresh()},2500);
@@ -1704,7 +1715,7 @@ if(previewMode){
  // Diagnostic mode can fetch weather even when config retrieval is broken.
  try{
   apply({...DEFAULT,clockPageEnabled:false,messageEnabled:false,weatherPageEnabled:true,weatherOnClock:true,weatherCity:'Seoul'});
-  firstReady=true;
+  firstReady=true;clearTimeout(bootWatchdog);
   window.__lcdBootGuard?.ready();
   wxLogV36('날씨 전용 진단: 서버 조회 시작');
   refreshWeather(true);
