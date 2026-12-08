@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R499 동적 텍스트 플레이어 표출</title><script id="r468-context">(function(){
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R500 동적 텍스트 플레이어 표출</title><script id="r468-context">(function(){
  const u=new URL(location.href),isMain=/\/main\.html$/i.test(u.pathname),hash=new URLSearchParams(u.hash.slice(1)),id=u.searchParams.get('player')||'P001';
  const read=k=>{try{return localStorage.getItem(k)||'';}catch(_){return '';}};
  const plain=isMain&&window.top===window.self&&!['setup','player','monitor','kiosk','view','preview','r441Tile','weatherTest','testOffline'].some(k=>u.searchParams.has(k));
@@ -960,7 +960,7 @@ function r426Navigate(direction){if(!r426Enabled()||r426Slot<0)return false;if(r
 let r441Sample=null;let r441Device='';
 function r441Registered(){const q=new URLSearchParams(location.search);return !window.r484Blocked&&!r468Context.setup&&!previewMode&&!forceOffline&&window.top===window.self&&!['weatherTest','view','preview','r441Tile','testOffline'].some(k=>q.has(k));}
 function r441Capture(){if(!r441Registered()||!r426Base||!r426Plan||!firstReady||document.hidden)return;const mode=r426Base.maintenanceMode===true?'maintenance':document.body.dataset.priorityState==='active'?'priority':'normal';const info=window.r222CycleInfo;if(!['clock','message','weather'].includes(screenType)||!info)return;if(!r441Device){try{r441Device=localStorage.getItem(('lcd_r441_device'+(r468Context.id==='P001'?'':'_'+r468Context.id)))||''}catch(_){}if(!/^lcd_[a-z0-9_-]{8,35}$/i.test(r441Device)){r441Device='lcd_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,12);try{localStorage.setItem(('lcd_r441_device'+(r468Context.id==='P001'?'':'_'+r468Context.id)),r441Device)}catch(_){}}}r441Sample={device:r441Device,rev:r426Plan.rev,base:String(r426Base.version||'1'),override:mode,type:screenType,slot:r426Slot,remaining:mode==='normal'?Math.max(0,Math.min(3600000,Number(info.remaining)||0)):0,at:Date.now()};}
-function r441PollParams(){const params={known:r426Plan?.rev||''};if(r441Registered()){if(!document.hidden&&r441Sample){const {at,...sample}=r441Sample,age=Date.now()-at;if(age>=0&&age<=5000)params.r441=JSON.stringify({...sample,age});}}return params;}
+function r441PollParams(){const params={known:r426Plan?.rev||''};if(r441Registered()){if(!document.hidden&&r441Sample){const {at,...sample}=r441Sample,age=Date.now()-at;if(age>=0&&age<=5000)params.r441=JSON.stringify({...sample,age,dyn:window.r499LCD?.status()});}}return params;}
 async function r426Remote(){await r468Ensure();const r=await weatherJsonpV40('r426Playback',12000,r441PollParams());if(!r?.ok||!r.config){const e=r484PlayerError(r);r484Block(e);throw e;}if(r.schema!==2){return r.config;}let p=r.playback;if(p?.unchanged===true){if(!r426Plan||p.rev!==r426Plan.rev)throw Error('표출 설정 동기화 오류');p=r426Plan;}if(!r426Valid(p))throw Error('통합 표출 응답 오류');return {...r.config,r426Playback:p};}
 
 function positionObjects(){
@@ -1490,6 +1490,7 @@ function renderBlocks(){
      // R393: the LCD uses the SAME inner .v15-label structure as the editor.
      // The two screens must have identical line boxes, inherited font metrics and wrapping.
      const label=document.createElement('span');
+     el.dataset.r500Block=String(b.id||'');
      label.className='v15-label';
      if(b.html)label.innerHTML=r247Safe(b.html);
      else label.textContent=String(b.text||'');
@@ -1516,7 +1517,7 @@ function renderBlocks(){
  canvas.style.transform='scale('+scale+')';
  layer.dataset.r392Scale=String(scale);
  v51eMessageBackground(layer);
- if(window.r499LCD)window.r499LCD.capture(blocks,canvas,layer,config);
+ canvas.r500Rendered={blocks,config};if(window.r499LCD)window.r499LCD.capture(blocks,canvas,layer,config);
 }
 let r426BgGeneration=0,r426BgKey='';
 function updateBackground(){const bg=$('bg');bg.style.backgroundColor=config.clockBackgroundColor||'#17283b';const path=String(config.background||DEFAULT.background);const valid=/^images\/[\w가-힣 .-]+\.(jpg|jpeg|png|webp)$/i.test(path)&&!path.includes('..');const key=config.clockBackgroundMode==='color'||!valid?'color':path;const unified=r426Enabled();if(unified&&r426BgKey===key)return;r426BgKey=key;const generation=++r426BgGeneration;if(key==='color'){bg.style.backgroundImage='none';return;}const url=unified?encodeURI(path):path+'?v='+Date.now();if(unified)bg.style.backgroundImage='url("'+url+'")';const img=new Image();img.onload=()=>{if(generation!==r426BgGeneration||config.clockBackgroundMode==='color'||String(config.background||DEFAULT.background)!==path)return;bg.style.backgroundImage='url("'+url+'")';lastBg=url;v51mUpdateVersionColor(true)};img.onerror=()=>{if(unified&&generation===r426BgGeneration){bg.style.backgroundImage='none';r426BgKey='';}};img.src=url;}
@@ -2623,6 +2624,7 @@ setInterval(update,1800);
 #r499TextSource [hidden]{display:none!important}#r499TextSource label{display:block!important;margin:8px 0 4px!important}#r499TextSource select,#r499TextSource input,#r499TextSource textarea{width:100%;min-width:0;box-sizing:border-box}#r499TextSource textarea{min-height:70px}#r499TextSource p{font-size:13px;margin:7px 0;color:#4d657a}#r499TextSource button{margin:8px 0 0;width:100%}
 </style><script id="r499-engine">
 (function(){'use strict';
+ function r500Generic(v){return !String(v||'').trim()||/^(새 안내 ?문구|안내 문구|콘텐츠 연결 대기 중)$/.test(String(v).trim());}
  const states=new Map();let frameTime=0,previous=new Set(),active=new Set();
  function begin(now){frameTime=now;active=new Set();}
  function choose(key,d,visible,now){
@@ -2641,13 +2643,19 @@ setInterval(update,1800);
   return values[Math.floor(state.elapsed/(d.seconds*1000))%values.length];
  }
  function end(){previous=active; if(states.size>240)for(const [k,s] of states)if(frameTime-s.last>600000)states.delete(k);while(states.size>400)states.delete(states.keys().next().value);}
- function clear(box){box.classList.remove('r499-dynamic');box.querySelector(':scope > .r499-live')?.remove();}
+ function clear(box){delete box.dataset.r500State;box.classList.remove('r499-dynamic');box.querySelector(':scope > .r499-live')?.remove();}
  function paint(box,b,key,visible,now){
   const d=r499Dynamic(b?.dynamic);if(!d){clear(box);return;}
   const original=box.querySelector(':scope > .v15-label');if(!original)return;
   if(original.isContentEditable||box.classList.contains('editing')){box.classList.remove('r499-dynamic');return;}
-  const text=choose(key+'|'+JSON.stringify(d),d,visible,now);
-  if(text===null){clear(box);return;}
+  let text=choose(key+'|'+JSON.stringify(d),d,visible,now);
+  const info=window.r498Content?.info()||{};
+  if(text===null){
+   box.dataset.r500State=info.lastError?'error':info.data?'empty':'waiting';
+   const fallback=String(b.text||'').trim();
+   if(fallback&&!r500Generic(fallback)){box.classList.remove('r499-dynamic');box.querySelector(':scope > .r499-live')?.remove();return;}
+   text=info.lastError?'콘텐츠 연결 확인 필요':info.data?'등록된 콘텐츠가 없습니다.':'콘텐츠 불러오는 중…';
+  }else box.dataset.r500State=info.lastError?'cached':'live';
   let live=box.querySelector(':scope > .r499-live');if(!live){live=document.createElement('span');live.className='r499-live';live.setAttribute('aria-hidden','true');original.after(live);}
   const changed=live.textContent!==text;const fitKey=JSON.stringify([text,b.size,b.width,b.lineHeight,b.y,b.font,b.letterSpacing,b.bold]);
   if(changed)live.textContent=text;
@@ -2668,9 +2676,19 @@ setInterval(update,1800);
  window.r499Engine={begin,end,paint,clear,choose};
 })();
 </script><script id="r499-lcd">
-(function(){'use strict';let current=null;
+(function(){'use strict';let current=null,last={v:500,count:0,live:0,cached:0,waiting:0,empty:0,error:0};
  function capture(blocks,canvas,layer,c){const row=r426Slot>=0?r426Plan?.rows?.[r426Slot]:null;const scope=(document.body.dataset.priorityState==='active'?'priority:'+String(c.messagePrioritySchedule?.templateId||''):c.maintenanceMode?'maintenance':row?'row:'+String(row.id||row.name||r426Slot):'base');current={blocks,canvas,layer,scope};}
- function tick(){const now=Date.now();window.r499Engine.begin(now);if(current&&!window.r484Blocked&&!window.r468Context?.setup&&current.canvas.isConnected){const {blocks,canvas,layer,scope}=current;const visible=layer.classList.contains('active')&&document.body.dataset.lcdScreen==='message'&&!document.hidden;const boxes=canvas.querySelectorAll(':scope > .lcd-block');for(let i=0;i<boxes.length;i++){const b=blocks[i];if(b)window.r499Engine.paint(boxes[i],b,scope+'|'+b.id,visible,now);}}window.r499Engine.end();}
- window.r499LCD={capture};setInterval(tick,250);
+ function tick(){const now=Date.now();window.r499Engine.begin(now);try{
+  const canvas=document.getElementById('r392MessageCanvas'),layer=document.getElementById('messageBlocks');
+  if(canvas?.r500Rendered&&(!current||current.canvas!==canvas||current.blocks!==canvas.r500Rendered.blocks))capture(canvas.r500Rendered.blocks,canvas,layer,canvas.r500Rendered.config);
+  if(!current||window.r484Blocked||window.r468Context?.setup||!current.canvas.isConnected)return;
+  const {blocks,canvas:host,layer:screen,scope}=current;const visible=screen.classList.contains('active')&&document.body.dataset.lcdScreen==='message'&&!document.hidden;
+  const next={v:500,count:0,live:0,cached:0,waiting:0,empty:0,error:0};
+  const boxes=host.querySelectorAll(':scope > .lcd-block');
+  for(let i=0;i<boxes.length;i++){const b=blocks[i];if(!b)continue;window.r499Engine.paint(boxes[i],b,scope+'|'+b.id,visible,now);if(r499Dynamic(b.dynamic)){next.count++;const state=boxes[i].dataset.r500State;next[['live','cached','waiting','empty','error'].includes(state)?state:'waiting']++;}}
+  if(visible)last=next;
+ }finally{window.r499Engine.end();}}
+ function status(){const rows=r426Plan?.rows||[];const count=b=>(Array.isArray(b)?b:[]).filter(x=>r499Dynamic(x.dynamic)).length;const screen=document.body.dataset.lcdScreen==='message';const active=screen&&current?.layer.classList.contains('active');const report=screen&&!active?{v:500,count:0,live:0,cached:0,waiting:0,empty:0,error:0}:last;return {...report,plan:rows.length?rows.reduce((n,r)=>n+(r.type==='message'?count(r.layout?.messageBlocks):0),0):count(r426Base?.messageBlocks),screen};}
+ window.r499LCD={capture,status};setInterval(tick,250);tick();
 })();
 </script></body></html>
