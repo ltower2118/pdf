@@ -2622,6 +2622,9 @@ setInterval(update,1800);
 :is(#v13Canvas,#r392MessageCanvas) :not(.r499-dynamic) > .r499-live,:is(#v13Canvas,#r392MessageCanvas) :is(.editing,.r344-editing,.r274-editing) > .r499-live{display:none!important}
 #r499TextSource{margin:12px 0;padding:12px;border:1px solid #cbdce8;border-radius:10px;background:#f5f9fc;min-width:0}
 #r499TextSource [hidden]{display:none!important}#r499TextSource label{display:block!important;margin:8px 0 4px!important}#r499TextSource select,#r499TextSource input,#r499TextSource textarea{width:100%;min-width:0;box-sizing:border-box}#r499TextSource textarea{min-height:70px}#r499TextSource p{font-size:13px;margin:7px 0;color:#4d657a}#r499TextSource button{margin:8px 0 0;width:100%}
+
+/* R500 LCD hotfix: override the R393 canonical label rule only while dynamic content is active. */
+#messageBlocks #r392MessageCanvas .lcd-block.r499-dynamic > .v15-label{display:none!important}
 </style><script id="r499-engine">
 (function(){'use strict';
  function r500Generic(v){return !String(v||'').trim()||/^(새 안내 ?문구|안내 문구|콘텐츠 연결 대기 중)$/.test(String(v).trim());}
