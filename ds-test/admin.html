@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R498 공통 스케줄 보관함</title><script id="r486-cache">(function(){
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R498 공통 스케줄 · 콘텐츠DB</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1296,7 +1296,7 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 </style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
   <main class="wrap"><h1>LCD 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R412">DS-TEST · R412</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R498</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R498 콘텐츠DB</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>플레이어</span></button>
@@ -7034,6 +7034,36 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   setInterval(sync,900);if(diag)setInterval(refreshDiag,1000);sync();
 })();
 
+</script><script id="r498-content-source">
+(function(){'use strict';
+ let data=null,attempt=0,flight=null,storageKey='',lastError='';
+ const INTERVAL=300000,RETRY=60000;
+ function cacheKey(){try{return 'r498_content_v1_'+window.r471Endpoint().href;}catch(_){return '';}}
+ function init(){const key=cacheKey();if(!key||key===storageKey)return;storageKey=key;data=null;attempt=0;lastError='';try{const v=JSON.parse(localStorage.getItem(key)||'null');if(valid(v))data=v;}catch(_){}}
+ function valid(v){return v?.ok===true&&v.schema===1&&Array.isArray(v.rows)&&v.rows.length<=200&&v.rows.every(r=>r&&typeof r.text==='string'&&typeof r.category==='string'&&typeof r.title==='string');}
+ function notify(){window.dispatchEvent(new Event('r498content'));}
+ function load(force=false){
+  if(window.r484Blocked||window.r468Context?.setup)return Promise.resolve(data);
+  init();if(!storageKey)return Promise.resolve(data);if(flight)return flight;
+  const now=Date.now();if(!force&&attempt&&now-attempt<(lastError?RETRY:INTERVAL))return Promise.resolve(data);
+  attempt=now;const key=storageKey;
+  flight=(async()=>{try{
+    await window.r468Ensure();const ctx=window.r468Context||{},params=ctx.id&&ctx.id!=='P001'?{player:ctx.id,pair:ctx.pair}:{};
+    const v=await window.r468Raw('r498ContentList',params,12000);
+    if(!valid(v))throw Error(v?.error||'콘텐츠DB 응답 형식 오류');
+    if(key!==storageKey)return data;data=v;lastError='';try{localStorage.setItem(key,JSON.stringify(v));}catch(_){}
+   }catch(e){lastError=String(e.message||e);}finally{flight=null;notify();}return data;})();return flight;
+ }
+ function day(when){return Math.floor((Number(when instanceof Date?when.getTime():when)||Date.now())/86400000+9/24);}
+ function select(c,when){init();if(!data)return null;const category=String(c.tickerContentCategory||'');const rows=data.rows.filter(r=>!category||r.category===category);const d=day(when);
+  if(c.tickerContentOrder==='daily')return rows.length?[rows[((d%rows.length)+rows.length)%rows.length]]:[];
+  if(c.tickerContentOrder==='random'){let seed=(d^0x6d2b79f5)>>>0;for(let i=rows.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[rows[i],rows[j]]=[rows[j],rows[i]];}}
+  return rows;
+ }
+ function text(c,when){const rows=select(c,when);if(rows===null)return null;const mixed=!String(c.tickerContentCategory||'');return rows.map(r=>(mixed&&r.title?r.title+' · ':'')+r.text.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean).join('\n\n');}
+ function label(c){const cat=String(c.tickerContentCategory||'');return String(c.tickerLabelText||'').trim()||(cat==='명언'?'오늘의 명언':cat||'생활 정보').slice(0,18);}
+ window.r498Content={load,select,text,label,info:()=>({data,lastError,loading:!!flight})};
+})();
 </script><script id="r372-common-news-plan">
 (function(root){'use strict';
  const hhmm=v=>{const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(v||''));return m?Number(m[1])*60+Number(m[2]):-1};
@@ -7078,21 +7108,25 @@ const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
   candidates.sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0)||a.index-b.index);
   future.sort((a,b)=>a.startAt-b.startAt||((Number(b.priority)||0)-(Number(a.priority)||0)));
   const active=candidates[0]||null,next=future[0]||null;
-  const base=String(c.tickerText||'').trim();
+  let base=String(c.tickerText||'').trim(),sheetBase=false;
+  if(c.tickerContentSource==='sheet'&&(mode==='always'||mode==='mixed')){
+   window.r498Content.load();const value=window.r498Content.text(c,instant);
+   if(value!==null){base=value;sheetBase=true;}
+  }
   const afterEnd=c.tickerAfterEnd==='base'?'base':'hide';
   let chosen=null,phase='off';
   if(mode==='off')phase='off';
   else if(active){chosen={text:String(active.text).slice(0,500),name:active.title||'예약',kind:'reservation',item:active};phase='running';}
-  else if(mode==='always'){if(base)chosen={text:base.slice(0,500),name:'상시',kind:'always'};phase=chosen?'always':'empty';}
+  else if(mode==='always'){if(base)chosen={text:sheetBase?base:base.slice(0,500),name:sheetBase?'콘텐츠DB':'상시',kind:'always',source:sheetBase?'sheet':'manual'};phase=chosen?'always':'empty';}
   else{
-   if(mode==='mixed'&&afterEnd==='base'&&base)chosen={text:base.slice(0,500),name:'상시',kind:'always'};
+   if(mode==='mixed'&&afterEnd==='base'&&base)chosen={text:sheetBase?base:base.slice(0,500),name:sheetBase?'콘텐츠DB':'상시',kind:'always',source:sheetBase?'sheet':'manual'};
    const hasSchedule=list.some(x=>x&&x.enabled!==false&&String(x.text||'').trim());
    phase=next?'waiting':hasSchedule?'ended':'empty';
    if(chosen)phase='base';
   }
   return {mode,now,active,next,chosen,phase,afterEnd,list};
  }
- function groups(text){return String(text||'').replace(/\r\n?/g,'\n').split(/\n\s*\n+/).map(s=>s.split('\n').map(v=>v.trim()).filter(Boolean).slice(0,3).join('\n')).filter(Boolean).slice(0,50);}
+ function groups(text){return String(text||'').replace(/\r\n?/g,'\n').split(/\n\s*\n+/).map(s=>s.split('\n').map(v=>v.trim()).filter(Boolean).slice(0,3).join('\n')).filter(Boolean).slice(0,200);}
  function timeLabel(d){return d?new Intl.DateTimeFormat('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'-';}
  function weekLabel(days){return Array.isArray(days)?days.map(Number).map(d=>['일','월','화','수','목','금','토'][d]).filter(Boolean).join('·'):'월·화·수·목·금';}
  function description(item){if(!item)return '';
@@ -7187,9 +7221,9 @@ window.r400TickerMarquee=(function(){'use strict';
   'separated-ticker':{name:'분리형 티커',tag:'',fg:'#ffffff',bg:'#e36b23',tagBg:'transparent',tagFg:'#ffffff'},
   'transparent-scroll':{name:'\uD22C\uBA85 \uC2A4\uD06C\uB864',tag:'',fg:'#ffffff',bg:'#081827',tagBg:'transparent',tagFg:'#ffffff'},
  };
- const DEFAULTS={tickerEnabled:false,tickerMode:'off',tickerText:'',tickerDesign:'eu-blue',tickerLabelText:'',tickerSpeed:75,tickerFontSize:44,tickerColor:'#193e5e',tickerBackground:'#eef7fc',tickerBackgroundOpacity:0,tickerSeparateWidth:92,tickerSeparateHeight:108,tickerSeparateBottom:18,tickerSeparateRadius:17,tickerSeparatePaddingX:24,tickerSeparatePaddingY:10,tickerSeparateBorderWidth:2,tickerSeparateBorderColor:'#ffffff',tickerSchedule:[],tickerEffect:'scroll',tickerHoldSeconds:7,tickerAfterEnd:'hide'};
+ const DEFAULTS={tickerContentSource:'manual',tickerContentCategory:'',tickerContentOrder:'sequence',tickerEnabled:false,tickerMode:'off',tickerText:'',tickerDesign:'eu-blue',tickerLabelText:'',tickerSpeed:75,tickerFontSize:44,tickerColor:'#193e5e',tickerBackground:'#eef7fc',tickerBackgroundOpacity:0,tickerSeparateWidth:92,tickerSeparateHeight:108,tickerSeparateBottom:18,tickerSeparateRadius:17,tickerSeparatePaddingX:24,tickerSeparatePaddingY:10,tickerSeparateBorderWidth:2,tickerSeparateBorderColor:'#ffffff',tickerSchedule:[],tickerEffect:'scroll',tickerHoldSeconds:7,tickerAfterEnd:'hide'};
  const planner=window.r372TickerPlan;let applied=null;
- const fieldIds=['tickerMode','tickerText','tickerLabelText','tickerSpeed','tickerFontSize','tickerColor','tickerBackground','tickerBackgroundOpacity','tickerSeparateWidth','tickerSeparateHeight','tickerSeparateBottom','tickerSeparateRadius','tickerSeparatePaddingX','tickerSeparatePaddingY','tickerSeparateBorderWidth','tickerSeparateBorderColor','tickerEffect','tickerHoldSeconds','tickerAfterEnd'];
+ const fieldIds=['tickerContentSource','tickerContentCategory','tickerContentOrder','tickerMode','tickerText','tickerLabelText','tickerSpeed','tickerFontSize','tickerColor','tickerBackground','tickerBackgroundOpacity','tickerSeparateWidth','tickerSeparateHeight','tickerSeparateBottom','tickerSeparateRadius','tickerSeparatePaddingX','tickerSeparatePaddingY','tickerSeparateBorderWidth','tickerSeparateBorderColor','tickerEffect','tickerHoldSeconds','tickerAfterEnd'];
  let items=[],selected=-1,tab='content',previewKind='selected',internal=false,lastStatus='';
  const panel=document.createElement('details');panel.id='r371TickerPanel';panel.open=false;
  panel.innerHTML=`<summary>▤ 뉴스 자막 관리 <span style="font-size:12px;font-weight:600;color:#66819a">디자인 8종 · 개별 설정 기억 · 예약</span></summary>
@@ -7200,7 +7234,15 @@ window.r400TickerMarquee=(function(){'use strict';
  <p>‘예약 시간에만 표시’에서는 종료 즉시 꺼집니다. ‘기본 문구 + 예약 우선’일 때만 위 종료 후 표시 방식을 선택할 수 있습니다.</p>
  <div class="r371-tabs" role="tablist"><button type="button" data-r371-tab="content" class="active">① 자막 내용</button><button type="button" data-r371-tab="design">② 디자인·속도</button><button type="button" data-r371-tab="schedule">③ 예약 관리</button></div>
  <div class="r371-page" data-r371-page="content">
-  <label>기본 자막 문구 (최대 500자)<textarea id="tickerText" maxlength="500" placeholder="예: 오늘도 안전한 하루 되세요. 시설 이용 안내입니다."></textarea></label>
+  <label class="r371-heading">콘텐츠 공급 방식<select id="tickerContentSource"><option value="manual">직접 입력 (기존 방식)</option><option value="sheet">구글시트 콘텐츠DB</option></select></label>
+  <div id="r498ContentFields" hidden style="border:1px solid #cbdce8;border-radius:10px;padding:12px;margin:8px 0;background:#f5f9fc">
+   <label>콘텐츠 분류<select id="tickerContentCategory"><option value="">전체 콘텐츠</option></select></label>
+   <label>표출 순서<select id="tickerContentOrder"><option value="sequence">시트 순서대로 반복</option><option value="random">매일 무작위 순서 (하루 동안 고정)</option><option value="daily">하루 한 문구 (한국시간 자정 변경)</option></select></label>
+   <button type="button" id="r498ContentRefresh" class="secondary">콘텐츠DB 새로고침</button>
+   <p id="r498ContentStatus" role="status" aria-live="polite">콘텐츠DB 연결 확인 대기</p>
+   <p>시트 수정은 약 5분 간격으로 자동 반영됩니다. 활성 문구 최대 200개, 문구당 300자. 스크롤·페이드·플립·슬라이드 지원 (고정 효과는 첫 문구만 표시). 예약 자막이 우선합니다.</p>
+  </div>
+  <label id="r498ManualLabel">기본 자막 문구 (최대 500자)<textarea id="tickerText" maxlength="500" placeholder="예: 오늘도 안전한 하루 되세요. 시설 이용 안내입니다."></textarea></label>
  <p>플립·페이드·슬라이드 자막: <b>빈 줄</b>로 장면을 구분합니다. 각 장면은 1~3줄까지 가능합니다. 예: ‘첫 줄’ → 빈 줄 → ‘두 번째 장면\n추가 안내’</p>
   <p>‘항상 표시’에서 사용합니다. ‘상시 + 예약 우선’을 선택하면 예약 시간에는 예약 문구가 대신 나옵니다.</p>
  </div>
@@ -7526,7 +7568,7 @@ window.r400TickerMarquee=(function(){'use strict';
  const hex=(v,f)=>/^#[0-9a-f]{6}$/i.test(String(v||''))?String(v):f;
  const blank=()=>({id:'r371_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6),title:'새 예약 자막',text:'',enabled:true,priority:0,startTime:'09:00',endTime:'18:00',startDate:'',endDate:'',weekdays:[1,2,3,4,5]});
  function mode(){return $('tickerMode').value}
- function readValues(){return {tickerEnabled:mode()!=='off',tickerMode:mode(),tickerText:$('tickerText').value.slice(0,500),tickerDesign:chosenDesign,tickerLabelText:$('tickerLabelText').value.trim().slice(0,18),tickerSpeed:num($('tickerSpeed').value,20,200,75),tickerFontSize:num($('tickerFontSize').value,24,90,44),tickerColor:hex($('tickerColor').value,palettes[chosenDesign].fg),tickerBackground:hex($('tickerBackground').value,palettes[chosenDesign].bg),tickerBackgroundOpacity:r413Opacity($('tickerBackgroundOpacity').value),tickerSeparateWidth:num($('tickerSeparateWidth').value,40,100,92),tickerSeparateHeight:num($('tickerSeparateHeight').value,40,240,108),tickerSeparateBottom:num($('tickerSeparateBottom').value,0,140,18),tickerSeparateRadius:num($('tickerSeparateRadius').value,0,90,17),tickerSeparatePaddingX:num($('tickerSeparatePaddingX').value,0,100,24),tickerSeparatePaddingY:num($('tickerSeparatePaddingY').value,0,45,10),tickerSeparateBorderWidth:num($('tickerSeparateBorderWidth').value,0,12,2),tickerSeparateBorderColor:hex($('tickerSeparateBorderColor').value,'#ffffff'),tickerSchedule:JSON.parse(JSON.stringify(items)),tickerEffect:r413IsTransparent()?'scroll':(['scroll','flip','fade','slide','static'].includes($('tickerEffect').value)?$('tickerEffect').value:'scroll'),tickerHoldSeconds:num($('tickerHoldSeconds').value,3,30,7),tickerAfterEnd:$('tickerAfterEnd').value==='base'?'base':'hide'};}
+ function readValues(){return {tickerContentSource:$('tickerContentSource').value,tickerContentCategory:$('tickerContentCategory').value,tickerContentOrder:$('tickerContentOrder').value,tickerEnabled:mode()!=='off',tickerMode:mode(),tickerText:$('tickerText').value.slice(0,500),tickerDesign:chosenDesign,tickerLabelText:$('tickerLabelText').value.trim().slice(0,18),tickerSpeed:num($('tickerSpeed').value,20,200,75),tickerFontSize:num($('tickerFontSize').value,24,90,44),tickerColor:hex($('tickerColor').value,palettes[chosenDesign].fg),tickerBackground:hex($('tickerBackground').value,palettes[chosenDesign].bg),tickerBackgroundOpacity:r413Opacity($('tickerBackgroundOpacity').value),tickerSeparateWidth:num($('tickerSeparateWidth').value,40,100,92),tickerSeparateHeight:num($('tickerSeparateHeight').value,40,240,108),tickerSeparateBottom:num($('tickerSeparateBottom').value,0,140,18),tickerSeparateRadius:num($('tickerSeparateRadius').value,0,90,17),tickerSeparatePaddingX:num($('tickerSeparatePaddingX').value,0,100,24),tickerSeparatePaddingY:num($('tickerSeparatePaddingY').value,0,45,10),tickerSeparateBorderWidth:num($('tickerSeparateBorderWidth').value,0,12,2),tickerSeparateBorderColor:hex($('tickerSeparateBorderColor').value,'#ffffff'),tickerSchedule:JSON.parse(JSON.stringify(items)),tickerEffect:r413IsTransparent()?'scroll':(['scroll','flip','fade','slide','static'].includes($('tickerEffect').value)?$('tickerEffect').value:'scroll'),tickerHoldSeconds:num($('tickerHoldSeconds').value,3,30,7),tickerAfterEnd:$('tickerAfterEnd').value==='base'?'base':'hide'};}
  function dirty(){if(typeof unsavedChanges==='boolean')unsavedChanges=true;}
  function markDesign(){for(const btn of designGrid.children){const yes=btn.dataset.design===chosenDesign;btn.classList.toggle('active',yes);btn.setAttribute('aria-pressed',String(yes));}const isSeparate=chosenDesign===R415_SEPARATE;const isTransparent=r413IsTransparent();$('r413TransparentTools').hidden=!isTransparent;$('r413TickerLabelField').hidden=isTransparent||isSeparate;$('r413LabelHelp').hidden=isTransparent||isSeparate;$('r413TickerBackgroundField').hidden=isTransparent||isSeparate;$('r413TransparentSummary').textContent='\uBC30\uACBD \uD22C\uBA85\uB3C4 '+r413Opacity($('tickerBackgroundOpacity').value)+'%';}
  function switchTab(next){tab=next;for(const btn of panel.querySelectorAll('[data-r371-tab]'))btn.classList.toggle('active',btn.dataset.r371Tab===tab);for(const el of panel.querySelectorAll('[data-r371-page]'))el.hidden=el.dataset.r371Page!==tab;draw();}
@@ -7542,11 +7584,11 @@ window.r400TickerMarquee=(function(){'use strict';
  function choose(c,now,useSelected){
   const state=planner.plan(c,now);
   if(useSelected&&(state.mode==='schedule'||state.mode==='mixed')&&selected>=0&&items[selected])return {text:items[selected].text,kind:'선택 예약: '+items[selected].title};
-  return state.chosen?{text:state.chosen.text,kind:state.chosen.kind==='reservation'?'예약: '+state.chosen.name:'상시 자막'}:null;
+  return state.chosen?{text:state.chosen.text,source:state.chosen.source,kind:state.chosen.kind==='reservation'?'예약: '+state.chosen.name:'상시 자막'}:null;
  }
  if(typeof readForm==='function'){const old=readForm;readForm=function(){return {...old(),...readValues(),tickerDesignSettings:r416ProfilesForSave()};};}
  if(typeof fill==='function'){const old=fill;fill=function(c){const result=old(c),src=c||{};internal=true;
-   const m=['off','always','schedule','mixed'].includes(src.tickerMode)?src.tickerMode:src.tickerEnabled===true?'always':'off';$('tickerMode').value=m;$('tickerAfterEnd').value=src.tickerAfterEnd==='base'?'base':'hide';$('tickerEffect').value=['scroll','flip','fade','slide','static'].includes(src.tickerEffect)?src.tickerEffect:'scroll';$('tickerHoldSeconds').value=num(src.tickerHoldSeconds,3,30,7);applied={...src,tickerMode:m,tickerAfterEnd:$('tickerAfterEnd').value};
+   const m=['off','always','schedule','mixed'].includes(src.tickerMode)?src.tickerMode:src.tickerEnabled===true?'always':'off';$('tickerMode').value=m;$('tickerAfterEnd').value=src.tickerAfterEnd==='base'?'base':'hide';$('tickerEffect').value=['scroll','flip','fade','slide','static'].includes(src.tickerEffect)?src.tickerEffect:'scroll';$('tickerHoldSeconds').value=num(src.tickerHoldSeconds,3,30,7);applied={...src,tickerMode:m,tickerAfterEnd:$('tickerAfterEnd').value};$('tickerContentSource').value=src.tickerContentSource==='sheet'?'sheet':'manual';$('tickerContentOrder').value=['sequence','random','daily'].includes(src.tickerContentOrder)?src.tickerContentOrder:'sequence';r498ContentUI(String(src.tickerContentCategory||''));
    chosenDesign=palettes[src.tickerDesign]?src.tickerDesign:'eu-blue';const p=palettes[chosenDesign];
    $('tickerText').value=String(src.tickerText||'').slice(0,500);$('tickerLabelText').value=String(src.tickerLabelText||'').slice(0,18);$('tickerSpeed').value=num(src.tickerSpeed,20,200,75);$('tickerFontSize').value=num(src.tickerFontSize,24,90,44);
    $('tickerColor').value=hex(src.tickerColor,src.tickerDesign?p.fg:'#ffffff');$('tickerBackground').value=hex(src.tickerBackground,src.tickerDesign?p.bg:'#102b48');$('tickerBackgroundOpacity').value=r413Opacity(src.tickerBackgroundOpacity);for(const [key,lo,hi,def] of r415Schema)$('tickerSeparate'+key).value=num(src['tickerSeparate'+key],lo,hi,def);$('tickerSeparateBorderColor').value=hex(src.tickerSeparateBorderColor,'#ffffff');
@@ -7564,7 +7606,7 @@ window.r400TickerMarquee=(function(){'use strict';
    items=Array.isArray(src.tickerSchedule)?JSON.parse(JSON.stringify(src.tickerSchedule)).slice(0,12):[];
    selected=items.length?0:-1;internal=false;markDesign();renderItems();fillEditor();draw();
    r416MemoryStatus('디자인별 설정을 불러왔습니다 · 수정 후 저장·반영하면 8종 모두 유지됩니다.');return result;};}
- if(typeof compareSavedSettingsV29==='function'){const old=compareSavedSettingsV29;compareSavedSettingsV29=function(want,got){const diffs=old(want,got);for(const k of ['tickerMode','tickerText','tickerDesign','tickerLabelText','tickerSpeed','tickerFontSize','tickerColor','tickerBackground','tickerBackgroundOpacity','tickerSeparateWidth','tickerSeparateHeight','tickerSeparateBottom','tickerSeparateRadius','tickerSeparatePaddingX','tickerSeparatePaddingY','tickerSeparateBorderWidth','tickerSeparateBorderColor','tickerEffect','tickerHoldSeconds','tickerAfterEnd'])if(String(want[k]??DEFAULTS[k])!==String(got[k]??DEFAULTS[k]))diffs.push('뉴스 자막 '+k+' 저장 불일치');if(JSON.stringify(want.tickerSchedule||[])!==JSON.stringify(got.tickerSchedule||[]))diffs.push('뉴스 자막 예약 저장 불일치');
+ if(typeof compareSavedSettingsV29==='function'){const old=compareSavedSettingsV29;compareSavedSettingsV29=function(want,got){const diffs=old(want,got);for(const k of ['tickerContentSource','tickerContentCategory','tickerContentOrder','tickerMode','tickerText','tickerDesign','tickerLabelText','tickerSpeed','tickerFontSize','tickerColor','tickerBackground','tickerBackgroundOpacity','tickerSeparateWidth','tickerSeparateHeight','tickerSeparateBottom','tickerSeparateRadius','tickerSeparatePaddingX','tickerSeparatePaddingY','tickerSeparateBorderWidth','tickerSeparateBorderColor','tickerEffect','tickerHoldSeconds','tickerAfterEnd'])if(String(want[k]??DEFAULTS[k])!==String(got[k]??DEFAULTS[k]))diffs.push('뉴스 자막 '+k+' 저장 불일치');if(JSON.stringify(want.tickerSchedule||[])!==JSON.stringify(got.tickerSchedule||[]))diffs.push('뉴스 자막 예약 저장 불일치');
   const wm=want.tickerDesignSettings||{},gm=got.tickerDesignSettings||{};
   for(const id of Object.keys(palettes))for(const field of r416StyleKeys){
    if(String(wm[id]?.[field]??'')!==String(gm[id]?.[field]??'')){
@@ -7572,7 +7614,7 @@ window.r400TickerMarquee=(function(){'use strict';
    }
   }
   return diffs;};}
- if(typeof save==='function'){const old=save;save=async function(){if(!initialLoadComplete)return old();try{const c=await r468GetRemote(15000);if(!Object.prototype.hasOwnProperty.call(c||{},'tickerDesignSettings')){message('디자인별 설정을 저장하려면 R416 Code.gs를 ds-test 서버에 먼저 새 버전으로 배포하세요.','error');return;}if(chosenDesign===R415_SEPARATE&&!Object.prototype.hasOwnProperty.call(c||{},'tickerSeparateWidth')){message('분리형 티커 저장 기능이 없는 서버입니다. R415 Code.gs를 기존 ds-test 웹 앱에 새 버전으로 배포하세요.','error');return;}if(r413IsTransparent()&&!Object.prototype.hasOwnProperty.call(c||{},'tickerBackgroundOpacity')){message('현재 연결된 서버 설정에 tickerBackgroundOpacity 항목이 없습니다. ds-test용 R413 Code.gs를 기존 웹 앱의 새 버전으로 배포하고 config.js의 /exec 주소가 해당 배포인지 확인하세요. (화면 R414 · 서버 R413)','error');return;}if(!Object.prototype.hasOwnProperty.call(c||{},'tickerMode')||!Object.prototype.hasOwnProperty.call(c||{},'tickerSchedule')||!Object.prototype.hasOwnProperty.call(c||{},'tickerLabelText')||!Object.prototype.hasOwnProperty.call(c||{},'tickerEffect')||!Object.prototype.hasOwnProperty.call(c||{},'tickerAfterEnd')){message('R378 Code.gs를 먼저 배포하세요. 라벨 수정 저장 기능이 없는 서버입니다.','error');return;}}catch(e){message('뉴스 자막 서버 확인 실패: '+String(e.message||e),'error');return;}return old();};const btn=$('save');if(btn)btn.onclick=()=>save();}
+ if(typeof save==='function'){const old=save;save=async function(){if(!initialLoadComplete)return old();try{const c=await r468GetRemote(15000);if(!Object.prototype.hasOwnProperty.call(c||{},'tickerContentSource')){message('R498 콘텐츠DB용 Code.gs를 TEST 웹앱에 새 버전으로 먼저 배포하세요.','error');return;}if(!Object.prototype.hasOwnProperty.call(c||{},'tickerDesignSettings')){message('디자인별 설정을 저장하려면 R416 Code.gs를 ds-test 서버에 먼저 새 버전으로 배포하세요.','error');return;}if(chosenDesign===R415_SEPARATE&&!Object.prototype.hasOwnProperty.call(c||{},'tickerSeparateWidth')){message('분리형 티커 저장 기능이 없는 서버입니다. R415 Code.gs를 기존 ds-test 웹 앱에 새 버전으로 배포하세요.','error');return;}if(r413IsTransparent()&&!Object.prototype.hasOwnProperty.call(c||{},'tickerBackgroundOpacity')){message('현재 연결된 서버 설정에 tickerBackgroundOpacity 항목이 없습니다. ds-test용 R413 Code.gs를 기존 웹 앱의 새 버전으로 배포하고 config.js의 /exec 주소가 해당 배포인지 확인하세요. (화면 R414 · 서버 R413)','error');return;}if(!Object.prototype.hasOwnProperty.call(c||{},'tickerMode')||!Object.prototype.hasOwnProperty.call(c||{},'tickerSchedule')||!Object.prototype.hasOwnProperty.call(c||{},'tickerLabelText')||!Object.prototype.hasOwnProperty.call(c||{},'tickerEffect')||!Object.prototype.hasOwnProperty.call(c||{},'tickerAfterEnd')){message('R378 Code.gs를 먼저 배포하세요. 라벨 수정 저장 기능이 없는 서버입니다.','error');return;}}catch(e){message('뉴스 자막 서버 확인 실패: '+String(e.message||e),'error');return;}return old();};const btn=$('save');if(btn)btn.onclick=()=>save();}
  
  function r415ApplyStageBar(bar,c){
   const separate=c.tickerDesign===R415_SEPARATE;
@@ -7622,11 +7664,11 @@ window.r400TickerMarquee=(function(){'use strict';
   const groups=planner.groups(show?.text||''),selectedText=show?.text||'';
   const previewIndex=effect==='static'?0:Math.floor(now.getTime()/(c.tickerHoldSeconds*1000))%Math.max(1,groups.length);
   const isTransparent=r413IsTransparent(),isSeparate=chosenDesign===R415_SEPARATE;const backdrop=(isTransparent||isSeparate)?r413Rgba(c.tickerBackground,c.tickerBackgroundOpacity):c.tickerBackground;const sample=$('r371PreviewBar');sample.style.background=backdrop;sample.classList.toggle('r415-separated',isSeparate);sample.style.width=isSeparate?c.tickerSeparateWidth+'%':'';sample.style.margin=isSeparate?'0 auto '+Math.max(0,Math.round(c.tickerSeparateBottom*.25))+'px':'';sample.style.borderRadius=isSeparate?Math.max(0,Math.round(c.tickerSeparateRadius*.4))+'px':'';sample.style.border=isSeparate?Math.max(0,Math.round(c.tickerSeparateBorderWidth*.6))+'px solid '+c.tickerSeparateBorderColor:'';sample.style.minHeight=isSeparate?Math.max(32,Math.round(c.tickerSeparateHeight*.45))+'px':'';sample.style.padding=isSeparate?Math.round(c.tickerSeparatePaddingY*.4)+'px '+Math.round(c.tickerSeparatePaddingX*.35)+'px':'';$('r371PreviewTag').hidden=isTransparent||isSeparate;
-  $('r371PreviewTag').textContent=c.tickerLabelText||palette.tag;$('r371PreviewTag').style.background=palette.tagBg;$('r371PreviewTag').style.color=palette.tagFg;$('r371PreviewText').style.color=c.tickerColor;
+  $('r371PreviewTag').textContent=(show?.source==='sheet'?window.r498Content.label(c):c.tickerLabelText)||palette.tag;$('r371PreviewTag').style.background=palette.tagBg;$('r371PreviewTag').style.color=palette.tagFg;$('r371PreviewText').style.color=c.tickerColor;
   $('r371PreviewText').style.whiteSpace=effect==='scroll'?'nowrap':'pre-line';
   $('r371PreviewText').textContent=selectedText?(effect==='scroll'?groups.map(g=>g.replace(/\n/g,' · ')).join('  ◆  '):groups[previewIndex]||''):'현재 표시할 자막이 없습니다.';
   updateStatus(now);
-  const baseKey=JSON.stringify([c.tickerDesign,c.tickerLabelText,c.tickerEffect,c.tickerSpeed,c.tickerFontSize,c.tickerHoldSeconds,c.tickerColor,c.tickerBackground,c.tickerBackgroundOpacity,...Object.values(r415Settings()),selectedText]);
+  const baseKey=JSON.stringify([c.tickerDesign,show?.source==='sheet'?window.r498Content.label(c):c.tickerLabelText,c.tickerEffect,c.tickerSpeed,c.tickerFontSize,c.tickerHoldSeconds,c.tickerColor,c.tickerBackground,c.tickerBackgroundOpacity,...Object.values(r415Settings()),selectedText]);
   for(const stage of roots()){
    let bar=Array.from(stage.children).find(e=>e.classList?.contains('r371-ticker'));
    if(!bar){bar=document.createElement('div');bar.className='r371-ticker';bar.innerHTML='<div class="r371-topline" hidden></div><span class="r371-label"></span><span class="r371-moving"></span>';stage.appendChild(bar);}
@@ -7636,7 +7678,7 @@ window.r400TickerMarquee=(function(){'use strict';
    const height=Math.max(62,Math.min(315,c.tickerFontSize*1.2*lines+(palette.top?50:26)));
    bar.style.height=height+'px';bar.style.backgroundColor=backdrop;bar.classList.toggle('r413-transparent',isTransparent);tag.style.display=isTransparent||isSeparate?'none':'';bar.classList.toggle('r371-two-line',!!palette.top);bar.classList.toggle('r372-card-mode',effect!=='scroll');
    const top=bar.querySelector('.r371-topline');top.hidden=!palette.top;if(palette.top)top.textContent=palette.top;
-   tag.textContent=c.tickerLabelText||palette.tag;tag.style.background=palette.tagBg;tag.style.color=palette.tagFg;tag.style.fontSize='clamp(18px,'+(c.tickerFontSize*.55)+'px,33px)';
+   tag.textContent=(show?.source==='sheet'?window.r498Content.label(c):c.tickerLabelText)||palette.tag;tag.style.background=palette.tagBg;tag.style.color=palette.tagFg;tag.style.fontSize='clamp(18px,'+(c.tickerFontSize*.55)+'px,33px)';
    scroll.style.color=c.tickerColor;scroll.style.fontSize=c.tickerFontSize+'px';
    scroll.classList.toggle('r372-card',effect!=='scroll');
    const viewport=r415ApplyStageBar(bar,c);const width=stage.clientWidth||1920,key=baseKey+'|'+width;
@@ -7664,9 +7706,22 @@ window.r400TickerMarquee=(function(){'use strict';
    }
   }
  }
+ function r498ContentUI(category){
+  const source=$('tickerContentSource').value,sel=$('tickerContentCategory'),info=window.r498Content.info(),selected=category===undefined?sel.value:category;
+  const categories=info.data?.categories||[];
+  sel.replaceChildren(new Option('전체 콘텐츠',''));for(const c of new Set([...categories,...(selected?[selected]:[])]))sel.add(new Option(c,c));sel.value=selected;
+  $('r498ContentFields').hidden=source!=='sheet';$('r498ManualLabel').firstChild.textContent=source==='sheet'?'연결 실패 시 대체 문구 (최대 500자)':'기본 자막 문구 (최대 500자)';
+  const count=info.data?.rows?.filter(r=>!selected||r.category===selected).length||0;
+  $('r498ContentStatus').textContent=info.loading?'콘텐츠DB 연결 중…':info.lastError?(info.data?'마지막 정상 데이터 유지 · ':'연결 실패 · ')+info.lastError:info.data?'연결 정상 · 선택 분류 '+count+'개'+(info.data.truncated?' · 활성 200개 한도 초과':''):'콘텐츠DB 연결 확인 대기';
+  if(source==='sheet')window.r498Content.load();
+ }
+ $('r498ContentRefresh').onclick=()=>{window.r498Content.load(true);r498ContentUI();};
+ $('tickerContentSource').addEventListener('change',()=>r498ContentUI());$('tickerContentCategory').addEventListener('change',()=>r498ContentUI());
+ window.addEventListener('r498content',()=>{r498ContentUI();draw();});
  for(const id of fieldIds)for(const ev of ['input','change'])$(id).addEventListener(ev,()=>{if(internal)return;dirty();draw();if(id!=='tickerMode'&&id!=='tickerText'&&id!=='tickerAfterEnd')r416MemoryStatus('이 디자인의 설정을 기억하고 있습니다 · 최종 저장은 저장·반영');});
  $('tickerEffect').addEventListener('change',()=>{if(r413IsTransparent()){$('tickerEffect').value='scroll';draw();}});
  $('r371PreviewKind').onchange=()=>{previewKind=$('r371PreviewKind').value;draw();};
+ if(typeof initialLoadComplete!=='undefined'&&initialLoadComplete&&typeof current!=='undefined'&&current){$('tickerContentSource').value=current.tickerContentSource==='sheet'?'sheet':'manual';$('tickerContentOrder').value=['sequence','random','daily'].includes(current.tickerContentOrder)?current.tickerContentOrder:'sequence';r498ContentUI(String(current.tickerContentCategory||''));}else r498ContentUI();
  markDesign();renderItems();switchTab('content');window.r371TickerScheduleAt=(when,list)=>currentSchedule(new Date(when),list||items);window.r372TickerAdminState=()=>({draft:planner.plan(readValues(),new Date()),applied:applied?planner.plan(applied,new Date()):null});window.r462TickerSelect=id=>{const i=items.findIndex(x=>String(x.id)===String(id));if(i<0)return false;selected=i;renderItems();fillEditor();draw();return true;};window.r371TickerRefresh=draw;window.r369TickerRefresh=draw;window.r416TickerMemoryDebug=()=>({selected:chosenDesign,profiles:r416ProfilesForSave()});
  setInterval(draw,1100);document.addEventListener('click',()=>setTimeout(draw,80));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});

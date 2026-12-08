@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R492 플레이어 표출</title><script id="r468-context">(function(){
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R498 콘텐츠DB 플레이어 표출</title><script id="r468-context">(function(){
  const u=new URL(location.href),isMain=/\/main\.html$/i.test(u.pathname),hash=new URLSearchParams(u.hash.slice(1)),id=u.searchParams.get('player')||'P001';
  const read=k=>{try{return localStorage.getItem(k)||'';}catch(_){return '';}};
  const plain=isMain&&window.top===window.self&&!['setup','player','monitor','kiosk','view','preview','r441Tile','weatherTest','testOffline'].some(k=>u.searchParams.has(k));
@@ -1952,6 +1952,36 @@ body:not(.r358-weather-diag) #r358WeatherDiag{display:none!important}
   setInterval(sync,900);if(diag)setInterval(refreshDiag,1000);sync();
 })();
 
+</script><script id="r498-content-source">
+(function(){'use strict';
+ let data=null,attempt=0,flight=null,storageKey='',lastError='';
+ const INTERVAL=300000,RETRY=60000;
+ function cacheKey(){try{return 'r498_content_v1_'+window.r471Endpoint().href;}catch(_){return '';}}
+ function init(){const key=cacheKey();if(!key||key===storageKey)return;storageKey=key;data=null;attempt=0;lastError='';try{const v=JSON.parse(localStorage.getItem(key)||'null');if(valid(v))data=v;}catch(_){}}
+ function valid(v){return v?.ok===true&&v.schema===1&&Array.isArray(v.rows)&&v.rows.length<=200&&v.rows.every(r=>r&&typeof r.text==='string'&&typeof r.category==='string'&&typeof r.title==='string');}
+ function notify(){window.dispatchEvent(new Event('r498content'));}
+ function load(force=false){
+  if(window.r484Blocked||window.r468Context?.setup)return Promise.resolve(data);
+  init();if(!storageKey)return Promise.resolve(data);if(flight)return flight;
+  const now=Date.now();if(!force&&attempt&&now-attempt<(lastError?RETRY:INTERVAL))return Promise.resolve(data);
+  attempt=now;const key=storageKey;
+  flight=(async()=>{try{
+    await window.r468Ensure();const ctx=window.r468Context||{},params=ctx.id&&ctx.id!=='P001'?{player:ctx.id,pair:ctx.pair}:{};
+    const v=await window.r468Raw('r498ContentList',params,12000);
+    if(!valid(v))throw Error(v?.error||'콘텐츠DB 응답 형식 오류');
+    if(key!==storageKey)return data;data=v;lastError='';try{localStorage.setItem(key,JSON.stringify(v));}catch(_){}
+   }catch(e){lastError=String(e.message||e);}finally{flight=null;notify();}return data;})();return flight;
+ }
+ function day(when){return Math.floor((Number(when instanceof Date?when.getTime():when)||Date.now())/86400000+9/24);}
+ function select(c,when){init();if(!data)return null;const category=String(c.tickerContentCategory||'');const rows=data.rows.filter(r=>!category||r.category===category);const d=day(when);
+  if(c.tickerContentOrder==='daily')return rows.length?[rows[((d%rows.length)+rows.length)%rows.length]]:[];
+  if(c.tickerContentOrder==='random'){let seed=(d^0x6d2b79f5)>>>0;for(let i=rows.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[rows[i],rows[j]]=[rows[j],rows[i]];}}
+  return rows;
+ }
+ function text(c,when){const rows=select(c,when);if(rows===null)return null;const mixed=!String(c.tickerContentCategory||'');return rows.map(r=>(mixed&&r.title?r.title+' · ':'')+r.text.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean).join('\n\n');}
+ function label(c){const cat=String(c.tickerContentCategory||'');return String(c.tickerLabelText||'').trim()||(cat==='명언'?'오늘의 명언':cat||'생활 정보').slice(0,18);}
+ window.r498Content={load,select,text,label,info:()=>({data,lastError,loading:!!flight})};
+})();
 </script><script id="r372-common-news-plan">
 (function(root){'use strict';
  const hhmm=v=>{const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(v||''));return m?Number(m[1])*60+Number(m[2]):-1};
@@ -1996,21 +2026,25 @@ body:not(.r358-weather-diag) #r358WeatherDiag{display:none!important}
   candidates.sort((a,b)=>(Number(b.priority)||0)-(Number(a.priority)||0)||a.index-b.index);
   future.sort((a,b)=>a.startAt-b.startAt||((Number(b.priority)||0)-(Number(a.priority)||0)));
   const active=candidates[0]||null,next=future[0]||null;
-  const base=String(c.tickerText||'').trim();
+  let base=String(c.tickerText||'').trim(),sheetBase=false;
+  if(c.tickerContentSource==='sheet'&&(mode==='always'||mode==='mixed')){
+   window.r498Content.load();const value=window.r498Content.text(c,instant);
+   if(value!==null){base=value;sheetBase=true;}
+  }
   const afterEnd=c.tickerAfterEnd==='base'?'base':'hide';
   let chosen=null,phase='off';
   if(mode==='off')phase='off';
   else if(active){chosen={text:String(active.text).slice(0,500),name:active.title||'예약',kind:'reservation',item:active};phase='running';}
-  else if(mode==='always'){if(base)chosen={text:base.slice(0,500),name:'상시',kind:'always'};phase=chosen?'always':'empty';}
+  else if(mode==='always'){if(base)chosen={text:sheetBase?base:base.slice(0,500),name:sheetBase?'콘텐츠DB':'상시',kind:'always',source:sheetBase?'sheet':'manual'};phase=chosen?'always':'empty';}
   else{
-   if(mode==='mixed'&&afterEnd==='base'&&base)chosen={text:base.slice(0,500),name:'상시',kind:'always'};
+   if(mode==='mixed'&&afterEnd==='base'&&base)chosen={text:sheetBase?base:base.slice(0,500),name:sheetBase?'콘텐츠DB':'상시',kind:'always',source:sheetBase?'sheet':'manual'};
    const hasSchedule=list.some(x=>x&&x.enabled!==false&&String(x.text||'').trim());
    phase=next?'waiting':hasSchedule?'ended':'empty';
    if(chosen)phase='base';
   }
   return {mode,now,active,next,chosen,phase,afterEnd,list};
  }
- function groups(text){return String(text||'').replace(/\r\n?/g,'\n').split(/\n\s*\n+/).map(s=>s.split('\n').map(v=>v.trim()).filter(Boolean).slice(0,3).join('\n')).filter(Boolean).slice(0,50);}
+ function groups(text){return String(text||'').replace(/\r\n?/g,'\n').split(/\n\s*\n+/).map(s=>s.split('\n').map(v=>v.trim()).filter(Boolean).slice(0,3).join('\n')).filter(Boolean).slice(0,200);}
  function timeLabel(d){return d?new Intl.DateTimeFormat('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d):'-';}
  function weekLabel(days){return Array.isArray(days)?days.map(Number).map(d=>['일','월','화','수','목','금','토'][d]).filter(Boolean).join('·'):'월·화·수·목·금';}
  function description(item){if(!item)return '';
@@ -2164,7 +2198,7 @@ window.r400TickerMarquee=(function(){'use strict';
   const bgCss=(transparent||separate)?'rgba('+[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)).join(',')+','+(opacity/100).toFixed(3)+')':bg;
   const pieces=planner.groups(text),groups=pieces.length?pieces:[''];
   const lineCount=effect==='scroll'?1:Math.min(3,Math.max(...groups.map(g=>g.split('\n').length),1));
-  const customLabel=String(c.tickerLabelText||'').trim().slice(0,18);
+  const customLabel=selected?.source==='sheet'?window.r498Content.label(c):String(c.tickerLabelText||'').trim().slice(0,18);
   const separateKeys=separate?[c.tickerSeparateWidth,c.tickerSeparateHeight,c.tickerSeparateBottom,c.tickerSeparateRadius,c.tickerSeparatePaddingX,c.tickerSeparatePaddingY,c.tickerSeparateBorderWidth,c.tickerSeparateBorderColor]:[];
   const signature=JSON.stringify([text,design,effect,font,speed,hold,color,bg,(transparent||separate)?opacity:null,customLabel,...separateKeys]);
   if(signature!==identity){
