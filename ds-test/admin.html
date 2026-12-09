@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R538 우선 표출 글자 중요도</title><script id="r486-cache">(function(){
+<!doctype html><html lang="ko"><head><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R539 관리자 여백 정리</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1552,9 +1552,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R538">DS-TEST · R538</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R539">DS-TEST · R539</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R538</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R539</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3002,7 +3002,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R538';
+ document.title='DS-TEST 관리자 | R539';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3019,7 +3019,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R538';
+document.title='DS-TEST 관리자 | R539';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -13315,6 +13315,91 @@ html body #v51uTabbed #r533ScheduleHeader{scroll-margin-top:12px;}
 html body #v51uTabbed #r533ScheduleHeader>h3{font-weight:700!important;}
 html body #v51uTabbed #r434Editor>#r461ScheduleNote{margin:0 0 4px!important;font-size:14px!important;line-height:1.5!important;}
 html body #v51uTabbed #r434Editor>.r498-shared-note{margin:0 0 10px!important;line-height:1.5!important;}
+
+/* R539: spacing rhythm for administrative chrome only. No canvas, iframe, dock or state changes. */
+:root{--r539-tight:6px;--r539-related:8px;--r539-field:14px;--r539-card:16px;--r539-section:24px;--r539-rule:#e7ecef;}
+@media(max-width:360px){:root{--r539-field:12px;--r539-card:14px;--r539-section:20px;}}
+/* Persistent navigation and shared summary: keep compact, separate from the work area. */
+html body #v51uTabbed > #r468Target{margin-block:14px 10px!important;}
+html body:is(.v51o-view-sequence,.v51o-view-maintenance) #v51uTabbed > #r434Live.r442-global{margin-block:0 var(--r539-card)!important;}
+html body:is(.v51o-view-sequence,.v51o-view-maintenance) #r441MonitorCard > summary{padding-block:12px!important;row-gap:6px!important;}
+html body #r441MonitorCard #r522SummaryLine{gap:6px 8px!important;}
+html body #r441MonitorCard .r441-detail{padding:14px 12px!important;gap:6px!important;}
+html body #r441MonitorCard .r441-detail>strong{margin:18px 0 4px!important;padding-top:14px!important;border-color:var(--r539-rule)!important;}
+/* Display cards: status lines stay close, independent cards and actions breathe. */
+html body.v51o-view-player #v51uTabbed>#r468Players{padding-block:20px 12px!important;}
+html body #r468Players #r468List{margin-block:16px!important;gap:var(--r539-card)!important;}
+html body #r468Players .r468-card{padding:14px!important;}
+html body #r468Players .r522-player-detail{margin-top:14px!important;gap:12px!important;}
+html body #r468Players .r522-player-info{gap:4px!important;}
+html body #r468Players .r468-card>.r468-actions{margin-top:14px!important;gap:8px!important;}
+html body #r468Players #r484Archive:not([hidden]){margin-top:var(--r539-card)!important;}
+/* Shared detail header: compact back/title, then a clear break before controls. */
+html body #v51uTabbed :is(#r432Start .r532-detail-head,#r533ScheduleHeader.r532-detail-head,#r467TickerHeader.r532-detail-head){gap:6px!important;margin-bottom:var(--r539-field)!important;}
+html body #v51uTabbed #r434Editor>.r498-shared-note{margin:0 0 6px!important;}
+html body #v51uTabbed #r434Editor>#r461ScheduleNote{margin:0 0 2px!important;}
+/* Layout selection and library: no huge blank bands; preserve gallery columns. */
+html body #v51uTabbed #r432Start .r432-kind{gap:12px!important;margin-block:16px!important;}
+html body #v51uTabbed #r432Cards{gap:12px!important;}
+html body #v51uTabbed #r432Cards .r439-select{gap:8px!important;padding-block:9px!important;}
+html body #v51uTabbed #r432LibraryLoad{gap:var(--r539-field)!important;}
+html body #v51uTabbed #r432LibrarySave{gap:var(--r539-field)!important;}
+/* Layout editor: only surrounding UI; do not style preview artwork or geometry. */
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #previewSection{margin-block:12px 16px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r31Quick{margin-block:var(--r539-section) 14px!important;padding-top:16px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r31Quick .r31-head{margin-bottom:12px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r31Quick #r181UnifiedBar{gap:6px!important;margin-bottom:16px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r31Quick #r440Inspector{padding-top:18px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r440-fields{gap:var(--r539-field) 10px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector details{margin-top:var(--r539-card)!important;padding-block:12px!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector label{gap:6px!important;}
+html body #v51uTabbed :is(#v42ClockPanel,#v42TextPanel,#v42WeatherPanel) :is(.r150-group,.r234-group,.r235-group,.r252-primary-group){margin-block:16px!important;}
+html body #v51uTabbed :is(#v42ClockPanel,#v42TextPanel,#v42WeatherPanel) :is(.v44-field-grid,.v44-weather-fields,.v45-bg-grid,.v43-layout){row-gap:var(--r539-field)!important;}
+html body #v51uTabbed :is(#v42ClockPanel,#v42TextPanel,#v42WeatherPanel) :is(.r150-group-body,.r234-body,.r235-body) > :is(label,fieldset,.v44-field-grid) + :is(label,fieldset,.v44-field-grid){margin-top:var(--r539-field)!important;}
+/* Schedule overview and editor: one gap per group, related playlist entries stay together. */
+html body #r434Schedules #r467Tools{gap:8px!important;margin-block:0 var(--r539-section)!important;}
+html body #r434Schedules #r434Home{gap:var(--r539-field)!important;}
+html body #r434Schedules #r434List{gap:var(--r539-card)!important;}
+html body #r434Schedules .r447-select{padding:14px 12px!important;gap:10px!important;}
+html body #r434Schedules .r453-read-detail{gap:8px!important;margin:0 12px 12px!important;padding-block:12px!important;}
+html body #r434Schedules .r525-condition{padding-bottom:12px!important;border-color:var(--r539-rule)!important;}
+html body #r434Schedules .r525-playlist{margin-top:3px!important;}
+html body #r434Schedules .r447-actions{padding:0 12px 12px!important;gap:8px!important;}
+html body #v51uTabbed #r434Editor{gap:var(--r539-field)!important;}
+html body #r434Schedules #r434Editor>.r447-reservation{margin-top:4px!important;padding:14px!important;}
+html body #r434Schedules #r434Editor>.r447-reservation[open]>:not(summary){margin-top:var(--r539-field)!important;}
+html body #r434Schedules #r434Editor :is(.r434-grid,#r434Rows){gap:var(--r539-field) 8px!important;}
+html body #r434Schedules #r434Editor>hr{margin:8px 0 0!important;border:0!important;border-top:1px solid var(--r539-rule)!important;}
+html body #r434Schedules #r434Editor>h4{margin:0!important;}
+html body #r434Schedules #r434Rows .r434-item{padding:12px!important;gap:10px!important;}
+html body #r434Schedules #r434Catalog{gap:10px!important;}
+/* Reservations: section headings and settings rather than stacked containers. */
+html body #r462Dialog #r462Filters{margin-block:16px!important;}
+html body #r462Dialog #r462List{gap:12px!important;}
+html body #r462Dialog #r462List .r462-row{padding:14px 12px!important;}
+html body #r462Dialog #r462Auto{margin-top:12px!important;padding-top:16px!important;border-color:var(--r539-rule)!important;}
+html body.r433-reservation #v51uTabbed #v55xR8SchedulePanel .r526-section{margin:var(--r539-section) 0 12px!important;padding-top:16px!important;border-color:var(--r539-rule)!important;}
+html body.r433-reservation #v51uTabbed #v55xR8SchedulePanel .r93-timegrid{gap:var(--r539-field) 8px!important;}
+html body.r433-reservation #v51uTabbed #v55xR8SchedulePanel .r93-actions{margin:10px 0 14px!important;}
+html body.r433-reservation #v51uTabbed #v55xR8SchedulePanel label{gap:6px!important;}
+html body.r433-reservation #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview{margin-block:14px 10px!important;}
+/* Ticker: keep seven weekdays compact, separate editing groups. */
+html body #r434Common #r371TickerPanel{margin-top:16px!important;}
+html body #r434Common #r371TickerPanel .r371-tabs{margin:20px 0 18px!important;}
+html body #r434Common #r371TickerPanel .r531-section{margin-top:var(--r539-section)!important;padding-top:16px!important;}
+html body #r434Common #r371TickerPanel .r371-grid{gap:var(--r539-field) 10px!important;}
+html body #r434Common #r371TickerPanel .r371-items{gap:10px!important;margin-block:12px 14px!important;}
+html body #r434Common #r371TickerPanel .r371-weekdays{gap:4px!important;margin-block:10px 14px!important;}
+/* Priority and system panels: distinct groups; preserve fixed action dock and preview internals. */
+html body.v51o-view-maintenance #v51uTabbed > #r445HomePreview:not(.r445-full){margin-block:0 var(--r539-section)!important;gap:10px!important;}
+html body.v51o-view-maintenance #v51uTabbed #v51hMaintenancePanel{padding-top:16px!important;}
+html body #v51uTabbed #r451Editor{margin-block:var(--r539-card)!important;}
+html body #v51uTabbed #r451Editor :is(.r434-grid,.r451-grid){gap:var(--r539-field) 10px!important;}
+html body #v51uTabbed #r451Editor > label{margin-block:var(--r539-field) 6px!important;}
+html body.v51o-view-system #v51uTabbed #saveSection{padding-top:20px!important;}
+html body.v51o-view-system #v51uTabbed #saveSection>details:not([hidden]){margin-block:14px!important;}
+html body.v51o-view-system #v51uTabbed #saveSection>h2{margin-top:var(--r539-section)!important;}
+html body.v51o-view-system #v51uTabbed #saveSection>.buttons{gap:8px!important;margin-block:16px!important;}
 </style><script id="r499-engine">
 (function(){'use strict';
  function r500Generic(v){return !String(v||'').trim()||/^(새 안내 ?문구|안내 문구|콘텐츠 연결 대기 중)$/.test(String(v).trim());}
