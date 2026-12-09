@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R508 관리자 색상 개선</title><script id="r486-cache">(function(){
+<!doctype html><html lang="ko"><head><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R509 편집 직접 이동</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -11239,7 +11239,7 @@ body.v51o-view-edit:has(#v42Tabs [data-v42tab="message"][aria-selected="true"]) 
 
 <style id="r432-workflow-style">
 /* R509: one opaque, temporary transition surface; gallery is never entered. */
-#r509EditorLoading{position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;background:linear-gradient(180deg,#fafafa,#f5f5f5 54%,#e9e9e9)!important;color:#254761!important;font:600 15px/1.5 Arial,"Malgun Gothic",sans-serif!important;text-align:center;padding:24px;box-sizing:border-box;pointer-events:auto;}
+#r509EditorLoading{position:fixed!important;inset:0!important;z-index:2147483000!important;display:grid!important;place-items:center!important;background:#fff!important;color:#254761!important;font:600 15px/1.5 Arial,"Malgun Gothic",sans-serif!important;text-align:center;padding:24px;box-sizing:border-box;pointer-events:auto;}
 
 #r432Start{margin:8px 0 10px;padding:14px;background:white;border:1px solid #d6e1eb;border-radius:14px;color:#203d5c;min-width:0}
 #r432Start h2{font-size:18px!important;margin:0 0 6px!important;padding:0!important}#r432Start p{font-size:12px;color:#587087;line-height:1.55;margin:5px 0 12px}
@@ -13002,8 +13002,7 @@ html body #v51uTabbed :is(.o-nav button,.r485-more,.r506-layout-link,.r432-card,
 
 /* R508 neutral surfaces. Explicit chrome selectors avoid any canvas/preview pixel overrides. */
 :root{--r508-neutral:#e9eaec;--r508-line:#d8dbdf;--r508-paper:#fff;--r508-ink:#254761;--r508-over:#e1eaf3;}
-html,body{background:#f5f5f5!important;}
-body{background:linear-gradient(180deg,#fafafa 0%,#f5f5f5 54%,#e9e9e9 100%) fixed!important;}
+html,body{background:#fff!important;}
 html body main.wrap,html body #v51uTabbed,html body #v51uTabbed>#v51rWorkspace{background:transparent!important;}
 html body #v51oConsole{background:#ffffffed!important;box-shadow:none!important;}
 html body #v51uTabbed>.o-nav button[data-v51o-view=player]:not(.active){background:transparent!important;color:#455d70!important;}
