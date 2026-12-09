@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R503 화면 안정화</title><script id="r468-context">(function(){
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R504 LCD 수신 안정화</title><script id="r468-context">(function(){
  const u=new URL(location.href),isMain=/\/main\.html$/i.test(u.pathname),hash=new URLSearchParams(u.hash.slice(1)),id=u.searchParams.get('player')||'P001';
  const read=k=>{try{return localStorage.getItem(k)||'';}catch(_){return '';}};
  const plain=isMain&&window.top===window.self&&!['setup','player','monitor','kiosk','view','preview','r441Tile','weatherTest','testOffline'].some(k=>u.searchParams.has(k));
@@ -1058,13 +1058,13 @@ function r426Select(force=false){if(!r426Base)return;const unified=r426Enabled()
  if(force||key!==r426Key){r426Slot=slot;try{r426Paint(c());r426Key=key;}catch(e){r426Key='';throw e;}}else r426Slot=slot;
  document.body.dataset.r434Schedule=r426Plan?.scheduleName||'';document.body.dataset.r426Mode=unified?'unified':'legacy';document.body.dataset.r426Layout=slot>=0?r426Plan.rows[slot].name:'';
 }
-function apply(c){const incoming=c?.r426Playback;const base={...c};delete base.r426Playback;r426Base=base;const plan=r426Valid(incoming)?incoming:null;if(plan?.rev!==r426Plan?.rev)r426Epoch=Date.now();r426Plan=plan;r426Select(true);}
+function apply(c){const incoming=c?.r426Playback;const base={...c};delete base.r426Playback;r426Base=base;const plan=r426Valid(incoming)?incoming:null;if(plan?.rev!==r426Plan?.rev){r426Epoch=Date.now();r441Sample=null;}r426Plan=plan;r426Select(true);}
 function renderScreen(){if(r426Applying){r426RenderCore();return;}if(r426Enabled())r426Select();r426RenderCore();if(r426Enabled()&&r426Slot>=0){const pos=r426Locate(Date.now());const row=r426Plan.rows[r426Slot];window.r222CycleInfo={pages:r426Plan.rows.map((_,i)=>String(i)),durations:Object.fromEntries(r426Plan.rows.map((r,i)=>[String(i),r.seconds*1000])),current:String(r426Slot),remaining:pos.remaining,name:row.name};}}
 function r426Navigate(direction){if(!r426Enabled()||r426Slot<0)return false;if(r426Priority()||r426Base.maintenanceMode)return true;const n=r426Plan.rows.length;if(n<2)return true;const idx=(r426Slot+direction+n)%n;const offset=r426Plan.rows.slice(0,idx).reduce((s,r)=>s+r.seconds*1000,0);r426Epoch=Date.now()-offset;renderScreen();return true;}
 let r441Sample=null;let r441Device='';
 function r441Registered(){const q=new URLSearchParams(location.search);return !window.r484Blocked&&!r468Context.setup&&!previewMode&&!forceOffline&&window.top===window.self&&!['weatherTest','view','preview','r441Tile','testOffline'].some(k=>q.has(k));}
-function r441Capture(){if(!r441Registered()||!r426Base||!r426Plan||!firstReady||document.hidden)return;const mode=r426Base.maintenanceMode===true?'maintenance':document.body.dataset.priorityState==='active'?'priority':'normal';const info=window.r222CycleInfo;if(!['clock','message','weather'].includes(screenType)||!info)return;if(!r441Device){try{r441Device=localStorage.getItem(('lcd_r441_device'+(r468Context.id==='P001'?'':'_'+r468Context.id)))||''}catch(_){}if(!/^lcd_[a-z0-9_-]{8,35}$/i.test(r441Device)){r441Device='lcd_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,12);try{localStorage.setItem(('lcd_r441_device'+(r468Context.id==='P001'?'':'_'+r468Context.id)),r441Device)}catch(_){}}}r441Sample={device:r441Device,rev:r426Plan.rev,base:String(r426Base.version||'1'),override:mode,type:screenType,slot:r426Slot,remaining:mode==='normal'?Math.max(0,Math.min(3600000,Number(info.remaining)||0)):0,at:Date.now()};}
-function r441PollParams(){const params={known:r426Plan?.rev||''};if(r441Registered()){if(!document.hidden&&r441Sample){const {at,...sample}=r441Sample,age=Date.now()-at;if(age>=0&&age<=5000)params.r441=JSON.stringify({...sample,age,dyn:window.r499LCD?.status()});}}return params;}
+function r441Capture(){if(!r441Registered()||!r426Base||!r426Plan||!firstReady||document.hidden||r426Applying||!r426Key){r441Sample=null;return;}const mode=r426Base.maintenanceMode===true?'maintenance':document.body.dataset.priorityState==='active'?'priority':'normal';const info=window.r222CycleInfo;if(!['clock','message','weather'].includes(screenType)||!info)return;if(!r441Device){try{r441Device=localStorage.getItem(('lcd_r441_device'+(r468Context.id==='P001'?'':'_'+r468Context.id)))||''}catch(_){}if(!/^lcd_[a-z0-9_-]{8,35}$/i.test(r441Device)){r441Device='lcd_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,12);try{localStorage.setItem(('lcd_r441_device'+(r468Context.id==='P001'?'':'_'+r468Context.id)),r441Device)}catch(_){}}}r441Sample={device:r441Device,rev:r426Plan.rev,base:String(r426Base.version||'1'),override:mode,type:screenType,slot:r426Slot,remaining:mode==='normal'?Math.max(0,Math.min(3600000,Number(info.remaining)||0)):0,at:Date.now()};}
+function r441PollParams(){const params={known:r426Plan?.rev||''};if(r441Registered()){if(!document.hidden&&r441Sample&&r426Key&&r441Sample.rev===r426Plan?.rev&&r441Sample.base===String(r426Base?.version||'1')){const {at,...sample}=r441Sample,age=Date.now()-at;if(age>=0&&age<=5000)params.r441=JSON.stringify({...sample,age,dyn:window.r499LCD?.status()});}}return params;}
 async function r426Remote(){await r468Ensure();const r=await weatherJsonpV40('r426Playback',12000,r441PollParams());if(!r?.ok||!r.config){const e=r484PlayerError(r);r484Block(e);throw e;}if(r.schema!==2){return r.config;}let p=r.playback;if(p?.unchanged===true){if(!r426Plan||p.rev!==r426Plan.rev)throw Error('표출 설정 동기화 오류');p=r426Plan;}if(!r426Valid(p))throw Error('통합 표출 응답 오류');return {...r.config,r426Playback:p};}
 
 function positionObjects(){
@@ -1811,8 +1811,12 @@ if(previewMode){
   refreshWeather(true);
  }catch(e){window.__lcdBootGuard?.fail('날씨 진단 초기화 실패: '+e.message)}
 }else refresh();
-/* R160: remote settings sync every 10 seconds; only changed settings are applied. */
-setInterval(()=>{if(!previewMode&&!new URLSearchParams(location.search).has('weatherTest'))refresh()},10000);
+/* R504: serialized remote polling, 5 seconds while healthy, backoff on failures. */
+(function r504Poll(){
+ const q=new URLSearchParams(location.search);if(previewMode||r468Context.setup||q.has('weatherTest'))return;
+ const wait=failCount>0?Math.min(60000,10000*Math.pow(2,Math.min(3,failCount-1))):(r441Registered()?5000:10000);
+ setTimeout(async()=>{try{await refresh();}finally{r504Poll();}},wait);
+})();
 setInterval(()=>refreshWeather(),60000);
 </script><script id="r165-weather-diagnostics">
 /* R165: passive diagnostic; activated only with ?rainDiag=1. */
