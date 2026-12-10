@@ -40,7 +40,7 @@
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R557 공통 UI 인터랙션</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R557 팝업 닫기 개선</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1746,7 +1746,7 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 <style id="r130-test-style">#v53aAnimationModal .v53a-picks{max-height:32vh;overflow:auto}#r130TestNote{margin:8px 0;padding:10px 12px;border-radius:9px;background:#e9f4ff;color:#173e67;font-size:13px;line-height:1.5}#r130TestLaunch{margin:9px 0;background:var(--k-primary);color:#fff}#v53aStage .r129-landscape{object-fit:cover}#v53aStage #wx50Scene{position:absolute;inset:0;overflow:hidden}#v53aStage .v53a-overlay{z-index:10;pointer-events:none}</style>
 <div id="r130TestNote">12종 날씨와 일출·일몰을 현재 시각에 관계없이 테스트할 수 있습니다. 테스트 결과는 실제 디스플레이·서버 설정에 저장되지 않습니다.</div>
 <button type="button" id="r130TestLaunch">12종 날씨 · 일출/일몰 테스트 열기</button>
-<div id="v53aAnimationModal" role="dialog" aria-modal="true" aria-labelledby="v53aModalTitle" hidden><div class="v53a-dialog" tabindex="-1"><div class="v53a-modal-head"><button type="button" class="v53a-modal-close" id="v53aModalClose" aria-label="날씨 애니메이션 닫기">✕ 닫기</button><strong id="v53aModalTitle">날씨별 배경 애니메이션</strong></div><div class="v53a-picks" id="v53aPicks" role="group" aria-label="12종 날씨 및 일출·일몰 테스트 선택"></div><div class="v53a-stage-meta"><strong id="v53aStageTitle"></strong><span id="v53aStageCaption"></span></div><div id="v53aStage" aria-label="실제 날씨 배경 애니메이션 미리보기"></div><div class="v53a-description"><strong id="v53aAboutTitle"></strong><p id="v53aAboutWeather"></p><p id="v53aAboutAnimation"></p><small>WeatherAPI 상태 코드를 기준으로 자동 분류합니다. 팝업 선택은 디스플레이에 저장되지 않습니다.</small></div></div></div><div id="previewModal" class="preview-modal" hidden><div class="preview-modal-bar"><strong>저장 전 미리보기</strong><button type="button" id="previewModalClock">시계</button><button type="button" id="previewModalText">문자</button><button type="button" id="previewModalWeather">날씨</button><button type="button" id="previewModalClose">✕ 닫기</button></div><div id="previewModalViewport"><div id="previewModalStage"></div></div></div><script src="config.js?v=V52Y-20261108"></script><script src="shared.js?v=V52Y-20261108"></script><script id="r401JapaneseDateFormatter">
+<div id="v53aAnimationModal" role="dialog" aria-modal="true" aria-labelledby="v53aModalTitle" hidden><div class="v53a-dialog" tabindex="-1"><div class="v53a-modal-head"><strong id="v53aModalTitle">날씨별 배경 애니메이션</strong><button type="button" class="v53a-modal-close" id="v53aModalClose">✕ 닫기</button></div><div class="v53a-picks" id="v53aPicks" role="group" aria-label="12종 날씨 및 일출·일몰 테스트 선택"></div><div id="v53aStage" aria-label="실제 날씨 배경 애니메이션 미리보기"><div class="v53a-overlay"><strong id="v53aStageTitle"></strong><span id="v53aStageCaption"></span></div></div><div class="v53a-description"><strong id="v53aAboutTitle"></strong><p id="v53aAboutWeather"></p><p id="v53aAboutAnimation"></p><small>WeatherAPI 상태 코드를 기준으로 자동 분류합니다. 팝업 선택은 디스플레이에 저장되지 않습니다.</small></div></div></div><div id="previewModal" class="preview-modal" hidden><div class="preview-modal-bar"><strong>저장 전 미리보기</strong><button type="button" id="previewModalClock">시계</button><button type="button" id="previewModalText">문자</button><button type="button" id="previewModalWeather">날씨</button><button type="button" id="previewModalClose">✕ 닫기</button></div><div id="previewModalViewport"><div id="previewModalStage"></div></div></div><script src="config.js?v=V52Y-20261108"></script><script src="shared.js?v=V52Y-20261108"></script><script id="r401JapaneseDateFormatter">
 /* R401: Japanese month/day + one-kanji weekday. R400 layouts remain intact. */
 (function(){
  'use strict';
@@ -4178,7 +4178,7 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
  scenes.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='v53a-pick';b.dataset.kind=item.id;b.setAttribute('aria-pressed','false');b.textContent=item.icon+' '+item.name;b.addEventListener('click',()=>show(item.id));picks.appendChild(b)});
  let lcdTestFrame=null,chosen=null;
  function sendTest(){
-  if(!lcdTestFrame||!chosen)return;
+  if(modal.hidden||!lcdTestFrame||!chosen)return;
   let cfg={};try{cfg=readForm()}catch(_){}
   const item=chosen;
   lcdTestFrame.contentWindow?.postMessage({kind:'lcd-preview-config',mode:'weather',
@@ -4194,10 +4194,15 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
    lcdTestFrame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#10243a';
    lcdTestFrame.src=r468MainURL('main.html?preview=1&previewScreen=weather&v='+Date.now());
    stage.replaceChildren(lcdTestFrame);
-   lcdTestFrame.addEventListener('load',()=>setTimeout(sendTest,150));
+   const frame=lcdTestFrame;
+   frame.addEventListener('load',()=>setTimeout(()=>{
+    if(!modal.hidden&&lcdTestFrame===frame)sendTest();
+   },150));
   }else sendTest();
-  $('v53aStageTitle').textContent=item.name;
-  $('v53aStageCaption').textContent='실제 main.html 엔진 · 운영 디스플레이 변경 없음';
+  // R557: the live iframe replaces the old static overlay.
+  const stageTitle=$('v53aStageTitle'),stageCaption=$('v53aStageCaption');
+  if(stageTitle)stageTitle.textContent=item.name;
+  if(stageCaption)stageCaption.textContent='실제 main.html 엔진 · 운영 디스플레이 변경 없음';
   $('v53aAboutTitle').textContent=item.icon+' '+item.name;
   $('v53aAboutWeather').textContent='적용 날씨: '+item.weather;
   $('v53aAboutAnimation').textContent='화면 효과: '+item.animation;
@@ -4208,10 +4213,19 @@ window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===
 
  function open(id){
   previousFocus=document.activeElement;
-  modal.hidden=false;document.body.classList.add('v53a-modal-open');R551UI.opened(modal,previousFocus);
+  modal.hidden=false;document.body.classList.add('v53a-modal-open');R551UI.opened(modal,previousFocus,{close});
   show(id||'sun');$('v53aModalClose').focus({preventScroll:true});
  }
- function close(){modal.hidden=true;document.body.classList.remove('v53a-modal-open');if(lcdTestFrame){lcdTestFrame.remove();lcdTestFrame=null;}chosen=null;select.value='';if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true})}
+ function close(){
+  // R557: single, idempotent close path; no synthetic click replay.
+  modal.hidden=true;document.body.classList.remove('v53a-modal-open');
+  const frame=lcdTestFrame;lcdTestFrame=null;chosen=null;
+  if(frame)frame.remove();
+  select.value='';
+  R551UI.sync();
+  if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+  previousFocus=null;
+ }
  select.addEventListener('change',()=>{if(select.value)open(select.value)});
  $('v53aShowAll').addEventListener('click',()=>open('sun'));
  $('v53aModalClose').addEventListener('click',close);
@@ -10234,22 +10248,8 @@ body.v51o-view-maintenance #v51hMaintenancePanel{animation:r410ui-panel-enter .2
   p.insertAdjacentElement('afterend',btn);
   btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')==='true';p.classList.toggle('r410ui-help-collapsed',open);p.classList.toggle('r410ui-help-expanded',!open);btn.setAttribute('aria-expanded',String(!open));btn.textContent=open?'설명 더 보기':'설명 접기';});
  });
- // Explicit modal close buttons: short exit motion then hand the same click to the ORIGINAL handler.
- // Fail-open: no interception for reduced-motion, hidden panels or reentrant clicks.
- const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduce){
-  [['previewModalClose','previewModal'],['v53aModalClose','v53aAnimationModal'],
-   ['r322Close','r322ImageManager'],['v51hPreviewExit','v51hPreviewLayer']].forEach(([bid,pid])=>{
-    const b=$(bid),root=$(pid);if(!b||!root)return;
-    let replay=false,closing=false;
-    b.addEventListener('click',e=>{
-      if(replay){replay=false;return;}
-      if(closing||root.hidden||(!root.classList.contains('show')&&pid==='v51hPreviewLayer'))return;
-      closing=true;e.preventDefault();e.stopImmediatePropagation();root.classList.add('r410ui-closing');
-      window.setTimeout(()=>{root.classList.remove('r410ui-closing');closing=false;replay=true;b.click();},145);
-    },true);
-  });
- }
+ // R557: R551 owns these close actions. Do not delay and replay a click:
+ // the capture handler can consume the synthetic click while it is already dispatching.
  // List actions get immediate tactile feedback. Report an update only after the existing DOM changes.
  const toast=document.createElement('div');toast.id='r410uiToast';toast.hidden=true;toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast);
  let toastTimer=0,lastActionAt=0;
@@ -13947,47 +13947,5 @@ html body #r322ImageManager#r322ImageManager .r322-item.selected{background:var(
 html body #r322ImageManager#r322ImageManager .r412-choice-chip{background:var(--k-operate-bg,#d8e7f5)!important;color:var(--k-operate-ink,#193f68)!important;}
 html body #r322ImageManager#r322ImageManager button:focus-visible{outline:2px solid #315b88!important;outline-offset:2px!important;}
 @media(max-width:360px){html body #r322ImageManager#r322ImageManager .r322-dialog{--r548-pad:20px;gap:16px!important;}html body #r322ImageManager#r322ImageManager .r322-actions{gap:2px!important;}html body #r322ImageManager#r322ImageManager .r322-actions button{font-size:11px!important;padding-inline:2px!important;}}
-
-/* R557 weather editor parity. Scope to editor controls, never the LCD canvas. */
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel .r324-bg[data-page=weather] .r324-options button.r324-choice{
- background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--k-operate-ink,#193f68)!important;min-height:44px!important;min-width:0!important;padding:8px 3px!important;font-size:13px!important;border-radius:10px!important;
-}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel .r324-bg[data-page=weather] .r324-options button.r324-choice[aria-pressed=true]{background:var(--k-operate-bg,#d8e7f5)!important;color:var(--k-operate-ink,#193f68)!important;border-color:transparent!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(.r327-animation-settings,.r324-open,#r354WeatherLinkStatus button,#v53aShowAll,#r130TestLaunch,#v42WeatherLoad,#r116RunWeatherDiagnostics){background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--k-operate-ink,#193f68)!important;min-height:44px!important;padding:7px 6px!important;white-space:normal!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(.r327-animation-settings,.r324-open,#v53aShowAll,#r130TestLaunch,#v42WeatherLoad,#r116RunWeatherDiagnostics):not([hidden]){display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(.r327-animation-settings,.r324-open)[hidden]{display:none!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(#r354WeatherLinkStatus button,#v42WeatherLoad,#r116RunWeatherDiagnostics)::before{content:"";display:inline-block;width:24px;height:24px;vertical-align:middle;margin-right:4px;background:var(--r553-refresh) center/24px no-repeat;flex:0 0 24px;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(#r248WeatherSize,#r354WeatherLinkStatus,#v53aAnimationGuide,#r130TestNote,#r115SourceBox,#r116WeatherDiagnostics,#v47LocationPanel,#v48DongPanel,#v49IconPanel,.v45-weather-background,.v51x-selector){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:10px 0!important;min-width:0!important;max-width:100%!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r354WeatherLinkStatus[data-health=warn]{color:#88551f!important;border-left:2px solid #d6a05a!important;padding-left:10px!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r358WeatherPreviewStatus{background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 0!important;border-radius:0!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r358WeatherPreviewStatus[data-status=ok]{color:#245e47!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r358WeatherPreviewStatus[data-status=failed]{color:#88551f!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r248WeatherSize{border-top:1px solid #e5e9ed!important;margin:16px 0!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r248WeatherSize label{display:block;margin-bottom:6px!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #r248WeatherSize small{display:inline-block;vertical-align:middle;margin:6px 0 0;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #weatherFields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 10px!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel #weatherFields label{display:flex!important;align-items:center!important;gap:8px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:6px 0!important;min-height:44px!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(.r234-group,.r235-group,.v52n-fold){border:0!important;border-top:1px solid #e5e9ed!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;margin:14px 0!important;padding:0!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(.r234-group,.r235-group,.v52n-fold)>summary{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:48px!important;padding:9px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;}
-html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel :is(.r234-body,.r235-body,.v52n-fold-body){background:transparent!important;border:0!important;padding:6px 0 12px!important;box-shadow:none!important;}
-html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft][data-r440-page=weather] #previewSection#previewSection #r350TextLayout{border:0!important;border-top:1px solid #e5e9ed!important;border-bottom:1px solid #e5e9ed!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;}
-html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft][data-r440-page=weather] #previewSection#previewSection #r350TextLayout>summary{padding:8px 0!important;min-height:44px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;}
-html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft][data-r440-page=weather] #previewSection#previewSection #r350TextLayout>summary::after{position:static!important;margin:0 0 0 auto!important;}
-/* Weather test is a long modal: use R556 full-screen conventions. */
-html body #v53aAnimationModal#v53aAnimationModal{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100%!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-dialog{--r548-pad:22px;--r548-gutter:max(var(--r548-pad),calc((100% - 760px)/2));box-sizing:border-box!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;min-height:0!important;margin:0!important;padding:0 var(--r548-gutter) max(22px,env(safe-area-inset-bottom))!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:auto!important;overscroll-behavior:contain;align-content:start;grid-auto-rows:max-content!important;gap:18px!important;animation:none!important;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-modal-head{position:sticky!important;top:0!important;z-index:10!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;min-height:64px!important;margin:0 calc(-1 * var(--r548-gutter))!important;padding:max(8px,env(safe-area-inset-top)) var(--r548-gutter) 8px!important;background:#fff!important;border-bottom:1px solid #e5e9ed!important;}
-html body #v53aAnimationModal#v53aAnimationModal #v53aModalClose{order:-1!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;display:grid!important;place-items:center!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:8px!important;font-size:0!important;}
-html body #v53aAnimationModal#v53aAnimationModal #v53aModalClose::before{content:""!important;display:block!important;width:24px!important;height:24px!important;background:var(--r553-close) center/24px no-repeat!important;}
-html body #v53aAnimationModal#v53aAnimationModal #v53aModalClose::after{content:none!important;display:none!important;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-picks{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;max-height:none!important;overflow:visible!important;padding:0!important;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-pick{background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--k-operate-ink,#193f68)!important;min-height:44px!important;font-size:13px!important;line-height:1.35!important;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-pick[aria-pressed=true]{background:var(--k-operate-bg,#d8e7f5)!important;color:var(--k-operate-ink,#193f68)!important;border-color:transparent!important;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-stage-meta{display:grid;gap:4px;margin-top:4px;color:#254761;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-stage-meta span{font-size:12px;color:#657987;}
-html body #v53aAnimationModal#v53aAnimationModal .v53a-description{border:0!important;border-top:1px solid #e5e9ed!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;padding:14px 0!important;gap:8px!important;}
-html body #v53aAnimationModal#v53aAnimationModal button:focus-visible{outline:2px solid #315b88!important;outline-offset:2px!important;}
-@media(max-width:520px){html body #v53aAnimationModal#v53aAnimationModal .v53a-picks{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
-@media(max-width:360px){html body #v53aAnimationModal#v53aAnimationModal .v53a-dialog{--r548-pad:20px;gap:14px!important;}html body #v51uTabbed #v42WeatherPanel#v42WeatherPanel .r324-bg[data-page=weather] .r324-options button.r324-choice{font-size:12px!important;}}
 </style></body></html>
 
