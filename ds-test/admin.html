@@ -46,7 +46,7 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R574 환경설정 · 시스템 진단</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R576 스크롤 이전 버튼</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1600,9 +1600,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R574">DS-TEST · R574</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R576">DS-TEST · R576</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R574</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R576</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3098,7 +3098,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R574';
+ document.title='DS-TEST 관리자 | R576';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3115,7 +3115,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R574';
+document.title='DS-TEST 관리자 | R576';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -14387,4 +14387,87 @@ function start(){
  setInterval(()=>{refresh();},1000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();
-</script></body></html>
+</script><style id="r575-priority-button-rules">
+/* R575: priority text editor actions only; no changes to click handlers or display engine. */
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor :is(#r451Preview,#r451Detail,#r451Reset,#r457Save){
+ font-size:var(--r565-bottom-font,17px)!important; font-weight:750!important;line-height:1.35!important;
+ min-height:46px!important;padding:10px 8px!important;width:100%!important;box-sizing:border-box!important;
+ border-radius:10px!important;box-shadow:none!important;text-align:center!important;
+}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor :is(#r451Preview,#r451Detail,#r451Reset){
+ background:transparent!important;color:#254761!important;border:1px solid transparent!important;
+}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor :is(#r451Preview,#r451Detail,#r451Reset):not(:disabled):active{
+ background:#d8e7f5!important;color:#193f68!important;
+}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor #r457Save{
+ background:var(--k-primary,#192f78)!important;color:#fff!important;border:1px solid var(--k-primary,#192f78)!important;min-height:50px!important;
+}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor :is(#r451Preview,#r451Detail,#r451Reset,#r457Save):focus-visible{
+ outline:2px solid #315b88!important;outline-offset:-3px!important;
+}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor :is(#r451Preview,#r451Detail,#r451Reset,#r457Save):disabled{opacity:.5!important;cursor:not-allowed;}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor #r457Save.r458-saving{opacity:.72!important;cursor:wait;}
+</style>
+<style id="r576-floating-back-style">
+/* R576: use the original page navigation, not browser history. */
+html body #r576FloatingBack[hidden]{display:none!important;}
+html body #r576FloatingBack:not([hidden]){
+ position:fixed!important;left:max(12px,env(safe-area-inset-left,0px))!important;
+ bottom:var(--r576-back-bottom, max(14px,env(safe-area-inset-bottom,0px)))!important;
+ z-index:109!important;display:grid!important;place-items:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;margin:0!important;padding:0!important;
+ box-sizing:border-box!important;border:1px solid #d8e1e9!important;border-radius:50%!important;
+ background:#fff!important;color:#254761!important;box-shadow:0 3px 12px #203b5426!important;
+ cursor:pointer;touch-action:manipulation;line-height:1!important;
+}
+#r576FloatingBack svg{display:block;width:24px;height:24px;pointer-events:none;}
+html body #r576FloatingBack:not([hidden]):not(:disabled):active{background:#d8e7f5!important;}
+html body #r576FloatingBack:focus-visible{outline:2px solid #315b88!important;outline-offset:2px!important;}
+html body #r576FloatingBack:disabled{opacity:.45!important;cursor:default;}
+</style><script id="r576-floating-back-ui">
+(function(){'use strict';
+ const ids=['r462Close','r467TickerBack','r434Back','r432Back'];
+ const $=id=>document.getElementById(id);
+ function start(){
+  if($('r576FloatingBack'))return;
+  const b=document.createElement('button');b.id='r576FloatingBack';b.type='button';b.hidden=true;
+  b.setAttribute('aria-label','이전 페이지');b.title='이전 페이지';
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>';
+  document.body.append(b);
+  let frame=0;const root=()=>document.scrollingElement||document.documentElement;
+  function shown(n){if(!n?.isConnected||!n.getClientRects().length||n.closest('[hidden],[inert]'))return false;const cs=getComputedStyle(n);return cs.visibility==='visible'&&cs.display!=='none'&&n.getBoundingClientRect().height>0;}
+  function active(){
+   const body=document.body;
+   if(body.classList.contains('r548-reservation-page'))return $('r462Dialog')?.hasAttribute('open')&&shown($('r462Close'))?$('r462Close'):null;
+   if(body.classList.contains('v51o-view-sequence')){
+    if($('r434Common')?.open&&shown($('r467TickerBack')))return $('r467TickerBack');
+    if(!$('r434Editor')?.hidden&&shown($('r434Back')))return $('r434Back');
+   }
+   if(body.classList.contains('v51o-view-edit')&&shown($('r432Back')))return $('r432Back');
+   return null;
+  }
+  function modal(){return !!document.querySelector('dialog[open]')||!!window.R551UI?.hasLayer?.()||document.documentElement.classList.contains('r551-scroll-lock');}
+  function viewport(){return window.visualViewport?.height||window.innerHeight;}
+  function eligible(n){return !!n&&!modal()&&root().scrollHeight>root().clientHeight+2&&root().scrollTop>0&&n.getBoundingClientRect().bottom<=0;}
+  function update(){frame=0;const n=active(),show=eligible(n);if(b.hidden===show)b.hidden=!show;if(!show)return;
+   if(b.disabled!==n.disabled)b.disabled=n.disabled;
+   const dock=$('v42Dock'),vh=viewport(),r=shown(dock)?dock.getBoundingClientRect():null;
+   const bottom=r&&r.top<vh&&r.bottom>0?Math.max(14,Math.ceil(vh-r.top)+10):14;
+   const value=bottom+'px';if(b.style.getPropertyValue('--r576-back-bottom')!==value)b.style.setProperty('--r576-back-bottom',value);
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(update);}
+  b.addEventListener('click',()=>{const n=active();if(!eligible(n)||n.disabled){queue();return;}n.click();queue();});
+  window.addEventListener('scroll',queue,{passive:true,capture:true});window.addEventListener('resize',queue,{passive:true});
+  window.visualViewport?.addEventListener('resize',queue,{passive:true});window.visualViewport?.addEventListener('scroll',queue,{passive:true});
+  // Coalesce UI changes; ignore our own style and visibility changes.
+  new MutationObserver(records=>{if(records.some(m=>m.target!==b&&!b.contains(m.target)))queue();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open','style','disabled','inert','data-r432-mode']});
+  new MutationObserver(queue).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  if(window.ResizeObserver){const ro=new ResizeObserver(queue);ro.observe(document.body);const dock=$('v42Dock');if(dock)ro.observe(dock);}
+  document.addEventListener('close',queue,true);document.addEventListener('toggle',queue,true);queue();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+</body></html>
