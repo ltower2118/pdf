@@ -40,7 +40,7 @@
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R551 공통 UI 인터랙션</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R552 공통 UI 인터랙션</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1594,9 +1594,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R551">DS-TEST · R551</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R552">DS-TEST · R552</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R551</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R552</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3092,7 +3092,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R551';
+ document.title='DS-TEST 관리자 | R552';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3109,7 +3109,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R551';
+document.title='DS-TEST 관리자 | R552';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -3672,6 +3672,16 @@ color.addEventListener('input',()=>{document.getElementById('v13Bg').value=color
  const status=document.getElementById('status');
  function switchView(name,scroll){
   if(!names[name])name='edit';
+  // R552: the live monitor is shared by schedule and priority views.
+  // Reset its presentation only on a committed view change, not on refresh.
+  if(!document.body.classList.contains('v51o-view-'+name)){
+   const monitor=document.getElementById('r441MonitorCard');
+   if(monitor?.open){
+    monitor.open=false;
+    monitor.querySelector(':scope > summary')?.setAttribute('aria-expanded','false');
+    const arrow=monitor.querySelector('.r441-expand');if(arrow)arrow.textContent='⌄';
+   }
+  }
   document.body.classList.remove(...Object.keys(names).map(k=>'v51o-view-'+k));
   document.body.classList.add('v51o-view-'+name);
   currentView=name;
