@@ -46,7 +46,7 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R576 스크롤 이전 버튼</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R577 요소 편집 정리</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1600,9 +1600,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R576">DS-TEST · R576</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R577">DS-TEST · R577</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R576</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R577</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3098,7 +3098,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R576';
+ document.title='DS-TEST 관리자 | R577';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3115,7 +3115,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R576';
+document.title='DS-TEST 관리자 | R577';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -12484,6 +12484,24 @@ const fields={clock:{date:[['showDate','날짜 표시'],['dateSize','크기 (px)
 function node(tag,t){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;}
 function button(t,fn){const b=node('button',t);b.type='button';b.onclick=fn;return b;}
 function nativeField(parent,id,label){const source=$(id);if(!source)return;const proxy=source.cloneNode(true);proxy.removeAttribute('id');proxy.removeAttribute('name');proxy.removeAttribute('class');proxy.removeAttribute('style');proxy.removeAttribute('oninput');proxy.removeAttribute('onchange');proxy.dataset.r440Proxy=id;const l=node('label');l.append(node('span',label),proxy);let swatchCode=null;if(proxy.type==='color'){const wrap=node('span');wrap.className='r524-color-control';swatchCode=node('span');swatchCode.className='r524-color-code';swatchCode.setAttribute('aria-hidden','true');l.append(wrap);wrap.append(proxy,swatchCode);}if(proxy.type==='checkbox'){l.className='r440-check';l.prepend(proxy);}else if(proxy.tagName==='TEXTAREA'||proxy.tagName==='SELECT')l.classList.add('r440-wide');parent.append(l);const sync=()=>{if(document.activeElement===proxy)return;if(proxy.type==='checkbox')proxy.checked=source.checked;else proxy.value=source.value;proxy.disabled=source.disabled;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();};sync();proxies.push(sync);for(const type of ['input','change'])proxy.addEventListener(type,()=>{if(proxy.type==='checkbox')source.checked=proxy.checked;else source.value=proxy.value;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();source.dispatchEvent(new Event(type,{bubbles:true}));if(id==='showDate'||id==='showTime'){try{v33SyncDisplayMode();preview()}catch(_){}}try{unsavedChanges=true}catch(_){}window.unsavedChanges=true;});}
+/* R577: typography uses the existing controls, with no new persisted fields. */
+function typography(page,key){
+ const message=page==='message'&&key==='text';
+ const target=page==='clock'&&(key==='date'||key==='time')?key:page==='weather'&&key!=='text'?(key==='weather'?'info':key):null;
+ if(!message&&!target)return false;
+ const source=message?$('r279Panel'):$('r396Layout'+page),sel=target?$('r396Select'+page):null;
+ const letter=$(message?'r279Letter':'r396Letter'+page),line=$(message?'r279Line':'r396Line'+page);
+ if(!source||!letter||!line||(!message&&!sel))return false;
+ const attr=message?'data-align':'data-r396-align', originals=[...source.querySelectorAll('button['+attr+']')];if(originals.length!==3)return false;
+ const selectTarget=()=>{if(sel&&sel.value!==target){sel.value=target;sel.dispatchEvent(new Event('change',{bubbles:true}));}};selectTarget();
+ const section=node('details');section.className='r577-typography';section.append(node('summary','글자 정렬 · 간격'));
+ const inner=node('div');inner.className='r577-type-body';inner.append(node('h4','글자 정렬'));
+ const row=node('div');row.className='r577-text-align';inner.append(row);
+ const buttons=originals.map((orig,i)=>{const b=button(['왼쪽','가운데','오른쪽'][i],()=>{selectTarget();orig.click();refresh();});row.append(b);return b;});
+ const nums=node('div');nums.className='r440-fields r577-type-numbers';nativeField(nums,letter.id,'글자 간격 (px)');nativeField(nums,line.id,'줄 간격');inner.append(nums);section.append(inner);host.append(section);
+ function refresh(){selectTarget();let disabled=false;if(message){try{disabled=!v13Get()}catch(_){disabled=true}}buttons.forEach((b,i)=>{b.disabled=disabled;b.setAttribute('aria-pressed',String(originals[i].getAttribute('aria-pressed')==='true'));});}
+ proxies.push(refresh);refresh();return true;
+}
 function moveNative(el){if(!el)return;const marker=document.createComment('R440 native editor location');el.before(marker);moved={el,marker};el.classList.add('r440-native-slot');host.append(el);}
 function restore(){if(!moved)return;moved.el.classList.remove('r440-native-slot');moved.marker.replaceWith(moved.el);moved=null;}
 function group(title,entries,flat=false){const d=node(flat?'div':'details'),s=node(flat?'h4':'summary',title),g=node('div');if(flat)d.className='r554-inline-group';g.className='r440-fields';d.append(s,g);entries.forEach(([id,label])=>nativeField(g,id,label));if(g.children.length)host.append(d);}
@@ -12496,7 +12514,8 @@ for(const b of bar.querySelectorAll('button')){const k=b.dataset.element;b.hidde
 const key=page+':'+selected;if(!force&&signature===key){syncMessage();proxies.forEach(fn=>fn());return;}signature=key;restore();host.replaceChildren(node('h3',names[selected]+' 편집'));proxies=[];msgList=null;
 if(selected==='text'&&page!=='message'){const ed=page==='clock'?$('r149TextGroup')?.querySelector('.r109-editor'):$('r232WeatherExtraTextFold')?.querySelector('.r109-editor')||$('v42WeatherPanel')?.querySelector('.r109-editor');moveNative(ed);window.r558Position?.(ed||host,page,selected);return;}
 if(selected==='text'&&page==='message')messageActions();const grid=node('div');grid.className='r440-fields';host.append(grid);const entries=fields[page]?.[selected]||[],coordGrid=node('div'),shadows=[];
-for(const [id,label] of entries){if(selected!=='text'&&/(?:X|Y)$/.test(id))nativeField(coordGrid,id,label);else if(selected!=='text'&&/Shadow$/.test(id))shadows.push([id,label]);else nativeField(grid,id,id==='v22Align'?'문자 정렬':label);}
+for(const [id,label] of entries){if(selected!=='text'&&/(?:X|Y)$/.test(id))nativeField(coordGrid,id,label);else if(selected!=='text'&&/Shadow$/.test(id))shadows.push([id,label]);else if(id!=='v22Align')nativeField(grid,id,label);}
+const hasTypography=typography(page,selected);if(!hasTypography&&entries.some(([id])=>id==='v22Align'))nativeField(grid,'v22Align','글자 정렬');
 window.r558Position?.(host,page,selected,coordGrid);if(coordGrid.children.length){coordGrid.className='r440-fields';host.append(coordGrid);}
 if(shadows.length){const g=node('div');g.className='r440-fields r561-shadow';shadows.forEach(([id,label])=>nativeField(g,id,label));if(g.children.length)host.append(g);}
 if(selected==='text'&&page==='message')syncMessage();nativeDetails(page,selected);
@@ -14470,4 +14489,32 @@ html body #r576FloatingBack:disabled{opacity:.45!important;cursor:default;}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+<style id="r577-editor-cleanup">
+html body #r577GuideTools[hidden]{display:none!important;}
+html body.r577-guide-ready.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #previewSection :is(#r396Layoutclock,#r396Layoutweather,#r350TextLayout){display:none!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #r577GuideTools:not([hidden]){display:block!important;margin:8px 0 4px!important;padding:0!important;border:0!important;border-bottom:1px solid #e5e9ed!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
+html body #r577GuideTools>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;padding:8px 0!important;list-style:none!important;font-size:15px!important;color:#254761!important;font-weight:750!important;cursor:pointer;}
+html body #r577GuideTools>summary::-webkit-details-marker{display:none!important;}
+html body #r577GuideTools .r577-chevron{width:20px;height:20px;flex:none;transition:transform .15s;}
+html body #r577GuideTools[open] .r577-chevron{transform:rotate(180deg);}
+html body #r577GuideTools>summary::after{content:none!important;display:none!important;}
+html body #r577GuideTools .r577-guide-list{display:grid;gap:8px;padding:4px 0 12px;}
+html body #r577GuideTools label{display:flex!important;align-items:center!important;gap:9px!important;min-height:44px!important;padding:6px 0!important;margin:0!important;color:#254761!important;font-size:14px!important;}
+html body #r577GuideTools label input{width:20px!important;height:20px!important;min-height:20px!important;flex:none!important;margin:0!important;accent-color:#315b88;}
+html body #r577GuideTools p{font-size:12px!important;margin:0!important;color:#64748b!important;}
+html body #r440Inspector .r577-type-body{padding:10px 0 6px!important;display:grid;gap:10px;}
+html body #r440Inspector .r577-text-align{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+html body #r440Inspector .r577-text-align button{min-width:0!important;min-height:44px!important;width:100%!important;padding:7px 3px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#254761!important;font-size:15px!important;border-radius:9px!important;}
+html body #r440Inspector .r577-text-align button[aria-pressed=true]{background:#d8e7f5!important;color:#193f68!important;}
+html body #r440Inspector .r577-text-align button:disabled{opacity:.45!important;}
+html body #r440Inspector .r577-type-body h4{font-size:14px!important;margin:0!important;color:#254761!important;}
+html body #r440Inspector .r577-typography{margin:12px 0 0!important;}
+</style><script id="r577-guide-tools">(function(){'use strict';
+const $=id=>document.getElementById(id);let panel,mirrors=[];
+function sync(){const preview=$('preview'),text=$('r279Guides'),screen=$('r394ScreenGuides');if(!preview||!text||!screen)return;
+ if(!panel||!panel.isConnected){panel=document.createElement('details');panel.id='r577GuideTools';panel.hidden=true;panel.innerHTML='<summary>미리보기 안내선<svg class="r577-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="r577-guide-list"><label><input type="checkbox" data-guide="r279Guides">텍스트 안내점선 · 조절점</label><label><input type="checkbox" data-guide="r394ScreenGuides">화면 가이드 안내선</label><p>편집 화면에만 표시되며 실제 LCD에는 출력하지 않습니다.</p></div>';preview.insertAdjacentElement('afterend',panel);mirrors=[...panel.querySelectorAll('[data-guide]')];for(const m of mirrors)m.addEventListener('change',()=>{const src=$(m.dataset.guide);if(src){src.checked=m.checked;src.dispatchEvent(new Event('change',{bubbles:true}));}});}
+ const on=document.body.classList.contains('v51o-view-edit')&&document.body.classList.contains('r440-editing-layout')&&document.body.dataset.r432Mode==='draft';panel.hidden=!on;document.body.classList.toggle('r577-guide-ready',on);for(const m of mirrors){const src=$(m.dataset.guide);if(src&&m.checked!==src.checked)m.checked=src.checked;}
+}
+function start(){sync();setInterval(sync,220);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();</script>
 </body></html>
