@@ -40,7 +40,7 @@
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R565 공통 하단 버튼 글자 크기 통일</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R566 예약 달력 및 시간 직접 입력</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1594,9 +1594,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R565">DS-TEST · R565</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R566">DS-TEST · R566</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R565</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R566</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3092,7 +3092,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R565';
+ document.title='DS-TEST 관리자 | R566';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3109,7 +3109,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R565';
+document.title='DS-TEST 관리자 | R566';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -14107,4 +14107,94 @@ html body #r456SendLoading#r456SendLoading #r504SendClose{
  font-size:var(--r565-bottom-font)!important;
 }
 html body #v42Dock#v42Dock .v52iBtnText{font-size:inherit!important;}
-</style></body></html>
+</style><style id="r566-calendar-style">
+/* R566: calendar and 24-hour entry, original schedule inputs stay authoritative. */
+html body input.r566-original{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;max-width:1px!important;max-height:1px!important;padding:0!important;margin:0!important;border:0!important;opacity:0!important;clip-path:inset(50%)!important;pointer-events:none!important;overflow:hidden!important;}
+html body :is(#v51uTabbed,body,div,dialog,label) button.r566-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:100%!important;min-width:0!important;min-height:46px!important;padding:9px 10px!important;margin:6px 0 0!important;background:#fff!important;color:#254761!important;border:1px solid #d5dce4!important;border-radius:11px!important;box-shadow:none!important;font-size:15px!important;font-weight:650!important;line-height:1.3!important;text-align:left!important;white-space:normal!important;}
+html body button.r566-trigger:disabled{opacity:.45!important;cursor:default!important;}
+.r566-trigger span{min-width:0;overflow-wrap:anywhere;}.r566-trigger svg{flex:none;width:19px;height:19px;}
+html body dialog#r566Picker{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;max-width:none!important;height:100%!important;height:100dvh!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#254761!important;box-shadow:none!important;overflow:hidden!important;}
+html body dialog#r566Picker:not([open]){display:none!important;}
+html body dialog#r566Picker[open]{display:flex!important;flex-direction:column!important;}
+#r566Picker::backdrop{background:#fff;}
+#r566Picker *{box-sizing:border-box;}
+#r566Picker [hidden]{display:none!important;}
+#r566Picker .r566-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #e5e9ef;flex:none;min-height:60px;}
+#r566Picker .r566-head strong{font-size:19px;line-height:1.3;}
+#r566Picker .r566-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 18px 20px;}
+#r566Picker .r566-inner{max-width:540px;margin:0 auto;display:grid;gap:16px;}
+#r566Picker button{font:inherit;font-size:15px;font-weight:650;min-height:40px;padding:7px 8px;background:transparent;color:#254761;border:0;border-radius:10px;box-shadow:none;cursor:pointer;touch-action:manipulation;}
+#r566Picker button:focus-visible{outline:2px solid #315b88;outline-offset:-2px;}
+#r566Picker .r566-x{font-size:30px;line-height:1;width:44px;flex:none;}
+#r566Picker .r566-month{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-bottom:8px;}
+#r566Picker .r566-month strong{font-size:18px;}
+#r566Picker .r566-month button{font-size:25px;line-height:1;}
+#r566Picker .r566-week,#r566Picker .r566-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;align-items:center;}
+#r566Picker .r566-week{font-size:13px;font-weight:700;margin-bottom:6px;color:#62778b;}
+#r566Picker .r566-week span:first-child,#r566Picker .r566-days button:nth-child(7n+1){color:#a84141;}
+#r566Picker .r566-week span:last-child,#r566Picker .r566-days button:nth-child(7n){color:#315b88;}
+#r566Picker .r566-days button{min-height:40px;padding:4px;}
+#r566Picker button[aria-pressed=true]{background:#d8e7f5!important;color:#193f68!important;}
+#r566Picker .r566-days button[aria-current=date]{outline:1px solid #9cb6d0;outline-offset:-3px;}
+#r566Picker .r566-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:9px;}
+#r566Picker .r566-time{border-top:1px solid #e6ebf0;padding-top:14px;}
+#r566Picker .r566-time.r566-time-only{border-top:0;padding-top:0;}
+#r566Picker .r566-time strong{font-size:16px;}
+#r566Picker .r566-timegrid{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);align-items:end;gap:6px;margin:9px 0;text-align:center;}
+#r566Picker .r566-timegrid label{display:block;margin:0;font-size:13px;color:#60778b;}
+#r566Picker .r566-number{display:grid;grid-template-columns:minmax(0,1fr) 42px;align-items:center;border:1px solid #d5dce4;border-radius:11px;margin-top:5px;overflow:hidden;}
+#r566Picker .r566-number input{width:100%;min-width:0;border:0!important;border-radius:0!important;background:white;color:#254761;font-size:24px;font-weight:700;text-align:center;min-height:54px;padding:6px;margin:0;}
+#r566Picker .r566-rail{display:grid;touch-action:none;user-select:none;}
+#r566Picker .r566-rail button{min-height:27px;height:27px;padding:0;border-radius:0;display:grid;place-items:center;touch-action:none;}
+#r566Picker .r566-rail svg{width:17px;height:17px;}
+#r566Picker .r566-colon{font-size:26px;line-height:55px;font-weight:750;}
+#r566Picker .r566-timequick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;}
+#r566Picker .r566-summary{border-top:1px solid #e6ebf0;padding-top:12px;text-align:center;display:grid;gap:5px;}
+#r566Picker .r566-summary span{font-size:13px;color:#62778b;}
+#r566Picker .r566-summary strong{font-size:20px;font-variant-numeric:tabular-nums;}
+#r566Picker .r566-error{color:#a13d3d;font-size:13px;min-height:0;margin:0;text-align:center;}
+#r566Picker .r566-footer{flex:none;border-top:1px solid #e3e8ef;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;}
+#r566Picker .r566-footer-inner{max-width:540px;margin:auto;display:grid;grid-template-columns:1fr 2fr;gap:8px;}
+#r566Picker .r566-footer button{min-height:50px;font-size:var(--r565-bottom-font,17px);}
+#r566Picker .r566-clear{color:#a13d3d;}
+#r566Picker .r566-apply{background:#192f78;color:white;}
+@media(max-width:360px){#r566Picker .r566-scroll{padding-left:12px;padding-right:12px;}#r566Picker .r566-days button{min-height:36px;}#r566Picker .r566-head strong{font-size:17px;}}
+</style><script id="r566-calendar">
+(function(){'use strict';
+ const selector='input:is([type="date"],[type="time"],[type="datetime-local"])';
+ const entries=new Map();let dialog,ui,session=null;
+ const pad=n=>String(n).padStart(2,'0');
+ const dateKey=d=>String(d.getFullYear()).padStart(4,'0')+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const localDate=(y,m,d)=>{const x=new Date(0);x.setHours(12,0,0,0);x.setFullYear(y,m,d);return x;};
+ const parseDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);if(!m)return null;const d=localDate(+m[1],+m[2]-1,+m[3]);return dateKey(d)===s?d:null;};
+ const icon=(path)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+ const calendarIcon=icon('M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16');
+ const clockIcon=icon('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l3 2');
+ function caption(el){const l=el.closest('label');if(!l)return el.getAttribute('aria-label')||'날짜 및 시간';return [...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).filter(Boolean).join(' ')||'날짜 및 시간';}
+ function sync(){for(const [el,b] of entries){if(!el.isConnected){b.remove();entries.delete(el);continue;}const text=el.value?el.value.replace('T',' ').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$1.$2.$3'):(el.type==='time'?'시간 선택':'날짜 선택');if(b.firstElementChild.textContent!==text)b.firstElementChild.textContent=text;const disabled=el.matches(':disabled')||el.readOnly;if(b.disabled!==disabled)b.disabled=disabled;const invalid=el.getAttribute('aria-invalid');if(invalid)b.setAttribute('aria-invalid',invalid);else b.removeAttribute('aria-invalid');}}
+ function decorate(el){if(entries.has(el)||el.closest('#r566Picker'))return;const b=document.createElement('button');b.type='button';b.className='r566-trigger';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','r566Picker');b.setAttribute('aria-label',caption(el)+' 선택');b.innerHTML='<span></span>'+(el.type==='time'?clockIcon:calendarIcon);el.classList.add('r566-original');el.tabIndex=-1;el.after(b);entries.set(el,b);b.addEventListener('click',e=>{e.preventDefault();if(!b.disabled)open(el,b);});el.addEventListener('click',e=>{e.preventDefault();if(!b.disabled)open(el,b);});sync();}
+ function scan(root){if(root.matches?.(selector))decorate(root);root.querySelectorAll?.(selector).forEach(decorate);}
+ function build(){if(dialog)return;dialog=document.createElement('dialog');dialog.id='r566Picker';dialog.setAttribute('aria-labelledby','r566Title');dialog.innerHTML=`<header class="r566-head"><button type="button" class="r566-x" data-r551-dismiss="1" aria-label="창 닫기">×</button><strong id="r566Title"></strong></header><div class="r566-scroll"><div class="r566-inner"><section class="r566-date" style="margin:0;padding:0;border:0;background:transparent"><div class="r566-month"><button type="button" data-month="-1" aria-label="이전 달">‹</button><strong id="r566Month" aria-live="polite"></strong><button type="button" data-month="1" aria-label="다음 달">›</button></div><div class="r566-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div><div class="r566-days"></div><div class="r566-quick"><button type="button" data-day="0">오늘</button><button type="button" data-day="1">내일</button><button type="button" data-day="7">일주일 후</button></div></section><div class="r566-time"><strong>시간 설정 (24시간제)</strong><div class="r566-timegrid">${number('hour','시')}<span class="r566-colon">:</span>${number('minute','분')}</div><div class="r566-timequick">${[9,12,18,21].map(h=>`<button type="button" data-hour="${h}">${pad(h)}:00</button>`).join('')}</div></div><div class="r566-summary"><span>선택된 날짜·시간</span><strong aria-live="polite"></strong></div><p class="r566-error" role="alert"></p></div></div><footer class="r566-footer"><div class="r566-footer-inner"><button type="button" class="r566-clear">삭제</button><button type="button" class="r566-apply">선택 완료</button></div></footer>`;
+ document.body.append(dialog);const q=s=>dialog.querySelector(s);ui={title:q('#r566Title'),month:q('#r566Month'),date:q('.r566-date'),days:q('.r566-days'),time:q('.r566-time'),hour:q('#r566-hour'),minute:q('#r566-minute'),summary:q('.r566-summary strong'),summaryLabel:q('.r566-summary span'),error:q('.r566-error'),clear:q('.r566-clear'),apply:q('.r566-apply')};
+ q('.r566-x').addEventListener('click',cancel);dialog.addEventListener('cancel',e=>{e.preventDefault();cancel();});dialog.addEventListener('close',()=>{if(!dialog.open)session=null;});
+ dialog.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!session)return;if(b.dataset.month){const d=localDate(session.year,session.month+Number(b.dataset.month),1);if(d.getFullYear()<1||d.getFullYear()>9999)return;session.year=d.getFullYear();session.month=d.getMonth();render();}else if(b.dataset.date){selectDate(b.dataset.date);}else if(b.dataset.day!==undefined){const d=new Date();d.setDate(d.getDate()+Number(b.dataset.day));selectDate(dateKey(d));}else if(b.dataset.hour!==undefined){ui.hour.value=pad(b.dataset.hour);ui.minute.value='00';renderTime();}});
+ for(const input of [ui.hour,ui.minute]){input.addEventListener('input',()=>{input.value=input.value.replace(/[^0-9]/g,'').slice(0,2);renderTime();});input.addEventListener('blur',()=>{if(validPart(input))input.value=pad(+input.value);renderTime();});input.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();adjust(input,e.key==='ArrowUp'?1:-1);}if(e.key==='Enter'){e.preventDefault();commit(false);}});}
+ dialog.querySelectorAll('.r566-rail').forEach(rail=>{const input=q('#r566-'+rail.dataset.part);let drag=null,suppress=false;rail.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,y:e.clientY,last:0,moved:false};suppress=false;try{rail.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();});rail.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const n=Math.trunc((drag.y-e.clientY)/9);if(n!==drag.last){adjust(input,n-drag.last);drag.last=n;drag.moved=true;}});rail.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;suppress=true;if(!d.moved){const rect=rail.getBoundingClientRect();adjust(input,e.clientY<rect.top+rect.height/2?1:-1);}try{rail.releasePointerCapture(e.pointerId);}catch(_){}e.preventDefault();});rail.addEventListener('pointercancel',()=>{drag=null;suppress=true;});rail.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(e.detail===0||!suppress)adjust(input,Number(b.dataset.step));suppress=false;});});
+ // Draft edits must not reach existing schedule input/change listeners.
+ for(const name of ['input','change'])dialog.addEventListener(name,e=>e.stopPropagation());
+ ui.clear.addEventListener('click',()=>commit(true));ui.apply.addEventListener('click',()=>commit(false));
+ }
+ function number(part,label){return `<div><label for="r566-${part}">${label}</label><div class="r566-number"><input id="r566-${part}" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="${label}"><div class="r566-rail" data-part="${part}"><button type="button" data-step="1" aria-label="${label} 증가">${icon('m6 15 6-6 6 6')}</button><button type="button" data-step="-1" aria-label="${label} 감소">${icon('m6 9 6 6 6-6')}</button></div></div></div>`;}
+ function open(el,b){if(session||el.matches(':disabled')||el.readOnly)return;build();const now=new Date();const mode=el.type;const date=mode==='time'?dateKey(now):(el.value.split('T')[0]||dateKey(now));const d=parseDate(date)||now;const time=(mode==='time'?el.value:el.value.split('T')[1])||pad(now.getHours())+':'+pad(now.getMinutes());session={el,b,mode,date:dateKey(d),year:d.getFullYear(),month:d.getMonth()};ui.title.textContent=caption(el)+' 설정';ui.date.hidden=mode==='time';ui.time.hidden=mode==='date';ui.time.classList.toggle('r566-time-only',mode==='time');ui.hour.value=time.split(':')[0]||'00';ui.minute.value=time.split(':')[1]||'00';ui.summaryLabel.textContent=mode==='date'?'선택된 날짜':mode==='time'?'선택된 시간':'선택된 예약 날짜·시간';ui.clear.disabled=el.required;ui.error.textContent='';render();dialog.showModal();window.R551UI?.opened(dialog,b,{close:cancel,dirty:false});dialog.querySelector('.r566-scroll').scrollTop=0;}
+ function cancel(){if(!dialog?.open)return;const b=session?.b;session=null;dialog.close();window.R551UI?.sync();if(b?.isConnected)b.focus({preventScroll:true});}
+ function selectDate(date){const d=parseDate(date);if(!d)return;session.date=date;session.year=d.getFullYear();session.month=d.getMonth();render();}
+ function validPart(el){return /^\d{1,2}$/.test(el.value)&&Number(el.value)<=(el===ui.hour?23:59);}
+ function adjust(el,delta){const max=el===ui.hour?24:60;el.value=pad(((Number(el.value)||0)+delta%max+max)%max);renderTime();}
+ function render(){if(!session)return;if(session.mode!=='time'){const {year,month}=session,first=localDate(year,month,1).getDay(),count=localDate(year,month+1,0).getDate(),today=dateKey(new Date());ui.month.textContent=year+'년 '+(month+1)+'월';const frag=document.createDocumentFragment();for(let i=0;i<first;i++)frag.append(document.createElement('span'));for(let day=1;day<=count;day++){const key=dateKey(localDate(year,month,day));const b=document.createElement('button');b.type='button';b.dataset.date=key;b.textContent=day;b.setAttribute('aria-label',key);b.setAttribute('aria-pressed',String(key===session.date));if(key===today)b.setAttribute('aria-current','date');frag.append(b);}ui.days.replaceChildren(frag);dialog.querySelectorAll('[data-day]').forEach(b=>{const d=new Date();d.setDate(d.getDate()+Number(b.dataset.day));b.setAttribute('aria-pressed',String(dateKey(d)===session.date));});}renderTime();}
+ function draft(){if(!session)return null;const date=session.date;if(session.mode==='date')return date;if(!validPart(ui.hour)||!validPart(ui.minute))return null;const time=pad(+ui.hour.value)+':'+pad(+ui.minute.value);return session.mode==='time'?time:date+'T'+time;}
+ function renderTime(){if(!session)return;const v=draft();ui.summary.textContent=v?v.replace('T',' ').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$1.$2.$3'):'시간을 확인하세요';ui.apply.disabled=v===null;ui.error.textContent='';dialog.querySelectorAll('[data-hour]').forEach(b=>b.setAttribute('aria-pressed',String(validPart(ui.hour)&&validPart(ui.minute)&&+ui.hour.value===+b.dataset.hour&&+ui.minute.value===0)));}
+ function commit(clear){if(!session)return;const {el}=session;if(!el.isConnected||el.matches(':disabled')||el.readOnly){cancel();return;}const value=clear?'':draft();if(value===null)return;const check=el.cloneNode(false);check.value=value;if(check.value!==value||!check.checkValidity()){ui.error.textContent='허용된 날짜·시간 범위를 확인하세요.';return;}const changed=el.value!==value;cancel();if(changed){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}sync();}
+ function start(){scan(document);new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)if(n.nodeType===1)scan(n);}).observe(document.body,{childList:true,subtree:true});document.addEventListener('input',sync);document.addEventListener('change',sync);setInterval(sync,200);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script></body></html>
