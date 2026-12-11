@@ -46,7 +46,7 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R582</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R583</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1600,9 +1600,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R582">DS-TEST · R582</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R583">DS-TEST · R583</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R582</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R583</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3098,7 +3098,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R582';
+ document.title='DS-TEST 관리자 | R583';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3115,7 +3115,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R582';
+document.title='DS-TEST 관리자 | R583';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -4941,8 +4941,8 @@ function init(){
   '<label>글자색<input type="color" data-field="color"></label>'+
   '<label>가로 위치 X (%)<input type="number" min="0" max="100" data-field="x"></label>'+
   '<label>세로 위치 Y (%)<input type="number" min="0" max="100" data-field="y"></label></div>'+
-  '<label><input type="checkbox" data-field="bold"> 굵게 표시</label>'+
-  (true?'<label>글꼴 <select data-field="font"><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Arial">Arial</option><option value="Nanum Gothic">나눔고딕</option><option value="Noto Serif KR">노토 명조</option><option value="Nanum Myeongjo">나눔명조</option><option value="Jua">주아체</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></label><label><input type="checkbox" data-field="underline"> 밑줄</label>':'')+ '<label><input type="checkbox" data-field="shadow"> 텍스트 그림자 표시</label>'+ 
+  '<div class="r583-format-row"><label><input type="checkbox" data-field="bold"> 굵게 표시</label><label><input type="checkbox" data-field="underline"> 밑줄</label></div>'+
+  (true?'<label>글꼴 <select data-field="font"><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Arial">Arial</option><option value="Nanum Gothic">나눔고딕</option><option value="Noto Serif KR">노토 명조</option><option value="Nanum Myeongjo">나눔명조</option><option value="Jua">주아체</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></label>':'')+ '<label><input type="checkbox" data-field="shadow"> 텍스트 그림자 표시</label>'+ 
   '<p>미리보기에서 문구를 끌어 이동하세요. 날짜·시간 텍스트는 두 번 터치하면 직접 편집할 수 있습니다.</p>';
   panel.insertBefore(box,panel.firstChild);ui[type]=box;
   const tools=document.createElement('div');tools.className='r440-text-actions';tools.innerHTML='<div class="r440-text-buttons"><button type="button" data-r440-add>＋ 텍스트 추가</button><button type="button" data-r440-copy>복제</button><button type="button" data-r440-delete>삭제</button></div><label>편집할 텍스트<select data-r440-list aria-label="편집할 텍스트"></select></label>';box.prepend(tools);
@@ -12503,7 +12503,7 @@ body.r440-editing-layout #r440Inspector .r440-native-slot{display:block!importan
 const $=id=>document.getElementById(id),tab=()=>document.querySelector('#v42Tabs [aria-selected=true]')?.dataset.v42tab||'clock';
 const editing=()=>document.body.classList.contains('v51o-view-edit')&&document.body.dataset.r432Mode==='draft';
 const names={date:'날짜',time:'시간',weather:'날씨',text:'텍스트'};let selected='date',prevPage='',enabled=false,host,bar,signature='',msgList=null,proxies=[],moved=null,sectionTab='style',clockMoved=[],clockDesignOpen=false;
-const fields={clock:{date:[['showDate','날짜 표시'],['dateSize','크기 (px)'],['dateColor','색상'],['dateFont','글꼴'],['dateBold','굵게'],['v32DateFormat','표시 형식'],['dateShadow','그림자']],time:[['showTime','시간 표시'],['timeSize','크기 (px)'],['timeColor','색상'],['timeFont','글꼴'],['timeBold','굵게'],['v32TimeFormat','표시 형식'],['clockR388LeadingZero','시 앞자리 0'],['clockR388Period','오전·오후 표기'],['timeShadow','그림자']],weather:[['weatherOnClock','날씨 표시'],['weatherClockSize','크기 (px)'],['weatherClockColor','색상'],['weatherClockFont','글꼴'],['weatherClockBold','굵게'],['weatherClockShowLocation','지역명 표시'],['weatherClockLayout','배치'],['weatherClockX','가로 위치 (%)'],['weatherClockY','세로 위치 (%)'],['clockWeatherShadow','그림자']]},message:{date:[['messageShowDate','날짜 표시'],['messageDateSize','크기 (px)'],['messageDateColor','색상'],['messageDateFont','글꼴'],['messageDateBold','굵게'],['messageDateFormat','표시 형식'],['messageDateX','가로 위치 (%)'],['messageDateY','세로 위치 (%)'],['messageDateShadow','그림자']],time:[['messageShowTime','시간 표시'],['messageTimeSize','크기 (px)'],['messageTimeColor','색상'],['messageTimeFont','글꼴'],['messageTimeBold','굵게'],['messageTimeFormat','표시 형식'],['messageTimeX','가로 위치 (%)'],['messageTimeY','세로 위치 (%)'],['messageTimeShadow','그림자']],text:[['v13TextInput','내용'],['v13Size','크기 (px)'],['v13Color','색상'],['v13Font','글꼴'],['v13Bold','굵게'],['v13Under','밑줄'],['v13Width','너비 (px)'],['v22Align','정렬'],['v13Wrap','자동 줄바꿈']]},weather:{date:[['weatherShowDate','날짜 표시'],['weatherDateSize','크기 (px)'],['weatherDateColor','색상'],['weatherDateFont','글꼴'],['weatherDateBold','굵게'],['weatherDateFormat','표시 형식'],['weatherDateX','가로 위치 (%)'],['weatherDateY','세로 위치 (%)'],['weatherDateShadow','그림자']],time:[['weatherShowTime','시간 표시'],['weatherTimeSize','크기 (px)'],['weatherTimeColor','색상'],['weatherTimeFont','글꼴'],['weatherTimeBold','굵게'],['weatherTimeFormat','표시 형식'],['weatherTimeX','가로 위치 (%)'],['weatherTimeY','세로 위치 (%)'],['weatherTimeShadow','그림자']],weather:[['weatherPageSize','크기 (px)'],['weatherPageColor','색상'],['weatherPageFont','글꼴'],['weatherPageBold','굵게'],['weatherShowLocation','지역명 표시'],['weatherShadow','그림자']]}};
+const fields={clock:{date:[['showDate','날짜 표시'],['dateSize','크기 (px)'],['dateColor','색상'],['dateFont','글꼴'],['dateBold','굵게'],['v32DateFormat','표시 형식'],['dateShadow','그림자']],time:[['showTime','시간 표시'],['timeSize','크기 (px)'],['timeColor','색상'],['timeFont','글꼴'],['v32TimeFormat','표시 형식'],['timeBold','굵게'],['clockR388LeadingZero','시 앞자리 0'],['clockR388Period','오전·오후 표기'],['timeShadow','그림자']],weather:[['weatherOnClock','날씨 표시'],['weatherClockSize','크기 (px)'],['weatherClockColor','색상'],['weatherClockFont','글꼴'],['weatherClockBold','굵게'],['weatherClockShowLocation','지역명 표시'],['weatherClockLayout','배치'],['weatherClockX','가로 위치 (%)'],['weatherClockY','세로 위치 (%)'],['clockWeatherShadow','그림자']]},message:{date:[['messageShowDate','날짜 표시'],['messageDateSize','크기 (px)'],['messageDateColor','색상'],['messageDateFont','글꼴'],['messageDateBold','굵게'],['messageDateFormat','표시 형식'],['messageDateX','가로 위치 (%)'],['messageDateY','세로 위치 (%)'],['messageDateShadow','그림자']],time:[['messageShowTime','시간 표시'],['messageTimeSize','크기 (px)'],['messageTimeColor','색상'],['messageTimeFont','글꼴'],['messageTimeBold','굵게'],['messageTimeFormat','표시 형식'],['messageTimeX','가로 위치 (%)'],['messageTimeY','세로 위치 (%)'],['messageTimeShadow','그림자']],text:[['v13TextInput','내용'],['v13Size','크기 (px)'],['v13Color','색상'],['v13Font','글꼴'],['v13Bold','굵게'],['v13Under','밑줄'],['v13Width','너비 (px)'],['v22Align','정렬'],['v13Wrap','자동 줄바꿈']]},weather:{date:[['weatherShowDate','날짜 표시'],['weatherDateSize','크기 (px)'],['weatherDateColor','색상'],['weatherDateFont','글꼴'],['weatherDateBold','굵게'],['weatherDateFormat','표시 형식'],['weatherDateX','가로 위치 (%)'],['weatherDateY','세로 위치 (%)'],['weatherDateShadow','그림자']],time:[['weatherShowTime','시간 표시'],['weatherTimeSize','크기 (px)'],['weatherTimeColor','색상'],['weatherTimeFont','글꼴'],['weatherTimeBold','굵게'],['weatherTimeFormat','표시 형식'],['weatherTimeX','가로 위치 (%)'],['weatherTimeY','세로 위치 (%)'],['weatherTimeShadow','그림자']],weather:[['weatherPageSize','크기 (px)'],['weatherPageColor','색상'],['weatherPageFont','글꼴'],['weatherPageBold','굵게'],['weatherShowLocation','지역명 표시'],['weatherShadow','그림자']]}};
 function node(tag,t){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;}
 function button(t,fn){const b=node('button',t);b.type='button';b.onclick=fn;return b;}
 function nativeField(parent,id,label){const source=$(id);if(!source)return;const proxy=source.cloneNode(true);proxy.removeAttribute('id');proxy.removeAttribute('name');proxy.removeAttribute('class');proxy.removeAttribute('style');proxy.removeAttribute('oninput');proxy.removeAttribute('onchange');proxy.dataset.r440Proxy=id;const l=node('label');l.append(node('span',label),proxy);let swatchCode=null;if(proxy.type==='color'){const wrap=node('span');wrap.className='r524-color-control';swatchCode=node('span');swatchCode.className='r524-color-code';swatchCode.setAttribute('aria-hidden','true');l.append(wrap);wrap.append(proxy,swatchCode);}if(proxy.type==='checkbox'){l.className='r440-check';l.prepend(proxy);}else if(proxy.tagName==='TEXTAREA'||proxy.tagName==='SELECT')l.classList.add('r440-wide');parent.append(l);const sync=()=>{if(document.activeElement===proxy)return;if(proxy.type==='checkbox')proxy.checked=source.checked;else proxy.value=source.value;proxy.disabled=source.disabled;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();};sync();proxies.push(sync);for(const type of ['input','change'])proxy.addEventListener(type,()=>{if(proxy.type==='checkbox')source.checked=proxy.checked;else source.value=proxy.value;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();source.dispatchEvent(new Event(type,{bubbles:true}));if(id==='showDate'||id==='showTime'){try{v33SyncDisplayMode();preview()}catch(_){}}try{unsavedChanges=true}catch(_){}window.unsavedChanges=true;});}
@@ -12533,7 +12533,7 @@ function applySection(k){sectionTab=k;host.dataset.r578Tab=k;document.body.datas
  const empty=host.querySelector('.r578-empty');if(empty)empty.hidden=!!host.querySelector('[data-r578-group="'+k+'"]');
 }
 function addTabs(){const nav=node('div');nav.className='r578-tabs';nav.setAttribute('role','group');nav.setAttribute('aria-label','요소 편집 설정');for(const [k,label] of [['style','스타일'],['position','위치·정렬'],['effect','효과']]){const b=button(label,()=>applySection(k));b.dataset.r578Choice=k;nav.append(b);}host.append(nav);}
-function markNative(ed){if(!ed)return;for(const n of ed.children){if(n.matches('.r558-position'))tag(n,'position');else if(n.matches('label:has([data-field="shadow"])'))tag(n,'effect');else if(n.matches('label,.r109-grid'))tag(n,'style');} }
+function markNative(ed){if(!ed)return;for(const n of ed.children){if(n.matches('.r558-position'))tag(n,'position');else if(n.matches('label:has([data-field="shadow"])'))tag(n,'effect');else if(n.matches('label,.r109-grid,.r583-format-row'))tag(n,'style');} }
 function finishTabs(){const empty=node('p','이 요소에는 별도 설정이 없습니다.');empty.className='r578-empty';empty.hidden=true;host.append(empty);applySection(sectionTab);}
 function moveNative(el){if(!el)return;const marker=document.createComment('R440 native editor location');el.before(marker);moved={el,marker};el.classList.add('r440-native-slot');host.append(el);}
 function restoreClockDesign(){const wrap=$('r579ClockDesign');if(wrap)clockDesignOpen=wrap.open;for(const {el,marker} of clockMoved){marker.replaceWith(el);}clockMoved=[];}
@@ -12556,7 +12556,7 @@ const hasTypography=typography(page,selected);if(!hasTypography&&entries.some(([
 window.r558Position?.(host,page,selected,coordGrid);tag(host.querySelector('.r558-position'),'position');if(coordGrid.children.length){coordGrid.className='r440-fields';host.append(tag(coordGrid,'position'));}
 if(shadows.length){const g=node('div');g.className='r440-fields r561-shadow';shadows.forEach(([id,label])=>nativeField(g,id,label));if(g.children.length)host.append(tag(g,'effect'));}
 if(selected==='text'&&page==='message'){if($('messageShadow')){const g=node('div');g.className='r440-fields';nativeField(g,'messageShadow','문자 화면 전체 그림자');host.append(tag(g,'effect'));}syncMessage();}nativeDetails(page,selected);
-if(page==='clock'&&selected==='weather'){const d=node('details'),s=node('summary','표시할 날씨 정보');d.append(s);const originals=$('v52nClockWeather')?.querySelectorAll('input[type=checkbox]:not([id])')||[];const grid=node('div');grid.className='r440-fields';for(const orig of originals){const l=node('label');l.className='r440-check';const c=node('input');c.type='checkbox';c.checked=orig.checked;l.append(c,node('span',orig.closest('label')?.textContent.trim()||'날씨 정보'));c.onchange=()=>{orig.checked=c.checked;orig.dispatchEvent(new Event('input',{bubbles:true}));orig.dispatchEvent(new Event('change',{bubbles:true}));};proxies.push(()=>{if(document.activeElement!==c)c.checked=orig.checked});grid.append(l);}if(grid.children.length){d.append(grid);host.append(tag(d,'style'));}}
+if(page==='clock'&&selected==='weather'){const d=node('details'),s=node('summary','표시할 날씨 정보');d.append(s);const originals=$('v52nClockWeather')?.querySelectorAll('input[type=checkbox]:not([id])')||[];const grid=node('div');grid.className='r440-fields r583-weather-checks';for(const orig of originals){const l=node('label');l.className='r440-check';const c=node('input');c.type='checkbox';c.checked=orig.checked;l.append(c,node('span',orig.closest('label')?.textContent.trim()||'날씨 정보'));c.onchange=()=>{orig.checked=c.checked;orig.dispatchEvent(new Event('input',{bubbles:true}));orig.dispatchEvent(new Event('change',{bubbles:true}));};proxies.push(()=>{if(document.activeElement!==c)c.checked=orig.checked});grid.append(l);}if(grid.children.length){d.append(grid);host.append(tag(d,'style'));}}
 finishTabs();
 }
 function choose(k){if(!editing()||!names[k]||(tab()==='message'&&k==='weather'))return;if(tab()==='message'&&k!=='text'&&typeof v13Selected!=='undefined'&&v13Selected!=null)window.r409ClearTextSelection?.();selected=k;render();}
@@ -14692,4 +14692,44 @@ html body.r580-docked.r580-keyboard #r580SizeToggle{display:none!important;}
  new MutationObserver(()=>{if(g&&(!enabled()||g.page!==page()))clear();}).observe(document.body,{attributes:true,attributeFilter:['class','data-r432-mode','data-r440-page']});
 })();
 </script>
+<style id="r583-compact-detail-style">
+/* R583: compact related short controls; preserve font/readability and original inputs. */
+html body #v51uTabbed #r440Inspector .r109-editor>.r583-format-row,
+html body .r109-editor>.r583-format-row {
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px 12px!important;
+ align-items:center!important;margin:4px 0!important;min-width:0!important;
+}
+html body #v51uTabbed #r440Inspector .r109-editor>.r583-format-row>label,
+html body .r109-editor>.r583-format-row>label {
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ gap:8px!important;margin:0!important;padding:4px 0!important;min-height:44px!important;min-width:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important;
+}
+html body .r109-editor>.r583-format-row>label>input[type=checkbox]{flex:0 0 auto!important;margin:0!important;}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r440-fields>label:has(>[data-r440-proxy=timeBold]),
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r440-fields>label:has(>[data-r440-proxy=clockR388LeadingZero]),
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r583-weather-checks>label.r440-check {
+ grid-column:auto!important;min-width:0!important;min-height:44px!important;
+}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r583-weather-checks,
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #v42WeatherPanel #weatherFields {
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 10px!important;min-width:0!important;
+}
+html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #v42WeatherPanel #weatherFields>label {
+ grid-column:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:8px!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:4px 0!important;
+}
+html body #v51uTabbed #r440Inspector .r583-weather-checks>label>input[type=checkbox],
+html body #v51uTabbed #v42WeatherPanel #weatherFields>label>input[type=checkbox]{flex:0 0 auto!important;}
+/* R578 tab visibility must win over the compact display declaration. */
+html body #v51uTabbed #r31Quick #r440Inspector[data-r578-tab]:not([data-r578-tab=style]) .r109-editor>.r583-format-row[data-r578-group=style]{display:none!important;}
+@media(max-width:290px){
+ html body #v51uTabbed #r440Inspector .r109-editor>.r583-format-row,
+ html body .r109-editor>.r583-format-row,
+ html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r583-weather-checks,
+ html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #v42WeatherPanel #weatherFields{grid-template-columns:minmax(0,1fr)!important;}
+ html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r440-fields>label:has(>[data-r440-proxy=timeBold]),
+ html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed #r440Inspector .r440-fields>label:has(>[data-r440-proxy=clockR388LeadingZero]){grid-column:1/-1!important;}
+}
+</style>
 </body></html>
