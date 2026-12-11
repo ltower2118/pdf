@@ -46,7 +46,7 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R578-2 스위치 설정</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R580 스위치 설정</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1600,9 +1600,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R578-2">DS-TEST · R578-2</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R580">DS-TEST · R580</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R578-2</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R580</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true">⚙</span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3098,7 +3098,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R578-2';
+ document.title='DS-TEST 관리자 | R580';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3115,7 +3115,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R578-2';
+document.title='DS-TEST 관리자 | R580';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -5514,7 +5514,7 @@ function visibility(){
  const visible=shown&&r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
  if(visible)r334PreviewSeen=true;
  // The miniature only appears AFTER the real preview has been seen and scrolled above the viewport.
- const show=matchMedia('(max-width:700px)').matches&&edit&&r334PreviewSeen&&shown&&r.bottom<=0&&!dismiss;
+ const show=!document.body.classList.contains('r580-docked')&&matchMedia('(max-width:700px)').matches&&edit&&r334PreviewSeen&&shown&&r.bottom<=0&&!dismiss;
  shell.classList.toggle('r207-visible',show);
  if(show){position();sync();}
 }
@@ -14580,4 +14580,56 @@ html body label:not([hidden]):not([style*="display: none"]):not([style*="display
 html body #v51uTabbed #r440Inspector #r579ClockDesign #r370ClockPanel label.r380-mode-check.r580-analog-head,html body #r370ClockPanel label.r380-mode-check.r580-analog-head {background:transparent!important;border:0!important;border-radius:0!important;margin:0 0 7px!important;padding:0!important;min-height:44px!important;font-size:18px!important;font-weight:800!important;color:#153e65!important;}
 @media(prefers-reduced-motion:reduce){html body label:not([hidden]):not([style*="display: none"]):not([style*="display:none"]):not(#r440Inspector[data-r578-tab=style] [data-r578-group]:not([data-r578-group=style])):not(#r440Inspector[data-r578-tab=position] [data-r578-group]:not([data-r578-group=position])):not(#r440Inspector[data-r578-tab=effect] [data-r578-group]:not([data-r578-group=effect])):not(#r580Unused1):not(#r580Unused2):not(#r580Unused3):not(#r580Unused4):has(>input[type=checkbox]:is(#messageEnabled,#showTime,#showDate,#v13Wrap,#v13Enabled,#ampmClockEnabled,#ampmClockShowSeconds,#ampmClockShowWeekday,#ampmClockShowDay,#weatherClockShowLocation,#weatherShowLocation,#weatherAnimationEnabled,#clockPageEnabled,#v33MessagePage,#weatherPageEnabled,#weatherOnClock,#v47CustomMode,#timeShadow,#dateShadow,#clockWeatherShadow,#weatherShadow,#messageShadow,#remember,#messageShowTime,#messageTimeShadow,#messageShowDate,#messageDateShadow,#weatherShowTime,#weatherShowDate,#weatherTimeShadow,#weatherDateShadow,#r8Enabled,#r371Enabled,#r380AnalogEnabled,#clockSecondHand,#r279Guides,#r394ScreenGuides,#r434_enabled,#r434_allDay,#r468Startup,#clockR388Enabled,#clockR388LeadingZero,#clockR389DateEnabled,#messageR388Enabled,#messageR388LeadingZero,#messageR389DateEnabled,#weatherR388Enabled,#weatherR388LeadingZero,#weatherR389DateEnabled,[data-r440-proxy="messageEnabled"],[data-r440-proxy="showTime"],[data-r440-proxy="showDate"],[data-r440-proxy="v13Wrap"],[data-r440-proxy="v13Enabled"],[data-r440-proxy="ampmClockEnabled"],[data-r440-proxy="ampmClockShowSeconds"],[data-r440-proxy="ampmClockShowWeekday"],[data-r440-proxy="ampmClockShowDay"],[data-r440-proxy="weatherClockShowLocation"],[data-r440-proxy="weatherShowLocation"],[data-r440-proxy="weatherAnimationEnabled"],[data-r440-proxy="clockPageEnabled"],[data-r440-proxy="v33MessagePage"],[data-r440-proxy="weatherPageEnabled"],[data-r440-proxy="weatherOnClock"],[data-r440-proxy="v47CustomMode"],[data-r440-proxy="timeShadow"],[data-r440-proxy="dateShadow"],[data-r440-proxy="clockWeatherShadow"],[data-r440-proxy="weatherShadow"],[data-r440-proxy="messageShadow"],[data-r440-proxy="remember"],[data-r440-proxy="messageShowTime"],[data-r440-proxy="messageTimeShadow"],[data-r440-proxy="messageShowDate"],[data-r440-proxy="messageDateShadow"],[data-r440-proxy="weatherShowTime"],[data-r440-proxy="weatherShowDate"],[data-r440-proxy="weatherTimeShadow"],[data-r440-proxy="weatherDateShadow"],[data-r440-proxy="r8Enabled"],[data-r440-proxy="r371Enabled"],[data-r440-proxy="r380AnalogEnabled"],[data-r440-proxy="clockSecondHand"],[data-r440-proxy="r279Guides"],[data-r440-proxy="r394ScreenGuides"],[data-r440-proxy="r434_enabled"],[data-r440-proxy="r434_allDay"],[data-r440-proxy="r468Startup"],[data-r440-proxy="clockR388Enabled"],[data-r440-proxy="clockR388LeadingZero"],[data-r440-proxy="clockR389DateEnabled"],[data-r440-proxy="messageR388Enabled"],[data-r440-proxy="messageR388LeadingZero"],[data-r440-proxy="messageR389DateEnabled"],[data-r440-proxy="weatherR388Enabled"],[data-r440-proxy="weatherR388LeadingZero"],[data-r440-proxy="weatherR389DateEnabled"],[data-field="enabled"],[data-field="shadow"],[data-guide],[data-r396-mirror]))>input[type=checkbox]:is(#messageEnabled,#showTime,#showDate,#v13Wrap,#v13Enabled,#ampmClockEnabled,#ampmClockShowSeconds,#ampmClockShowWeekday,#ampmClockShowDay,#weatherClockShowLocation,#weatherShowLocation,#weatherAnimationEnabled,#clockPageEnabled,#v33MessagePage,#weatherPageEnabled,#weatherOnClock,#v47CustomMode,#timeShadow,#dateShadow,#clockWeatherShadow,#weatherShadow,#messageShadow,#remember,#messageShowTime,#messageTimeShadow,#messageShowDate,#messageDateShadow,#weatherShowTime,#weatherShowDate,#weatherTimeShadow,#weatherDateShadow,#r8Enabled,#r371Enabled,#r380AnalogEnabled,#clockSecondHand,#r279Guides,#r394ScreenGuides,#r434_enabled,#r434_allDay,#r468Startup,#clockR388Enabled,#clockR388LeadingZero,#clockR389DateEnabled,#messageR388Enabled,#messageR388LeadingZero,#messageR389DateEnabled,#weatherR388Enabled,#weatherR388LeadingZero,#weatherR389DateEnabled,[data-r440-proxy="messageEnabled"],[data-r440-proxy="showTime"],[data-r440-proxy="showDate"],[data-r440-proxy="v13Wrap"],[data-r440-proxy="v13Enabled"],[data-r440-proxy="ampmClockEnabled"],[data-r440-proxy="ampmClockShowSeconds"],[data-r440-proxy="ampmClockShowWeekday"],[data-r440-proxy="ampmClockShowDay"],[data-r440-proxy="weatherClockShowLocation"],[data-r440-proxy="weatherShowLocation"],[data-r440-proxy="weatherAnimationEnabled"],[data-r440-proxy="clockPageEnabled"],[data-r440-proxy="v33MessagePage"],[data-r440-proxy="weatherPageEnabled"],[data-r440-proxy="weatherOnClock"],[data-r440-proxy="v47CustomMode"],[data-r440-proxy="timeShadow"],[data-r440-proxy="dateShadow"],[data-r440-proxy="clockWeatherShadow"],[data-r440-proxy="weatherShadow"],[data-r440-proxy="messageShadow"],[data-r440-proxy="remember"],[data-r440-proxy="messageShowTime"],[data-r440-proxy="messageTimeShadow"],[data-r440-proxy="messageShowDate"],[data-r440-proxy="messageDateShadow"],[data-r440-proxy="weatherShowTime"],[data-r440-proxy="weatherShowDate"],[data-r440-proxy="weatherTimeShadow"],[data-r440-proxy="weatherDateShadow"],[data-r440-proxy="r8Enabled"],[data-r440-proxy="r371Enabled"],[data-r440-proxy="r380AnalogEnabled"],[data-r440-proxy="clockSecondHand"],[data-r440-proxy="r279Guides"],[data-r440-proxy="r394ScreenGuides"],[data-r440-proxy="r434_enabled"],[data-r440-proxy="r434_allDay"],[data-r440-proxy="r468Startup"],[data-r440-proxy="clockR388Enabled"],[data-r440-proxy="clockR388LeadingZero"],[data-r440-proxy="clockR389DateEnabled"],[data-r440-proxy="messageR388Enabled"],[data-r440-proxy="messageR388LeadingZero"],[data-r440-proxy="messageR389DateEnabled"],[data-r440-proxy="weatherR388Enabled"],[data-r440-proxy="weatherR388LeadingZero"],[data-r440-proxy="weatherR389DateEnabled"],[data-field="enabled"],[data-field="shadow"],[data-guide],[data-r396-mirror]){transition:none!important;}}
 </style>
+<style id="r580-docked-preview-style">
+/* Use the existing live LCD, never reparent its iframe or clone its controls. */
+@media(max-width:700px){
+html:has(>body.r580-docked):not(.r551-scroll-lock){scroll-padding-top:var(--r580-reserve,210px);}
+html:not(.r551-scroll-lock) body.r580-docked:not(.r445-full-open){overflow-x:clip!important;overflow-y:visible!important;}
+html body.r580-docked main.wrap,html body.r580-docked #v51uTabbed{overflow:visible!important;}
+html body.r580-docked #v51uTabbed#v51uTabbed #previewSection{display:contents!important;}
+html body.r580-docked #previewSection>*:not(#preview){margin-inline:var(--r541-page-inset,14px)!important;}
+html body.r580-docked #v51uTabbed#v51uTabbed #previewSection #preview#preview{
+ position:sticky!important;top:8px!important;z-index:1200!important;bottom:auto!important;left:auto!important;right:auto!important;
+ width:calc(100% - 2 * var(--r541-page-inset,14px))!important;max-width:min(100%,calc(41vh * 16 / 9))!important;
+ height:auto!important;aspect-ratio:16/9!important;margin:8px auto 12px!important;
+ box-shadow:0 0 0 8px #fff, -45vw 0 0 8px #fff,45vw 0 0 8px #fff,0 5px 18px #14233b32!important;
+}
+html body.r580-docked.r580-compact #v51uTabbed#v51uTabbed #previewSection #preview#preview{max-width:min(245px,calc(29vh * 16 / 9))!important;}
+html body.r580-docked.r580-keyboard #v51uTabbed#v51uTabbed #previewSection #preview#preview{position:relative!important;top:auto!important;z-index:1!important;box-shadow:none!important;}
+html body.r580-docked #r207Float{display:none!important;}
+html body.r580-docked #preview #r580SizeToggle{display:flex!important;align-items:center;justify-content:center;position:absolute!important;bottom:5px!important;left:5px!important;z-index:2147481000!important;min-height:34px!important;height:34px!important;min-width:58px!important;width:auto!important;padding:4px 8px!important;border:1px solid #a9c5db!important;border-radius:8px!important;background:#10253dea!important;color:white!important;font-size:12px!important;font-weight:700!important;line-height:1!important;touch-action:manipulation!important;gap:4px!important;}
+html body.r580-docked #r580SizeToggle svg{width:15px;height:15px;pointer-events:none;}
+html body.r580-docked :is(#r440Inspector,#v42ClockPanel,#v42TextPanel,#v42WeatherPanel) :is(input,select,textarea,summary,button){scroll-margin-top:8px;}
+html body.r580-docked.r580-keyboard #r580SizeToggle{display:none!important;}
+}
+#r580SizeToggle{display:none!important;}
+</style>
+<script id="r580-docked-preview-runtime">
+(function(){'use strict';
+ const $=id=>document.getElementById(id), mq=matchMedia('(max-width:700px)');
+ function init(){const preview=$('preview'),section=$('previewSection');if(!preview||!section||$('r580SizeToggle'))return;
+  const b=document.createElement('button');b.type='button';b.id='r580SizeToggle';b.setAttribute('aria-label','미리보기 크기 전환');b.setAttribute('aria-pressed','false');preview.append(b);
+  let compact=false,frame=0,was=false,oldHeight=0;
+  const icon='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M12 17h5v-5M3 3l5 5m9 9-5-5"/></svg>';
+  function button(){b.innerHTML=icon+(compact?'일반':'미니');b.setAttribute('aria-pressed',String(compact));b.title=compact?'일반 크기 미리보기':'미니 크기 미리보기';}
+  function eligible(){const body=document.body;return mq.matches&&body.classList.contains('v51o-view-edit')&&body.classList.contains('r440-editing-layout')&&body.dataset.r432Mode==='draft'&&!body.classList.contains('r433-reservation')&&!body.classList.contains('r451-detail-edit');}
+  function typing(){const el=document.activeElement,vv=window.visualViewport;return !!vv&&innerHeight-vv.height>140&&!!el?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]),[contenteditable=true],[contenteditable=plaintext-only]');}
+  function update(){frame=0;const on=eligible(),body=document.body;
+   if(on!==was){was=on;body.classList.toggle('r580-docked',on);if(on)$('r207Float')?.classList.remove('r207-visible');if(!on){compact=false;button();}}
+   body.classList.toggle('r580-compact',on&&compact);const keyboard=on&&typing();body.classList.toggle('r580-keyboard',keyboard);
+   if(on){const h=keyboard?0:Math.ceil(preview.getBoundingClientRect().height)+24;if(h!==oldHeight){oldHeight=h;document.documentElement.style.setProperty('--r580-reserve',h+'px');}}
+   else if(oldHeight){oldHeight=0;document.documentElement.style.removeProperty('--r580-reserve');}
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(update);}
+  b.addEventListener('pointerdown',e=>e.stopPropagation());b.addEventListener('pointerup',e=>e.stopPropagation());
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();compact=!compact;button();update();});
+  button();new MutationObserver(queue).observe(document.body,{attributes:true,attributeFilter:['class','data-r432-mode']});
+  window.addEventListener('resize',queue,{passive:true});window.visualViewport?.addEventListener('resize',queue,{passive:true});document.addEventListener('focusin',queue);document.addEventListener('focusout',queue);
+  // Reuse the original 1920x1080 scaler for every size transition.
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(eligible()&&typeof scalePreview==='function')scalePreview();queue();}).observe(preview);
+  update();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body></html>
