@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R592-5 문자 동영상 배경</title><script id="r468-context">(function(){
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DS-TEST LCD | R592-6 동영상 전환 안정화</title><script id="r468-context">(function(){
  const u=new URL(location.href),isMain=/\/main\.html$/i.test(u.pathname),hash=new URLSearchParams(u.hash.slice(1)),id=u.searchParams.get('player')||'P001';
  const read=k=>{try{return localStorage.getItem(k)||'';}catch(_){return '';}};
  const plain=isMain&&window.top===window.self&&!['setup','player','monitor','kiosk','view','preview','r441Tile','weatherTest','testOffline'].some(k=>u.searchParams.has(k));
@@ -1221,7 +1221,15 @@ function r426RenderCore(){
   m.style.color=config.messageColor||'#ffdd55';v51eMessageBackground(m);
   m.style.fontFamily=fontValue(config.messageFont);
  }
+ window.__r417?.paint?.(config,next);
  window.r5925MessageVideo?.(config,next);
+ // R592-6: prepare upcoming video only while its surface is inactive.
+ if(!previewMode&&!priorityActive&&!window.r484Blocked&&!r468Context.setup&&!r426Base?.maintenanceMode){
+  let upcoming=null,type='';
+  if(r426Enabled()&&r426Key){const rows=r426Plan.rows;const index=r426Locate(Date.now()).index;const row=rows[(index+1)%rows.length];type=row.type;upcoming=r426Effective(row);}
+  else if(!r426Enabled()&&pages.length>1){type=pages[(pages.indexOf(next)+1)%pages.length];upcoming=config;}
+  if(upcoming&&type!==next){if(type==='clock')window.__r417?.warm?.(upcoming);if(type==='message')window.r5925MessageVideoWarm?.(upcoming);}
+ }
  renderWeather();
  config=normalConfig;
 }
@@ -2565,39 +2573,41 @@ window.r400TickerMarquee=(function(){'use strict';
 
 <script id="r419-video-surface-engine">
 (function(){'use strict';
-/* R419: no canvas animation or weather checks. One muted HTML video, with photo fall-through. */
+/* R592-6: retain decoded media across slots; preload without playing. */
 const isValid=s=>/^(?:images|videos)\/[a-zA-Z0-9가-힣._ -]+\.(?:mp4|webm)$/i.test(String(s||''))&&!String(s||'').includes('..');
 window.r419CreateVideoSurface=function(parent){
  if(!parent)return null;
  const video=document.createElement('video');video.className='r419-video-layer';
- video.muted=true;video.defaultMuted=true;video.volume=0;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='metadata';
- video.setAttribute('muted','');video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');video.setAttribute('aria-hidden','true');video.dataset.playing='false';
- parent.appendChild(video);
- let enabled=false,path='',playing=false,error='',wasEnabled=false,loadCount=0;
- function hide(){video.dataset.playing='false';playing=false;}
+ video.muted=true;video.defaultMuted=true;video.volume=0;video.loop=true;video.playsInline=true;video.preload='auto';
+ for(const attr of ['muted','loop','playsinline','webkit-playsinline'])video.setAttribute(attr,'');
+ video.setAttribute('aria-hidden','true');video.dataset.playing='false';parent.appendChild(video);
+ let enabled=false,path='',playing=false,error='',loadCount=0,epoch=0,timer=0;
+ function state(value){parent.dataset.r5926Video=value;playing=value==='playing';video.dataset.playing=String(playing);}
+ function clear(){clearTimeout(timer);timer=0;}
+ function fail(message){clear();error=message;video.pause();state(enabled?'error':'idle');}
+ function load(p){clear();epoch++;path=p;error='';video.pause();state(enabled?'loading':'idle');video.setAttribute('src',p);video.load();loadCount++;}
+ function frame(){if(enabled&&!document.hidden&&!error&&video.readyState>=2){clear();state('playing');}}
  function run(){
-  if(!enabled||!path||document.hidden){video.pause();hide();return;}
-  if(video.getAttribute('src')!==path){video.src=path;video.load();loadCount++;error='';hide();}
-  if(!video.paused&&!video.ended){video.dataset.playing='true';playing=true;return;}
-  const promise=video.play();if(promise&&typeof promise.catch==='function')promise.catch(e=>{if(!enabled)return;error='자동 재생 차단 또는 미지원 영상';hide();});
+  if(!enabled||!path||document.hidden){video.pause();state('idle');return;}
+  if(error){state('error');return;}
+  const ticket=++epoch;state('loading');
+  if(video.readyState>=2)frame();
+  if(!playing){clear();timer=setTimeout(()=>{if(ticket===epoch&&enabled&&!playing)fail('영상 재생 준비 시간 초과');},8000);}
+  const promise=video.play();if(promise&&typeof promise.then==='function')promise.then(()=>{if(ticket===epoch)frame();}).catch(()=>{if(ticket===epoch&&enabled&&!document.hidden)fail('자동 재생 차단 또는 미지원 영상');});
  }
- video.addEventListener('playing',()=>{if(!enabled||document.hidden){video.pause();hide();return;}error='';playing=true;video.dataset.playing='true';});
- video.addEventListener('error',()=>{error='영상 파일을 불러오지 못했습니다';hide();});
- video.addEventListener('stalled',()=>{if(!playing)hide();});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){video.pause();hide();}else if(enabled&&path)run();});
+ video.addEventListener('playing',frame);
+ video.addEventListener('error',()=>{if(path&&video.error)fail('영상 파일을 불러오지 못했습니다');});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){epoch++;clear();video.pause();state('idle');}else if(enabled&&path)run();});
  return {
-   update(s){const next=!!s.enabled;const nextPath=isValid(s.src)?String(s.src):'';
-     if(nextPath!==path){path=nextPath;error='';hide();}
-     if(next&&!wasEnabled){error='';}
-     enabled=next;wasEnabled=next;
-     if(!enabled||!path){video.pause();hide();return;}
-     // Retry on an explicit mode or path change, but avoid repeatedly loading a failed URL.
-     if(error&&video.getAttribute('src')===path)return;
-     run();
-   },
-   pause(){video.pause();hide();},
-   getState(){return {enabled,path,playing,videoActive:playing,mediaError:!!error,error,readyState:video.readyState,paused:video.paused,loadCount,currentTime:video.currentTime}},
-   element:video
+  update(s){const p=isValid(s.src)?String(s.src):'';const next=!!s.enabled&&!!p;
+   if(!next){enabled=false;epoch++;clear();video.pause();state('idle');return;}
+   if(enabled&&p===path)return;
+   enabled=true;if(p!==path||error)load(p);run();
+  },
+  warm(p){if(enabled||!isValid(p)||p===path||document.hidden)return;load(String(p));},
+  pause(){this.update({enabled:false});},
+  getState(){return {enabled,path,playing,videoActive:playing,mediaError:!!error,error,readyState:video.readyState,paused:video.paused,loadCount,currentTime:video.currentTime,state:parent.dataset.r5926Video}},
+  element:video
  };
 };
 })();
@@ -2605,21 +2615,13 @@ window.r419CreateVideoSurface=function(parent){
 
 <script id="r419-direct-background-main-runtime">
 (function(){'use strict';
-/* R419: no weather-driven changes. Photo by default; only a validated video path enables video. */
 const valid=s=>/^(?:images|videos)\/[a-zA-Z0-9가-힣._ -]+\.(?:mp4|webm)$/i.test(String(s||''))&&!String(s||'').includes('..');
-const surface=window.r419CreateVideoSurface?.(document.getElementById('bg'));
-let cfg={},signature='',lastClock=null;
-function update(){if(!surface)return;
- const onClock=document.body.dataset.lcdScreen==='clock'&&!document.body.classList.contains('r197-priority-active');
- const enabled=cfg.clockRainMode==='always'&&cfg.clockRainMedia==='video';
- const path=valid(cfg.clockRainVideo)?String(cfg.clockRainVideo):'';
- const sig=JSON.stringify([enabled,path,onClock]);
- if(sig!==signature){signature=sig;surface.update({enabled:enabled&&onClock,src:path});}
- lastClock=onClock;
-}
-window.__r417={updateConfig(c){cfg={...c};signature='';update()},updateWeather(){/* never use weather for clock background */},inspect(){return {mode:cfg.clockRainMode,media:cfg.clockRainMedia,video:surface?.getState()}}};
+const surface=window.r419CreateVideoSurface(document.getElementById('bg'));
+let cfg={},signature='';
+function path(c){return c?.clockRainMode==='always'&&c.clockRainMedia==='video'&&valid(c.clockRainVideo)?String(c.clockRainVideo):'';}
+function paint(c,screen){cfg=c||{};const p=path(cfg);const on=!!p&&screen==='clock'&&!document.body.classList.contains('r197-priority-active')&&!window.r484Blocked&&!window.r468Context?.setup&&!(cfg.maintenanceMode===true&&!cfg.r451Priority?.layout);const sig=JSON.stringify([on,p]);if(sig!==signature){signature=sig;surface.update({enabled:on,src:p});}}
+window.__r417={updateConfig(c){cfg=c||{};},updateWeather(){},paint,warm(c){surface.warm(path(c));},inspect(){return {mode:cfg.clockRainMode,media:cfg.clockRainMedia,video:surface.getState()}}};
 if(window.__r417ConfigLatest)window.__r417.updateConfig(window.__r417ConfigLatest);
-setInterval(update,1800);
 })();
 </script>
 <script id="r469-launcher">(function(){
@@ -2817,10 +2819,15 @@ body[data-lcd-screen="message"] > :is(#messageScreen,#messageBlocks):not(.active
 #r5925MessageVideoLayer{position:fixed;inset:0;z-index:9;pointer-events:none;overflow:hidden;isolation:isolate}
 body:not([data-lcd-screen="message"]) #r5925MessageVideoLayer{visibility:hidden!important}
 body[data-lcd-screen="message"]:has(#r5925MessageVideoLayer>video[data-playing="true"]) :is(#messageScreen,#messageBlocks){background-color:transparent!important;background-image:none!important}
+/* Do not display a stale photo while the selected video is preparing. */
+#bg[data-r5926-video="loading"],#bg[data-r5926-video="playing"]{background-image:none!important}
+body[data-lcd-screen="message"]:has(#r5925MessageVideoLayer[data-r5926-video="loading"]) :is(#messageScreen,#messageBlocks){background-image:none!important}
+#bg>.r419-video-layer,#r5925MessageVideoLayer>.r419-video-layer{transition:none!important}
 </style>
 <script id="r5925-message-video-main">
 (function(){'use strict';const valid=p=>/^(?:images|videos)\/[a-zA-Z0-9가-힣._ -]+\.(?:mp4|webm)$/i.test(String(p||''))&&!String(p||'').includes('..');const layer=document.createElement('div');layer.id='r5925MessageVideoLayer';document.body.append(layer);const surface=window.r419CreateVideoSurface(layer);let sig='';
-window.r5925MessageVideo=function(c,screen){const p=String(c.messageBackgroundVideo||'').trim();const on=screen==='message'&&c.messageBackgroundMode==='video'&&valid(p)&&!window.r484Blocked&&!window.r468Context?.setup&&!(c.maintenanceMode===true&&!c.r451Priority?.layout);const key=JSON.stringify([on,p]);if(key===sig)return;sig=key;surface.update({enabled:on,src:on?p:''});};
+window.r5925MessageVideo=function(c,screen){const p=String(c.messageBackgroundVideo||'').trim();const on=screen==='message'&&c.messageBackgroundMode==='video'&&valid(p)&&!window.r484Blocked&&!window.r468Context?.setup&&!(c.maintenanceMode===true&&!c.r451Priority?.layout);const key=JSON.stringify([on,p]);if(key===sig)return;sig=key;surface.update({enabled:on,src:p});};
+window.r5925MessageVideoWarm=c=>{if(c?.messageBackgroundMode==='video')surface.warm(String(c.messageBackgroundVideo||'').trim());};
 window.r5925MessageVideoState=()=>surface.getState();try{renderScreen()}catch(_){};
 })();
 </script>
