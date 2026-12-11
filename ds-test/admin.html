@@ -46,7 +46,7 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R592-1</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px Arial,sans-serif;pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R592-2</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1600,9 +1600,9 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 
 /* Source: r501-layout-style */
 #r432LibrarySave .r501-primary,.r501-relink .r501-primary,#r434Rows .r501-primary{background:var(--k-primary)!important;color:#fff!important;border-color:var(--k-primary)!important}#r432LibrarySave .r501-copy{background:#eef4f9!important;color:#254761!important;border:1px solid #c9d8e5!important}#r432LibrarySave .r425-actions{display:grid!important;grid-template-columns:1fr!important;gap:9px}dialog.r501-relink{width:min(92vw,480px);border:1px solid #bccbd8;border-radius:14px;padding:16px;color:#23445e;background:#fff}dialog.r501-relink::backdrop{background:#102b4866}.r501-relink-inner{display:grid;gap:12px}.r501-relink-inner select,.r501-relink-inner button{min-height:44px;width:100%}.r501-relink-inner p{margin:0;font-size:14px;line-height:1.5}#previewStage :is(.r109-preview-text,.r440-preview-extra){width:max-content!important;max-width:92%!important;box-sizing:border-box}</style></head><body><div id="r590TestBanner" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
-  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R592-1">DS-TEST · R592-1</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
+  <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R592-2">DS-TEST · R592-2</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><span class="r590-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R592-1</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><span class="r590-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R592-2</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -3098,7 +3098,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R592-1';
+ document.title='DS-TEST 관리자 | R592-2';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3115,7 +3115,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R592-1';
+document.title='DS-TEST 관리자 | R592-2';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -14961,7 +14961,7 @@ html body #v51uTabbed#v51uTabbed>.o-nav>button[data-v51o-view]{transition:backgr
 </style>
 
 <style id="r591-player-dashboard">
-/* R592-1: only display management presentation. Preserve roster, telemetry, selection, preview and actions. */
+/* R592-2: only display management presentation. Preserve roster, telemetry, selection, preview and actions. */
 html body.v51o-view-player #v51uTabbed>#r468Players{padding-block:4px 18px!important;background:transparent!important;}
 html body #v51uTabbed #r468Players .r468-heading{gap:8px!important;margin:0 0 12px!important;flex-wrap:nowrap!important;}
 html body #v51uTabbed #r468Players .r468-heading h2{font-size:22px!important;line-height:1.3!important;letter-spacing:-.025em!important;}
@@ -15007,7 +15007,7 @@ html body #v51uTabbed #r468Players #r468Feedback:empty{display:none!important;}
 @media(hover:hover) and (pointer:fine){html body #v51uTabbed #r468Players :is(.r485-head-actions button,.r485-more):not(:disabled):hover{background:#edf2f7!important;}html body #v51uTabbed #r468Players .r468-card:not([data-selected=true]):hover{border-color:#a9bacc!important;}}
 </style>
 <style id="r592-layout-workspace">
-/* R592-1: enterprise layout workspace; original inputs, layout geometry and handlers remain intact. */
+/* R592-2: enterprise layout workspace; original inputs, layout geometry and handlers remain intact. */
 html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed#v51uTabbed {--r592-gap:12px;--r592-card:#fff;--r592-edge:#dce3ea;--r592-ink:#182d45;--r592-muted:#536577;--r592-active:#e0eaf4;}
 html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed#v51uTabbed > #r31Quick:not([hidden]){width:calc(100% - 2 * var(--r541-page-inset,14px))!important;max-width:none!important;margin:12px auto 16px!important;padding:14px!important;background:var(--r592-card)!important;border:1px solid var(--r592-edge)!important;border-radius:12px!important;box-shadow:none!important;min-width:0!important;box-sizing:border-box!important;}
 html body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v51uTabbed#v51uTabbed #r31Quick .r31-head{margin:0 0 8px!important;min-height:24px!important;}
@@ -15064,5 +15064,45 @@ html body #r420VideoModal#r420VideoModal .r420-item{border:1px solid #e5e9ed!imp
 html body #r420VideoModal#r420VideoModal .r420-item.selected{background:var(--r547-select,#edf3fa)!important;border-color:#315b88!important;box-shadow:inset 0 0 0 1px #315b88!important;}
 html body #r420VideoModal#r420VideoModal button:focus-visible{outline:2px solid #315b88!important;outline-offset:2px!important;}
 @media(max-width:360px){html body #r420VideoModal#r420VideoModal .r420-actions{gap:2px!important;}html body #r420VideoModal#r420VideoModal .r420-actions button{font-size:11px!important;padding-inline:2px!important;}}
+</style>
+<style id="r592-2-shared-action-states">
+/* Shared semantic UI rules, scoped to existing controls; no state or event changes. */
+:root{--r5922-selected-border:#315b88;--r5922-selected-bg:#eaf2fb;--r5922-action-ink:#254761;--r5922-card-edge:#dce3ea;}
+/* Selected cards keep their existing semantic state and gain a stable two-pixel visual edge. */
+html body #v51uTabbed #r432Cards .r439-select[aria-pressed=true],
+html body #v51uTabbed #r434Schedules .r447-item[data-selected=true],
+html body #v51uTabbed #r434Common #r371TickerPanel .r371-item.active,
+html body #r462Dialog #r462List .r462-card[data-checked=true],
+html body #r498Reservations#r498Reservations .r498-reservation-list label:has(input[type=checkbox]:checked){
+ border:1px solid var(--r5922-selected-border)!important;border-radius:12px!important;background:var(--r5922-selected-bg)!important;box-shadow:inset 0 0 0 1px var(--r5922-selected-border)!important;
+}
+html body #r462Dialog #r462List .r462-card[data-checked=true] .r462-row{background:transparent!important;border-radius:10px!important;}
+html body #v51uTabbed #r434Schedules .r447-item:not([data-selected=true]),
+html body #r462Dialog #r462List .r462-card:not([data-checked=true]){border:1px solid transparent!important;border-bottom-color:var(--r5922-card-edge)!important;box-shadow:none!important;}
+/* Selection controls are not primary actions. */
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor #r451Modes button[aria-pressed=false],
+html body #v53aAnimationModal#v53aAnimationModal #v53aPicks button[aria-pressed=false]{background:transparent!important;background-image:none!important;border:1px solid transparent!important;color:var(--r5922-action-ink)!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;min-height:44px!important;}
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor #r451Modes button[aria-pressed=true],
+html body #v53aAnimationModal#v53aAnimationModal #v53aPicks button[aria-pressed=true]{background:#d8e7f5!important;background-image:none!important;border:1px solid transparent!important;color:#193f68!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;min-height:44px!important;}
+/* Secondary refresh actions retain their labels and listeners. */
+html body #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview .r570-reservation-refresh > :is(#r332PreviewRefresh,#r237Refresh){background:transparent!important;background-image:none!important;border:1px solid transparent!important;color:var(--r5922-action-ink)!important;box-shadow:none!important;gap:6px!important;}
+html body #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview .r570-reservation-refresh > :is(#r332PreviewRefresh,#r237Refresh)::before{content:"";display:inline-block;width:24px;height:24px;flex:0 0 24px;background:var(--r553-refresh) center/24px no-repeat;pointer-events:none;}
+html body #r462Dialog#r462Dialog #r462Refresh{background:transparent!important;background-image:none!important;border:1px solid transparent!important;box-shadow:none!important;color:var(--r5922-action-ink)!important;}
+/* Weather animation: same unfilled close icon as the media managers. */
+html body #v53aAnimationModal#v53aAnimationModal #v53aModalClose{order:-1!important;flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;display:grid!important;place-items:center!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:8px!important;color:var(--r5922-action-ink)!important;font-size:0!important;}
+html body #v53aAnimationModal#v53aAnimationModal #v53aModalClose::before{content:"";display:block;width:24px;height:24px;background:var(--r553-close) center/24px no-repeat;pointer-events:none;}
+html body #v53aAnimationModal#v53aAnimationModal #v53aModalClose::after{content:none!important;display:none!important;}
+html body #v53aAnimationModal#v53aAnimationModal .v53a-modal-head{justify-content:flex-start!important;}
+/* Match the selected-file information block to image management, without removing help. */
+html body #r420VideoModal#r420VideoModal .r420-current{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:5px!important;}
+html body #r420VideoModal#r420VideoModal .r420-current>span:first-child{font-size:12px!important;font-weight:700!important;color:#526b82!important;}
+html body #r420VideoModal#r420VideoModal .r420-current>b{font-size:15px!important;font-weight:800!important;color:#173c60!important;overflow-wrap:anywhere!important;}
+html body #r420VideoModal#r420VideoModal .r420-current>span:last-child{font-size:12px!important;color:#536577!important;line-height:1.5!important;}
+/* Preserve focus, disabled and busy states; only targeted controls receive these styles. */
+html body #v53aAnimationModal#v53aAnimationModal :is(#v53aModalClose,.v53a-pick):focus-visible,
+html body #v51uTabbed #v51hMaintenancePanel #r451Editor #r451Modes button:focus-visible,
+html body #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview .r570-reservation-refresh > button:focus-visible,
+html body #r498Reservations#r498Reservations .r498-reservation-list label:has(input:focus-visible){outline:2px solid var(--r5922-selected-border)!important;outline-offset:2px!important;}
+@media(max-width:360px){html body #v51uTabbed #v42TextPanel #v55xR8SchedulePanel #r332LibraryPreview .r570-reservation-refresh > :is(#r332PreviewRefresh,#r237Refresh){gap:3px!important;font-size:12px!important;padding-inline:3px!important;}}
 </style>
 </body></html>
