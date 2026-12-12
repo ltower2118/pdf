@@ -15,9 +15,9 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  const visible=n=>!!n?.isConnected&&!n.hidden&&n.getClientRects().length>0;
  function active(r){const n=r.node;if(!n.isConnected)return false;if(n.tagName==='DIALOG')return n.open;if(n.id==='v51hPreviewLayer')return n.classList.contains('show');if(n.id==='r445HomePreview')return n.classList.contains('r445-full');return !n.hidden;}
  function sync(){let removed=[];for(let i=stack.length-1;i>=0;i--)if(!active(stack[i]))removed.push(...stack.splice(i,1));document.documentElement.classList.toggle('r551-scroll-lock',stack.some(r=>r.lock));if(removed.length){const top=stack.at(-1),last=removed.at(-1),f=last.focus; if(f?.isConnected&&visible(f)&&(!top||top.node.contains(f))){try{f.focus({preventScroll:true});}catch(_){}}else if(top&&!top.node.contains(document.activeElement)){focusFirst(top);}}}
- function focusables(n){return [...n.querySelectorAll('button:not(:disabled),input:not(:disabled):not([type=hidden]),select:not(:disabled),textarea:not(:disabled),a[href],summary,[tabindex]:not([tabindex="-1"])')].filter(visible).filter(e=>e.tabIndex>=0&&!e.matches(':disabled')&&!e.closest('[inert],[hidden],[aria-hidden="true"]')&&getComputedStyle(e).visibility==='visible');}
+ function focusables(n){return [...n.querySelectorAll('button:not(:disabled),input:not(:disabled):not([type=hidden]),select:not(:disabled),textarea:not(:disabled),a[href],summary,[tabindex]:not([tabindex="-1"])')].filter(visible).filter(e=>!e.closest('[inert]'));}
  function focusFirst(r){const b=focusables(r.node)[0];if(b)try{b.focus({preventScroll:true});}catch(_){}}
- function opened(n,focus,options={}){if(!n)return;const old=stack.find(r=>r.node===n);if(old)return;sync();const r={node:n,focus:focus||document.activeElement,lock:options.lock!==false,close:options.close||null,dirty:options.dirty??dirtyIds.has(n.id),baseline:snapshot(n),kind:options.kind||'modal'};stack.push(r);sync();if(n.classList.contains('r485-menu')&&!n.querySelector('.r551-x')){const x=document.createElement('button');x.type='button';x.className='r551-x';x.textContent='×';x.dataset.r551Dismiss='1';x.setAttribute('aria-label','메뉴 닫기');n.prepend(x);}if(['v55pPicker','r322ImageManager'].includes(n.id)){const b=$(custom[n.id]);if(b){b.textContent='×';b.setAttribute('aria-label','창 닫기');}}if(r.kind==='modal'&&n.tagName!=='DIALOG'&&!n.contains(document.activeElement)){const b=$(custom[n.id]);if(visible(b)&&!b.disabled&&b.tabIndex>=0&&getComputedStyle(b).visibility==='visible')b.focus({preventScroll:true});else focusFirst(r);}}
+ function opened(n,focus,options={}){if(!n)return;const old=stack.find(r=>r.node===n);if(old)return;sync();const r={node:n,focus:focus||document.activeElement,lock:options.lock!==false,close:options.close||null,dirty:options.dirty??dirtyIds.has(n.id),baseline:snapshot(n),kind:options.kind||'modal'};stack.push(r);sync();if(n.classList.contains('r485-menu')&&!n.querySelector('.r551-x')){const x=document.createElement('button');x.type='button';x.className='r551-x';x.textContent='×';x.dataset.r551Dismiss='1';x.setAttribute('aria-label','메뉴 닫기');n.prepend(x);}if(['v55pPicker','r322ImageManager'].includes(n.id)){const b=$(custom[n.id]);if(b){b.textContent='×';b.setAttribute('aria-label','창 닫기');}}if(r.kind==='modal'&&n.tagName!=='DIALOG'&&!n.contains(document.activeElement)){const b=$(custom[n.id]);if(visible(b))b.focus({preventScroll:true});}}
  function nativeOpen(n){if(n.open)return;const focus=document.activeElement;if(typeof n.showModal==='function')n.showModal();else n.setAttribute('open','');opened(n,focus,{dirty:dirtyIds.has(n.id)});if(!n.id||!['r461Guide','r498Reservations','r456SendLoading'].includes(n.id)){const x=document.createElement('button');x.type='button';x.className='r551-x';x.textContent='×';x.setAttribute('aria-label','창 닫기');x.dataset.r551Dismiss='1';if(!n.querySelector(':scope > .r551-x'))n.prepend(x);}}
  function guarded(r){const n=r.node;if(n.id==='r456SendLoading'&&!visible($('r504SendClose')))return false;if(n.id==='r470NameDialog'&&$('r470NameSave')?.disabled)return false;if(n.id==='r322ImageManager'&&n.dataset.r551Busy==='true')return false;if(r.dirty&&snapshot(n)!==r.baseline&&!confirm('저장하지 않은 변경 사항이 있습니다. 변경 내용을 버리고 닫을까요?'))return false;return true;}
  let internalClose=false;
@@ -46,7 +46,7 @@ window.R574Errors=Object.freeze({rows:()=>rows.slice()});})();
  async function copy(value,field,button){if(button?.dataset.r551Busy==='true')return false;return run(button||'clipboard',[button].filter(Boolean),async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true;}catch(_){const old=document.activeElement;try{field.focus();field.select();ok=document.execCommand('copy')===true;}catch(_){}if(old?.isConnected)old.focus({preventScroll:true});}if(button){const old=button.dataset.r551CopyLabel||button.textContent;button.dataset.r551CopyLabel=old;clearTimeout(timers.get(button));button.textContent=ok?'복사됨':'복사 실패';button.setAttribute('aria-live','polite');timers.set(button,setTimeout(()=>{button.textContent=old;delete button.dataset.r551CopyLabel;},2000));}return ok;});}
  window.R551UI=Object.freeze({opened,nativeOpen,sync,invalid,clearError,busyMark,run,copy,pending:key=>pending.has(key),hasLayer:()=>!!top(),snapshot});
 })();
-</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px var(--r5953-ui-font);pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R597</title><script id="r486-cache">(function(){
+</script><script>document.documentElement.classList.add("r503-admin-start");window.r503AdminReady=()=>document.documentElement.classList.remove("r503-admin-start");document.addEventListener("DOMContentLoaded",()=>setTimeout(window.r503AdminReady,3000),{once:true});setTimeout(window.r503AdminReady,8000);</script><style id="r503-start-style">html.r503-admin-start body main.wrap{visibility:hidden!important}html.r503-admin-start body::after{content:"안내 화면 불러오는 중…";position:fixed;inset:45px 0 0;display:grid;place-items:center;color:#385570;background:#fff;z-index:9998;font:600 16px var(--r5953-ui-font);pointer-events:none}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS-TEST 관리자 | R596-1</title><script id="r486-cache">(function(){
  const entries=new Map();let epoch=0;const copy=v=>JSON.parse(JSON.stringify(v));
  window.r486Cache={epoch:()=>epoch,invalidate(){epoch++;entries.clear();},
  async read(key,ttl,request,valid,force=false){let e=entries.get(key);if(!force&&e?.value&&Date.now()-e.at<ttl)return copy(e.value);if(!force&&e?.flight)return copy(await e.flight);const g=epoch;e={};entries.set(key,e);e.flight=Promise.resolve().then(request).then(v=>{if(epoch===g&&entries.get(key)===e&&valid(v)){e.value=copy(v);e.at=Date.now();}return v;}).finally(()=>{e.flight=null;if(!e.value&&entries.get(key)===e)entries.delete(key);});return copy(await e.flight);},
@@ -1610,7 +1610,7 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 </head><body><div id="r590TestBanner" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#513b00;text-align:center;padding:8px;font-weight:700;border-bottom:1px solid #f1d37a">TEST · 운영 ds와 분리</div>
   <main class="wrap"><h1>디스플레이 시계 관리자 <span id="r411VersionBadge" role="status" aria-label="테스트 관리자 버전 R593">DS-TEST · R593</span></h1><p>상단 화면을 선택하고 수정한 뒤 저장하세요.</p>
 <section id="v51oConsole" aria-label="모바일 관리 콘솔">
- <div class="o-top"><div class="o-brand"><span class="r590-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R597</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>설정·진단</span></button></div></div>
+ <div class="o-top"><div class="o-brand"><span class="r590-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div class="o-title">Lobby Display</div><div class="o-subtitle">관리 콘솔 · R595-7</div></div><div class="o-actions"><span class="o-env">TEST</span><button type="button" class="o-settings-link" data-v51o-view="system" aria-pressed="false" title="설정 및 진단"><span class="o-gear" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>설정·진단</span></button></div></div>
  
  <nav class="o-nav" aria-label="관리 메뉴">
   <button type="button" data-v51o-view="player" aria-pressed="false"><span class="o-symbol" aria-hidden="true"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>디스플레이</span></button>
@@ -1673,17 +1673,17 @@ body.r411-message-unified #v42TextPanel #v51eMessageBgPanel{display:none!importa
 <button type="button" class="secondary" id="clearFormat">서식 제거</button></div>
 </details><select id="messageAlign" aria-label="문자 정렬 설정" style="display:none"><option value="left">left</option><option value="center" selected>center</option><option value="right">right</option></select><div class="editor-toolbar" aria-label="문자 정렬"><button type="button" class="secondary" data-align="left">◧ 왼쪽</button><button type="button" class="secondary" data-align="center">≡ 가운데</button><button type="button" class="secondary" data-align="right">◨ 오른쪽</button></div>
 <p class="muted">입력창에서는 선택 글자에 색상·글꼴·크기·강조를 적용할 수 있습니다. 위 미리보기와 디스플레이는 동일한 서식으로 표시됩니다. 개별 px 크기는 디스플레이 기준이며 입력창에서는 축소하여 보여줍니다.</p><div id="messageEditor" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="디스플레이에 표시할 문자를 입력하세요" spellcheck="false"></div><p class="muted">문자를 선택한 뒤 굵게·밑줄·형광펜을 적용하세요. Enter로 줄바꿈할 수 있습니다.</p>
-<div class="grid"><div><label for="clockSeconds">시계 화면 유지(초)</label><input id="clockSeconds" type="number" min="5" max="86400" value="60"></div>
-<div><label for="messageSeconds">문자 화면 유지(초)</label><input id="messageSeconds" type="number" min="3" max="3600" value="15"></div>
-<div><label for="messageSize">문자 글자 크기(px)</label><input id="messageSize" type="number" min="24" max="240" value="100"></div>
-<div><label for="messageColor">문자 색상</label><input id="messageColor" type="color" value="#ffdd55"></div>
-<div><label for="messageBackground">문자 배경 색상</label><input id="messageBackground" type="color" value="#101827"></div>
-<div><label for="messageFont">문자 글꼴</label><select id="messageFont"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></div></div>
+<div class="grid"><div><label>시계 화면 유지(초)</label><input id="clockSeconds" type="number" min="5" max="86400" value="60"></div>
+<div><label>문자 화면 유지(초)</label><input id="messageSeconds" type="number" min="3" max="3600" value="15"></div>
+<div><label>문자 글자 크기(px)</label><input id="messageSize" type="number" min="24" max="240" value="100"></div>
+<div><label>문자 색상</label><input id="messageColor" type="color" value="#ffdd55"></div>
+<div><label>문자 배경 색상</label><input id="messageBackground" type="color" value="#101827"></div>
+<div><label>문자 글꼴</label><select id="messageFont"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></div></div>
 <div class="buttons" style="margin-top:12px"><button type="button" class="secondary" id="previewClock">시계 미리보기</button><button type="button" class="secondary" id="previewMessage">문자 미리보기</button></div>
 <p>설정 저장 후 디스플레이에서 시계 → 문자 → 시계를 자동 반복합니다. 문자 기능을 끄면 기존 시계만 계속 표시합니다.</p></section>
-<section class="legacy-panel"><h2>시간</h2><label><input id="showTime" type="checkbox">시간 표시</label><div class="grid"><div><label for="timeSize">글자 크기(px)</label><input id="timeSize" type="number" min="24" max="600"></div><div><label for="timeColor">글자 색상</label><input id="timeColor" type="color"></div><div><label for="timeFont">시간 글꼴</label><select id="timeFont"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></div><div><label for="timeFormat">시간 형식</label><select id="timeFormat"><option value="24s">24시간 시:분:초</option><option value="24m">24시간 시:분</option><option value="12s">오전/오후 시:분:초</option><option value="12m">오전/오후 시:분</option></select></div></div></section>
-<section class="legacy-panel"><h2>날짜</h2><label><input id="showDate" type="checkbox">날짜 표시</label><div class="grid"><div><label for="dateSize">글자 크기(px)</label><input id="dateSize" type="number" min="16" max="600"></div><div><label for="dateColor">글자 색상</label><input id="dateColor" type="color"></div><div><label for="dateFont">날짜 글꼴</label><select id="dateFont"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></div><div><label for="datePosition">표시 위치</label><select id="datePosition"><option value="center">중앙 (시간 아래)</option><option value="top-left">왼쪽 위</option><option value="top-right">오른쪽 위</option><option value="bottom-left">왼쪽 아래</option><option value="bottom-right">오른쪽 아래</option></select></div><div><label for="dateFormat">날짜 형태</label><select id="dateFormat"><option value="long">2026년 11월 2일 월요일</option><option value="short">2026.11.02 (월)</option><option value="iso">2026-11-02</option><option value="slash">2026/11/02</option><option value="month">11월 2일 월요일</option><option value="jp-month">11月10日 (土) · 일본식 한자 요일</option></select></div></div></section>
-<section id="v13Panel" hidden><h2>문자 화면 직접 편집</h2><div class="v13row"><button type="button" id="v13Add">+ 텍스트 추가</button><button type="button" class="secondary" id="v13Delete">선택 삭제</button><button type="button" class="secondary" id="v13Edit">선택 문자 수정</button></div><p id="v13Help">상자 선택 · 드래그 이동 · 파란 손잡이로 너비 조절</p><label>선택한 문자 내용 (입력 즉시 위 화면에 반영)</label><div id="v16LiveHint" aria-live="polite">입력 즉시 반영</div><textarea id="v13TextInput" aria-label="문자 내용" placeholder="문자를 입력하세요. Enter로 줄바꿈"></textarea><div class="v13row"><label>크기 <input type="number" id="v13Size" min="16" max="300" value="100"></label><label>상자 너비(px, 직접 입력 또는 오른쪽 손잡이) <input type="number" id="v13Width" min="100" max="1800" step="20" value="900"></label><label><input type="checkbox" id="v13Wrap" checked> 자동 줄바꿈</label><label>글자색 <input type="color" id="v13Color" value="#ffdd55"></label><label>글꼴 <select id="v13Font"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></label><label>정렬 <select id="v22Align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label><input type="checkbox" id="v13Bold"> 굵게</label><label><input type="checkbox" id="v13Under"> 밑줄</label></div><div class="v13row"><label>문자 화면 배경 <input type="color" id="v13Bg" value="#101827"></label><label>처음 표시 <select id="v13Start"><option value="clock">시계 화면</option><option value="message">문자 화면</option></select></label><label><input type="checkbox" id="v13Enabled"> 문자 자동 교대</label></div><div class="v13row" id="v25Transition"><label>전환 효과 <select id="transitionEffect"><option value="fade">부드럽게 페이드</option><option value="slide">페이드 + 위로 이동</option><option value="none">효과 없음</option></select></label><label>전환 속도 <select id="transitionDuration"><option value="300">빠르게 0.3초</option><option value="700">보통 0.7초</option><option value="1200">천천히 1.2초</option><option value="2000">아주 천천히 2초</option></select></label></div><div class="v13row"><label>시계(초) <input type="number" id="v13ClockSeconds" min="5" max="86400"></label><label>문자(초) <input type="number" id="v13MessageSeconds" min="3" max="3600"></label></div></section><section id="backgroundSection"><div id="clockBgControls"><label>배경 종류<select id="clockBackgroundMode"><option value="image">이미지</option><option value="color">단색</option></select></label><label>배경 색상<input id="clockBackgroundColor" type="color" value="#17283b"></label></div><label for="background">배경 이미지 파일명</label><input id="background" value="images/background.jpg"><p>배경 이미지는 GitHub의 <b>ds/images</b> 폴더에서 교체합니다. 같은 파일명으로 변경해도 디스플레이가 주기적으로 새로 읽습니다.</p><label for="overlay">배경 어둡게 (%)</label><input id="overlay" type="range" min="0" max="70"><div class="buttons"><button id="images" class="secondary">GitHub 배경 폴더 열기</button><button type="button" id="r322OpenImageManager" class="secondary">이미지 관리 · 관리자 업로드/삭제</button></div></section>
+<section class="legacy-panel"><h2>시간</h2><label><input id="showTime" type="checkbox">시간 표시</label><div class="grid"><div><label>글자 크기(px)</label><input id="timeSize" type="number" min="24" max="600"></div><div><label>글자 색상</label><input id="timeColor" type="color"></div><div><label>시간 글꼴</label><select id="timeFont"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></div><div><label>시간 형식</label><select id="timeFormat"><option value="24s">24시간 시:분:초</option><option value="24m">24시간 시:분</option><option value="12s">오전/오후 시:분:초</option><option value="12m">오전/오후 시:분</option></select></div></div></section>
+<section class="legacy-panel"><h2>날짜</h2><label><input id="showDate" type="checkbox">날짜 표시</label><div class="grid"><div><label>글자 크기(px)</label><input id="dateSize" type="number" min="16" max="600"></div><div><label>글자 색상</label><input id="dateColor" type="color"></div><div><label>날짜 글꼴</label><select id="dateFont"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></div><div><label>표시 위치</label><select id="datePosition"><option value="center">중앙 (시간 아래)</option><option value="top-left">왼쪽 위</option><option value="top-right">오른쪽 위</option><option value="bottom-left">왼쪽 아래</option><option value="bottom-right">오른쪽 아래</option></select></div><div><label>날짜 형태</label><select id="dateFormat"><option value="long">2026년 11월 2일 월요일</option><option value="short">2026.11.02 (월)</option><option value="iso">2026-11-02</option><option value="slash">2026/11/02</option><option value="month">11월 2일 월요일</option><option value="jp-month">11月10日 (土) · 일본식 한자 요일</option></select></div></div></section>
+<section id="v13Panel" hidden><h2>문자 화면 직접 편집</h2><div class="v13row"><button type="button" id="v13Add">+ 텍스트 추가</button><button type="button" class="secondary" id="v13Delete">선택 삭제</button><button type="button" class="secondary" id="v13Edit">선택 문자 수정</button></div><p id="v13Help">상자 선택 · 드래그 이동 · 파란 손잡이로 너비 조절</p><label>선택한 문자 내용 (입력 즉시 위 화면에 반영)</label><div id="v16LiveHint" aria-live="polite">입력 즉시 반영</div><textarea id="v13TextInput" placeholder="문자를 입력하세요. Enter로 줄바꿈"></textarea><div class="v13row"><label>크기 <input type="number" id="v13Size" min="16" max="300" value="100"></label><label>상자 너비(px, 직접 입력 또는 오른쪽 손잡이) <input type="number" id="v13Width" min="100" max="1800" step="20" value="900"></label><label><input type="checkbox" id="v13Wrap" checked> 자동 줄바꿈</label><label>글자색 <input type="color" id="v13Color" value="#ffdd55"></label><label>글꼴 <select id="v13Font"><option value="Arial">Arial</option><option value="Malgun Gothic">맑은 고딕</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></label><label>정렬 <select id="v22Align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label><label><input type="checkbox" id="v13Bold"> 굵게</label><label><input type="checkbox" id="v13Under"> 밑줄</label></div><div class="v13row"><label>문자 화면 배경 <input type="color" id="v13Bg" value="#101827"></label><label>처음 표시 <select id="v13Start"><option value="clock">시계 화면</option><option value="message">문자 화면</option></select></label><label><input type="checkbox" id="v13Enabled"> 문자 자동 교대</label></div><div class="v13row" id="v25Transition"><label>전환 효과 <select id="transitionEffect"><option value="fade">부드럽게 페이드</option><option value="slide">페이드 + 위로 이동</option><option value="none">효과 없음</option></select></label><label>전환 속도 <select id="transitionDuration"><option value="300">빠르게 0.3초</option><option value="700">보통 0.7초</option><option value="1200">천천히 1.2초</option><option value="2000">아주 천천히 2초</option></select></label></div><div class="v13row"><label>시계(초) <input type="number" id="v13ClockSeconds" min="5" max="86400"></label><label>문자(초) <input type="number" id="v13MessageSeconds" min="3" max="3600"></label></div></section><section id="backgroundSection"><div id="clockBgControls"><label>배경 종류<select id="clockBackgroundMode"><option value="image">이미지</option><option value="color">단색</option></select></label><label>배경 색상<input id="clockBackgroundColor" type="color" value="#17283b"></label></div><label>배경 이미지 파일명</label><input id="background" value="images/background.jpg"><p>배경 이미지는 GitHub의 <b>ds/images</b> 폴더에서 교체합니다. 같은 파일명으로 변경해도 디스플레이가 주기적으로 새로 읽습니다.</p><label>배경 어둡게 (%)</label><input id="overlay" type="range" min="0" max="70"><div class="buttons"><button id="images" class="secondary">GitHub 배경 폴더 열기</button><button type="button" id="r322OpenImageManager" class="secondary">이미지 관리 · 관리자 업로드/삭제</button></div></section>
 
 <br><br><br><br><br><br><br><section id="v42ClockPanel" class="v42-panel"><h2>시간·날짜 편집</h2><details id="r185Panel" style="margin:12px 0;padding:12px;border:1px solid #cbd9e6;border-radius:12px;background:#f5f9fd"><summary style="cursor:pointer;font-weight:800;color:#173a7a">AM/PM 가로형 시계 디자인</summary><p>AM 위 / PM 아래 · 한글 요일 · 날짜는 일자만 표시합니다. 기존 시계는 유지됩니다.</p><label><input id="ampmClockEnabled" type="checkbox"> AM/PM 가로형 시계 사용</label><div class="r185-grid"><label>시계 전체 글꼴<select id="ampmClockFont"><option value="Malgun Gothic">맑은 고딕</option><option value="Arial">Arial</option><option value="Noto Sans KR">Noto Sans KR</option><option value="Georgia">Georgia</option><option value="Courier New">Courier New</option><option value="Times New Roman">Times New Roman</option></select></label><label style="display:flex;align-items:center;gap:8px"><input id="ampmClockBold" type="checkbox" style="width:auto;min-height:0"> 두껍게 (미체크: 기본)</label><label>전체 크기 (%)<input id="ampmClockScale" type="number" min="40" max="180" value="100"></label><label>AM/PM 크기 (px)<input id="ampmClockPeriodSize" type="number" min="15" max="100" value="42"></label><label>시간 크기 (px)<input id="ampmClockTimeSize" type="number" min="60" max="400" value="220"></label><label>구분선 간격 (px)<input id="ampmClockLineGap" type="number" min="0" max="60" value="12"></label><label style="display:flex;align-items:center;gap:8px"><input id="ampmClockShowSeconds" type="checkbox" checked style="width:auto;min-height:0"> 초 표시 (해제 시 콜론 깜박임)</label><label style="display:flex;align-items:center;gap:8px"><input id="ampmClockShowWeekday" type="checkbox" checked style="width:auto;min-height:0"> 요일 표시</label><label style="display:flex;align-items:center;gap:8px"><input id="ampmClockShowDay" type="checkbox" checked style="width:auto;min-height:0"> 일자 표시</label><label>요일 크기 (px)<input id="ampmClockWeekdaySize" type="number" min="15" max="100" value="50"></label><label>일자 크기 (px)<input id="ampmClockDaySize" type="number" min="20" max="180" value="105"></label><label>가로 위치 (%)<input id="ampmClockX" type="number" min="0" max="100" value="50"></label><label>세로 위치 (%)<input id="ampmClockY" type="number" min="0" max="100" value="50"></label></div><p>시계 전체를 미리보기에서 클릭하면 점선으로 선택되며, 마우스나 터치로 끌어서 이동할 수 있습니다. 위치·크기·글꼴은 날짜시간 화면에만 적용됩니다.</p></details><div id="v42ClockWeatherSlot" class="v42-line"></div><div class="v44-weather-fields"><strong>날짜·시간 화면에 표시할 날씨 정보</strong><div id="v44ClockFields" class="v44-field-grid">
 <label><input type="checkbox" data-weather-clock="temp" checked> 기온</label><label><input type="checkbox" data-weather-clock="condition" checked> 날씨 상태</label><label><input type="checkbox" data-weather-clock="feelslike"> 체감온도</label><label><input type="checkbox" data-weather-clock="humidity" checked> 습도</label><label><input type="checkbox" data-weather-clock="wind"> 풍속</label></div></div>
@@ -3107,7 +3107,7 @@ $('v42QuickSave').onclick=()=>$('save').click();
  const oldSync=syncAdmin;
  syncAdmin=async function(){await oldSync();updateSequence()};
  updateUsage();updateSequence();showTab('clock');
- document.title='DS-TEST 관리자 | R597';
+ document.title='DS-TEST 관리자 | R595-7';
 })();
 /* V45 clock/date bold state: keep independent of rich-text editor. */
 let v45TimeBold=false,v45DateBold=false;
@@ -3124,7 +3124,7 @@ const v45OldCompare=compareSavedSettingsV29;
 compareSavedSettingsV29=function(want,got){const diffs=v45OldCompare(want,got);for(const k of ['timeBold','dateBold'])if(Boolean(want[k])!==Boolean(got[k]))diffs.push(k+' (입력 '+want[k]+' / 서버 '+got[k]+')');return diffs};
 // Initialize current display without resetting the server-loaded editor.
 v45TimeBold=!!current.timeBold;v45DateBold=!!current.dateBold;v45SyncBold();
-document.title='DS-TEST 관리자 | R597';
+document.title='DS-TEST 관리자 | R595-7';
 
 // V46: open the same LCD URL as the existing viewer button (including latest saved version).
 (function(){
@@ -6272,8 +6272,12 @@ function effectivePreviewConfig(layout){
  // Its time/date, style, weather and ticker overlays continue using the live config.
  // Reproduce that behavior, rather than inventing a second interpretation of templates.
  let base={};try{if(typeof readForm==='function')base=readForm()||{}}catch(_){base=typeof current==='object'&&current||{}};
+ // R596-1: A selected library layout is an isolated message-content source.
+ // Do not inherit the live editor's text/blocks when the selected layout omits
+ // one of these fields; otherwise the preview can show the template plus stale text.
  const keys=['messageBlocks','messageText','messageHtml','messageBackground','messageBackgroundMode','messageBackgroundVideo','messageBackgroundImage','messageSize','messageColor','messageFont','messageAlign'];
- const actual={...base};for(const key of keys)if(Object.prototype.hasOwnProperty.call(layout,key))actual[key]=layout[key];
+ const actual={...base,messageBlocks:[],messageText:'',messageHtml:''};
+ for(const key of keys)if(Object.prototype.hasOwnProperty.call(layout,key))actual[key]=layout[key];
  return {...actual,clockPageEnabled:false,weatherPageEnabled:false,messageEnabled:true,maintenanceMode:false,messagePrioritySchedule:{enabled:false,start:0,end:0}};
 }
 function send(){if(!player||!player.contentWindow||!latestConfig)return;try{player.contentWindow.postMessage({kind:'lcd-preview-config',config:latestConfig,mode:'message',weatherData:typeof window.v51WeatherPreviewData==='function'?window.v51WeatherPreviewData():null,weatherDemo:true},location.origin)}catch(e){const info=el('r332LibraryInfo');if(info)info.textContent='미리보기 전달 오류: '+String(e.message||e)}}
@@ -6283,7 +6287,7 @@ function draw(layout){
  if(!player||!player.isConnected){
   stage.replaceChildren();player=document.createElement('iframe');player.id='r398ReservedLcdFrame';player.title='선택 예약 레이아웃 · 실제 디스플레이 렌더링';player.setAttribute('aria-label','예약 레이아웃의 실제 디스플레이 표시');player.setAttribute('scrolling','no');player.tabIndex=-1;
   player.style.cssText='width:1920px;height:1080px;border:0;display:block;pointer-events:none;background:#101827;';
-  player.src=r468MainURL('main.html?preview=1&previewScreen=message&v=R504');
+  player.src=r468MainURL('main.html?preview=1&previewScreen=message&v=R596-1');
   player.addEventListener('load',()=>{send();setTimeout(send,280)});
   stage.appendChild(player);
  }else send();
@@ -12559,7 +12563,7 @@ const names={date:'날짜',time:'시간',weather:'날씨',text:'텍스트'};let 
 const fields={clock:{date:[['showDate','날짜 표시'],['dateSize','크기 (px)'],['dateColor','색상'],['dateFont','글꼴'],['dateBold','굵게'],['v32DateFormat','표시 형식'],['dateShadow','그림자']],time:[['showTime','시간 표시'],['timeSize','크기 (px)'],['timeColor','색상'],['timeFont','글꼴'],['timeBold','굵게'],['v32TimeFormat','표시 형식'],['clockR388Period','오전·오후 표기'],['clockR388LeadingZero','시 앞자리 0'],['timeShadow','그림자']],weather:[['weatherOnClock','날씨 표시'],['weatherClockSize','크기 (px)'],['weatherClockColor','색상'],['weatherClockFont','글꼴'],['weatherClockBold','굵게'],['weatherClockShowLocation','지역명 표시'],['weatherClockLayout','배치'],['weatherClockX','가로 위치 (%)'],['weatherClockY','세로 위치 (%)'],['clockWeatherShadow','그림자']]},message:{date:[['messageShowDate','날짜 표시'],['messageDateSize','크기 (px)'],['messageDateColor','색상'],['messageDateFont','글꼴'],['messageDateBold','굵게'],['messageDateFormat','표시 형식'],['messageDateX','가로 위치 (%)'],['messageDateY','세로 위치 (%)'],['messageDateShadow','그림자']],time:[['messageShowTime','시간 표시'],['messageTimeSize','크기 (px)'],['messageTimeColor','색상'],['messageTimeFont','글꼴'],['messageTimeBold','굵게'],['messageTimeFormat','표시 형식'],['messageTimeX','가로 위치 (%)'],['messageTimeY','세로 위치 (%)'],['messageTimeShadow','그림자']],text:[['v13TextInput','내용'],['v13Size','크기 (px)'],['v13Color','색상'],['v13Font','글꼴'],['v13Bold','굵게'],['v13Under','밑줄'],['v13Width','너비 (px)'],['v22Align','정렬'],['v13Wrap','자동 줄바꿈']]},weather:{date:[['weatherShowDate','날짜 표시'],['weatherDateSize','크기 (px)'],['weatherDateColor','색상'],['weatherDateFont','글꼴'],['weatherDateBold','굵게'],['weatherDateFormat','표시 형식'],['weatherDateX','가로 위치 (%)'],['weatherDateY','세로 위치 (%)'],['weatherDateShadow','그림자']],time:[['weatherShowTime','시간 표시'],['weatherTimeSize','크기 (px)'],['weatherTimeColor','색상'],['weatherTimeFont','글꼴'],['weatherTimeBold','굵게'],['weatherTimeFormat','표시 형식'],['weatherTimeX','가로 위치 (%)'],['weatherTimeY','세로 위치 (%)'],['weatherTimeShadow','그림자']],weather:[['weatherPageSize','크기 (px)'],['weatherPageColor','색상'],['weatherPageFont','글꼴'],['weatherPageBold','굵게'],['weatherConditionFontSize','날씨 상태 크기 (px)'],['weatherShowLocation','지역명 표시'],['weatherPageLayout','날씨 단독 화면 레이아웃'],['weatherShadow','그림자']]}};
 function node(tag,t){const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;}
 function button(t,fn){const b=node('button',t);b.type='button';b.onclick=fn;return b;}
-function nativeField(parent,id,label){const source=$(id);if(!source)return;const proxy=source.cloneNode(true);proxy.removeAttribute('id');proxy.removeAttribute('name');proxy.removeAttribute('class');proxy.removeAttribute('style');proxy.removeAttribute('oninput');proxy.removeAttribute('onchange');proxy.dataset.r440Proxy=id;proxy.setAttribute('aria-label',label);const l=node('label');l.append(node('span',label),proxy);let swatchCode=null;if(proxy.type==='color'){const wrap=node('span');wrap.className='r524-color-control';swatchCode=node('span');swatchCode.className='r524-color-code';swatchCode.setAttribute('aria-hidden','true');l.append(wrap);wrap.append(proxy,swatchCode);}if(proxy.type==='checkbox'){l.className='r440-check';l.prepend(proxy);}else if(proxy.tagName==='TEXTAREA'||proxy.tagName==='SELECT')l.classList.add('r440-wide');parent.append(l);const sync=()=>{if(document.activeElement===proxy)return;if(proxy.type==='checkbox')proxy.checked=source.checked;else proxy.value=source.value;proxy.disabled=source.disabled;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();};sync();proxies.push(sync);for(const type of ['input','change'])proxy.addEventListener(type,()=>{if(proxy.type==='checkbox')source.checked=proxy.checked;else source.value=proxy.value;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();source.dispatchEvent(new Event(type,{bubbles:true}));if(id==='showDate'||id==='showTime'){try{v33SyncDisplayMode();preview()}catch(_){}}try{unsavedChanges=true}catch(_){}window.unsavedChanges=true;});}
+function nativeField(parent,id,label){const source=$(id);if(!source)return;const proxy=source.cloneNode(true);proxy.removeAttribute('id');proxy.removeAttribute('name');proxy.removeAttribute('class');proxy.removeAttribute('style');proxy.removeAttribute('oninput');proxy.removeAttribute('onchange');proxy.dataset.r440Proxy=id;const l=node('label');l.append(node('span',label),proxy);let swatchCode=null;if(proxy.type==='color'){const wrap=node('span');wrap.className='r524-color-control';swatchCode=node('span');swatchCode.className='r524-color-code';swatchCode.setAttribute('aria-hidden','true');l.append(wrap);wrap.append(proxy,swatchCode);}if(proxy.type==='checkbox'){l.className='r440-check';l.prepend(proxy);}else if(proxy.tagName==='TEXTAREA'||proxy.tagName==='SELECT')l.classList.add('r440-wide');parent.append(l);const sync=()=>{if(document.activeElement===proxy)return;if(proxy.type==='checkbox')proxy.checked=source.checked;else proxy.value=source.value;proxy.disabled=source.disabled;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();};sync();proxies.push(sync);for(const type of ['input','change'])proxy.addEventListener(type,()=>{if(proxy.type==='checkbox')source.checked=proxy.checked;else source.value=proxy.value;if(swatchCode)swatchCode.textContent=proxy.value.toUpperCase();source.dispatchEvent(new Event(type,{bubbles:true}));if(id==='showDate'||id==='showTime'){try{v33SyncDisplayMode();preview()}catch(_){}}try{unsavedChanges=true}catch(_){}window.unsavedChanges=true;});}
 /* R577: typography uses the existing controls, with no new persisted fields. */
 function typography(page,key){
  const message=page==='message'&&key==='text';
@@ -13058,7 +13062,7 @@ html body main.wrap > #v51uTabbed > :is(#v51rWorkspace,#v42SequencePanel,#v51hMa
 (function(){
  const wrap=document.querySelector('main.wrap'),dock=document.getElementById('v42Dock');
  if(!wrap||!dock)return;
- function fit(){const rect=dock.getBoundingClientRect();const style=getComputedStyle(dock);const visible=rect.height>0&&style.display!=='none'&&(style.visibility!=='hidden'||document.body.classList.contains('r596-keyboard'));wrap.style.setProperty('--r466-dock-reserve',Math.ceil((visible?rect.height:0)+8)+'px');}
+ function fit(){const rect=dock.getBoundingClientRect();const style=getComputedStyle(dock);const visible=rect.height>0&&style.display!=='none'&&style.visibility!=='hidden';wrap.style.setProperty('--r466-dock-reserve',Math.ceil((visible?rect.height:0)+8)+'px');}
  fit();
  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(fit);observer.observe(dock);}
  window.addEventListener('resize',fit,{passive:true});
@@ -14682,7 +14686,7 @@ html body #v51uTabbed #r440Inspector #r579ClockDesign #r370ClockPanel label.r380
 </style>
 <style id="r580-docked-preview-style">
 /* Use the existing live LCD, never reparent its iframe or clone its controls. */
-@media(max-width:720px){
+@media(max-width:700px){
 html:has(>body.r580-docked):not(.r551-scroll-lock){scroll-padding-top:var(--r580-reserve,210px);}
 html:not(.r551-scroll-lock) body.r580-docked:not(.r445-full-open){overflow-x:clip!important;overflow-y:visible!important;}
 html body.r580-docked main.wrap,html body.r580-docked #v51uTabbed{overflow:visible!important;}
@@ -14706,7 +14710,7 @@ html body.r580-docked.r580-keyboard #r580SizeToggle{display:none!important;}
 </style>
 <script id="r580-docked-preview-runtime">
 (function(){'use strict';
- const $=id=>document.getElementById(id), mq=matchMedia('(max-width:720px)');
+ const $=id=>document.getElementById(id), mq=matchMedia('(max-width:700px)');
  function init(){const preview=$('preview'),section=$('previewSection');if(!preview||!section||$('r580SizeToggle'))return;
   const b=document.createElement('button');b.type='button';b.id='r580SizeToggle';b.setAttribute('aria-label','미리보기 크기 전환');b.setAttribute('aria-pressed','false');preview.append(b);
   let compact=false,frame=0,was=false,oldHeight=0;
@@ -14945,7 +14949,6 @@ html body #v42Dock#v42Dock #r432SavedDock,html body #v42Dock#v42Dock #r453DockSa
  const back=document.createElement('button');back.type='button';back.id='r589SystemBack';back.setAttribute('aria-label','설정·진단 이전 화면');back.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span>설정·진단</span>';header.prepend(back);
  back.addEventListener('click',()=>nav.querySelector('[data-v51o-view="'+last+'"]')?.click());
  function sync(){frame=0;const view=['player','edit','sequence','maintenance','system'].find(v=>body.classList.contains('v51o-view-'+v));if(view&&view!=='system')last=view;
- nav.setAttribute('aria-label','주 메뉴');for(const b of nav.querySelectorAll('button[data-v51o-view]')){if(b.dataset.v51oView===view){if(b.getAttribute('aria-current')!=='page')b.setAttribute('aria-current','page');}else b.removeAttribute('aria-current');}
  const mode=body.dataset.r432Mode;
  const scheduleDetail=!!document.querySelector('#r434Common[open],#r434Editor:not([hidden])');
  const main=view==='player'||view==='maintenance'||(view==='edit'&&(!mode||mode==='home'))||(view==='sequence'&&!scheduleDetail&&!body.classList.contains('r433-recovery'));
@@ -15486,104 +15489,5 @@ html body #v51uTabbed #r432Start #r432Home :is(#r432New,#r432Load):not(:disabled
  html body #v51uTabbed #r432Start #r432Home :is(#r432New,#r432Load):not(:disabled):hover{background:var(--r508-over)!important;}
 }
 html body #v51uTabbed #r432Start #r432Home :is(#r432New,#r432Load):focus-visible{outline:2px solid #315b88!important;outline-offset:3px!important;}
-</style>
-<style id="r596Responsive">
-/* R597: responsive admin chrome only. Preserve renderer, data and original handlers. */
-html{scroll-padding-bottom:var(--r596-bottom-space, 12px);}
-html body #v51uTabbed#v51uTabbed,html body main.wrap{min-width:0;}
-html body #v51oConsole#v51oConsole .o-brand{min-width:0!important;}
-html body #v51oConsole#v51oConsole .o-title{overflow:hidden;text-overflow:ellipsis;}
-html body #v51oConsole#v51oConsole .o-actions{flex-shrink:0;}
-/* Short labels should wrap rather than force a wider viewport. */
-html body #v42Dock#v42Dock#v42Dock > :is(button,a.btn,a[role="button"]){min-width:0!important;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;line-height:1.25!important;}
-html body #v51uTabbed #r434Schedules :is(.r593-head-actions,.r593-order){min-width:0;}
-html body #r322ImageManager .r322-name,html body #r420VideoModal .r420-name{overflow-wrap:anywhere;min-width:0;}
-@media(max-width:720px){
- html body.r589-nav-on #v42Dock#v42Dock{width:100%!important;max-width:100%!important;}
- html body.r589-nav-on #v51uTabbed#v51uTabbed>.o-nav>button[data-v51o-view]{min-width:0!important;}
- html body #v42Dock#v42Dock#v42Dock{padding-inline:max(7px,env(safe-area-inset-left,0px)) max(7px,env(safe-area-inset-right,0px))!important;}
- html body #v42Dock#v42Dock#v42Dock > :is(button,a.btn,a[role="button"]){padding-inline:4px!important;}
- html body.r580-docked:is(.r580-keyboard,.r596-keyboard) #v51uTabbed#v51uTabbed #previewSection #preview#preview{position:relative!important;top:auto!important;box-shadow:none!important;}
- html:has(>body.r580-docked.r596-keyboard):not(.r551-scroll-lock){scroll-padding-top:12px;}
-}
-@media(max-width:360px){
- html body #v51oConsole#v51oConsole .o-title{font-size:16px!important;}
- html body #v51oConsole#v51oConsole .o-actions{gap:2px!important;}
- html body #v51uTabbed #r434Schedules .r593-head-actions{flex-wrap:wrap;justify-content:flex-end;}
- html body #r322ImageManager .r322-actions button,html body #r420VideoModal .r420-actions button{white-space:normal!important;overflow-wrap:anywhere;min-width:0!important;}
-}
-/* A short landscape screen must not spend most of its height on sticky preview. */
-@media(max-width:1023px) and (max-height:500px) and (orientation:landscape){
- html body.r580-docked #v51uTabbed#v51uTabbed #previewSection #preview#preview{position:relative!important;top:auto!important;box-shadow:none!important;max-width:min(100%,calc(46vh * 16 / 9))!important;}
- html body.r580-docked.r580-compact #v51uTabbed#v51uTabbed #previewSection #preview#preview{max-width:min(245px,calc(29vh * 16 / 9))!important;}
- html:has(>body.r580-docked):not(.r551-scroll-lock){scroll-padding-top:12px;}
- html body.v51o-view-edit.r432-ready[data-r432-mode=home] #v51uTabbed #r432Start #r432Home .r432-actions{margin-top:12px!important;gap:12px!important;}
- html body.v51o-view-edit.r432-ready[data-r432-mode=home] #v51uTabbed #r432Start #r432Home .r432-card{min-height:112px!important;}
-}
-/* Keyboard: visibility keeps existing dock height/scroll reserve stable. */
-html body.r596-keyboard #v42Dock#v42Dock#v42Dock,
-html body.r596-keyboard.r589-nav-on #v51uTabbed#v51uTabbed>.o-nav,
-html body.r596-keyboard #r576FloatingBack{visibility:hidden!important;pointer-events:none!important;}
-/* Tablet: keep existing top navigation, with an even four-column row. */
-@media(min-width:721px) and (max-width:1023px){
- html body #v51uTabbed#v51uTabbed>.o-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
- html body #v51uTabbed#v51uTabbed>.o-nav>button[data-v51o-view]{min-width:0!important;}
-}
-@media(min-width:1024px){
- :root{--r590-content:1440px;}
- html body:not(.r590-side-on).v51o-view-edit.r440-editing-layout[data-r432-mode=draft] main.wrap{max-width:1440px!important;width:100%!important;padding-inline:20px!important;}
- html body:not(.r590-side-on).v51o-view-edit.r440-editing-layout[data-r432-mode=draft] #v42Dock#v42Dock{width:min(calc(100% - 40px),1400px)!important;}
- html body.r590-side-on #v51uTabbed #r468Players #r468List{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
- html body #r420VideoModal#r420VideoModal #r420VideoList{grid-template-columns:repeat(3,minmax(0,1fr));}
- html body #r322ImageManager#r322ImageManager .r322-image-list{grid-template-columns:repeat(3,minmax(0,1fr));}
-}
-@media(min-width:1440px){
- html body.r590-side-on #v51uTabbed #r468Players #r468List{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
-}
-/* Desktop preview follows the inspector while scrolling, never in fullscreen or a modal. */
-@media(min-width:1024px) and (min-height:700px){
- html:not(.r551-scroll-lock) body.v51o-view-edit.r440-editing-layout[data-r432-mode=draft]:not(.r445-full-open):not(:has(dialog[open])) #v51uTabbed#v51uTabbed:has(> #previewSection + #r31Quick:not([hidden])) > #previewSection{position:sticky!important;top:12px!important;align-self:start!important;z-index:2!important;}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important;}}
-</style>
-<script id="r596Viewport">
-(function(){'use strict';
- // Layout-only observer. It never calls save, select, send, or changes LCD config.
- const body=document.body, dock=document.getElementById('v42Dock'), root=document.documentElement;
- const vv=window.visualViewport, touch=matchMedia('(pointer:coarse)');let frame=0,focusHeight=0,focusWidth=0;
- const editable=n=>!!n?.matches?.('textarea,input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]):not([type=color]):not([type=range]):not([type=file]):not([type=hidden]),[contenteditable=true],[contenteditable=plaintext-only]');
- function visible(n){if(!n||!n.getClientRects().length)return false;const c=getComputedStyle(n);return c.display!=='none'&&c.visibility!=='hidden';}
- function run(){frame=0;const active=editable(document.activeElement);const h=vv?.height||innerHeight,w=vv?.width||innerWidth;
-  if(!active||!focusHeight||Math.abs(w-focusWidth)>60){focusHeight=h;focusWidth=w;}
-  const keyboard=!!vv&&touch.matches&&active&&Math.max(innerHeight-h,focusHeight-h)>140;
-  if(body.classList.contains('r596-keyboard')!==keyboard)body.classList.toggle('r596-keyboard',keyboard);
-  const nav=document.querySelector('#v51uTabbed>.o-nav');let reserve=12;
-  if(visible(dock)&&getComputedStyle(dock).position==='fixed')reserve+=dock.getBoundingClientRect().height;
-  if(visible(nav)&&body.classList.contains('r589-nav-on')&&getComputedStyle(nav).position==='fixed')reserve+=nav.getBoundingClientRect().height;
-  const value=Math.ceil(reserve)+'px';if(root.style.getPropertyValue('--r596-bottom-space')!==value)root.style.setProperty('--r596-bottom-space',value);
- }
- function queue(){if(!frame)frame=requestAnimationFrame(run);}
- document.addEventListener('focusin',queue);document.addEventListener('focusout',queue);window.addEventListener('resize',queue,{passive:true});window.addEventListener('pageshow',queue);vv?.addEventListener('resize',queue,{passive:true});touch.addEventListener('change',queue);
- new MutationObserver(queue).observe(body,{attributes:true,attributeFilter:['class']});
- if(window.ResizeObserver){const ro=new ResizeObserver(queue);if(dock)ro.observe(dock);const nav=document.querySelector('#v51uTabbed>.o-nav');if(nav)ro.observe(nav);}
- queue();
-})();
-</script>
-
-<style id="r597Accessibility">
-/* Keyboard-visible affordances only; do not change the LCD canvas or its text. */
-html body :is(#v51oConsole,#v51uTabbed,#v42Dock,dialog,[role="dialog"]) :is(button,a[href],summary,input:not([type="hidden"]),select,textarea,[tabindex]):focus-visible:not(:disabled),
-html body :is(#r576FloatingBack,#r589SystemBack):focus-visible{
- outline:2px solid #245989!important;outline-offset:2px!important;
-}
-/* Cards with clipping need their own visible inset focus indicator. */
-html body #v51uTabbed #r434Schedules#r434Schedules .r447-select:focus-visible,
-html body #v51uTabbed #r432Cards#r432Cards .r439-select:focus-visible{outline:2px solid #245989!important;outline-offset:-4px!important;}
-html body #v51uTabbed #r468Players#r468Players .r468-card[tabindex]:focus-visible{outline:2px solid #245989!important;outline-offset:2px!important;}
-/* Do not animate admin navigation/selection for users requesting reduced motion. */
-@media(prefers-reduced-motion:reduce){
- html body :is(#v51oConsole,#v42Dock,#v51uTabbed>.o-nav,#r468List,#r432Cards,#r434Schedules,#r440Inspector,.r5952-actions) :is(button,a,summary,input,select,textarea),
- html body :is(#v51uTabbed>.o-nav,#r576FloatingBack,#r589SystemBack){transition-duration:0s!important;scroll-behavior:auto!important;}
-}
 </style>
 </body></html>
